@@ -21,98 +21,77 @@ ROOT
 
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 body {
+    margin: 0;
     font-family: var(--body-font);
     background: var(--cream);
     color: var(--text-dark);
+}
+
+a {
+        text-decoration: none;
+    }
+    
+* {
+        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+        margin: 0px;
+        scroll-behavior: smooth;
 }
 /* =========================================
 HERO
 ========================================= */
 
 .sorotan-hero {
-position: relative;
-
+    position: relative;
     min-height: 600px;
-
     display: flex;
-
     align-items: center;
-
     background:
 
         url("../asset/img/background homepage/background\ pegaf.jpg");
 
     background-size: cover;
-
     background-position: center;
-
     overflow: hidden;
     padding-top: 50px;
-
 }
 
 .sorotan-hero-overlay {
     position: absolute;
-
     inset: 0;
-
     background:
-
         linear-gradient(
             90deg,
             rgba(7, 26, 51, 0.96) 0%,
             rgba(7, 26, 51, 0.80) 40%,
             rgba(7, 26, 51, 0.15) 100%
         );
-
 }
 
 .sorotan-hero-content {
     position: relative;
-
     z-index: 2;
-
     max-width: 650px;
-
     margin-left: 9%;
-
     padding: 100px 0 120px;
-
     color: white;
 }
 
 .section-label {
     display: inline-block;
-
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-
     color: var(--gold);
-
     font-size: 19px;
-
     font-weight: 700;
-
     letter-spacing: 2px;
-
     margin-bottom: 15px;
 }
 
 .sorotan-hero h1 {
     font-family: var(--font);
-
     font-size: clamp(40px, 5vw, 62px);
-
     line-height: 1.05;
-
     font-weight: normal;
-
     margin: 0 0 20px;
 }
 
@@ -122,13 +101,9 @@ position: relative;
 
 .sorotan-hero p {
     font-size: 14px;
-
     line-height: 1.9;
-
     max-width: 460px;
-
     color: #E5EAF0;
-
     margin-bottom: 28px;
 }
 
@@ -153,19 +128,14 @@ KATEGORI
     display: flex;
     align-items: center;
     gap: 9px;
-
     padding: 11px 20px;
-
     border: none;
     border-radius: 30px;
-
     background: #FFFFFF;
     color: var(--navy);
-
     font-family: var(--body-font);
     font-size: 13px;
     font-weight: 600;
-
     cursor: pointer;
     transition: 0.3s;
 
@@ -251,13 +221,11 @@ FEATURED CARD
     content: "";
     position: absolute;
     inset: 0;
-
     background:
         linear-gradient(
             transparent 30%,
             rgba(0, 0, 0, 0.85) 100%
         );
-
 }
 
 .featured-label {
@@ -265,17 +233,12 @@ FEATURED CARD
     top: 20px;
     left: 20px;
     z-index: 2;
-
     padding: 9px 15px;
-
     background: var(--gold);
     color: var(--navy);
-
     border-radius: 30px;
-
     font-size: 12px;
     font-weight: 700;
-
 }
 
 .featured-overlay {
@@ -283,23 +246,18 @@ FEATURED CARD
     bottom: 0;
     left: 0;
     z-index: 2;
-
     width: 100%;
     padding: 25px;
-
     color: var(--white);
-
 }
 
 .news-date {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-
     color: var(--white);
     font-size: 12px;
     font-weight: 600;
-
 }
 
 .featured-overlay h2 {
@@ -357,11 +315,9 @@ NEWS CONTENT
     display: inline-flex;
     align-items: center;
     gap: 9px;
-
     color: #B98220;
     font-size: 13px;
     font-weight: 700;
-
     text-decoration: none;
     transition: 0.3s;
 
@@ -387,17 +343,13 @@ PAGINATION
 .page-btn {
     width: 38px;
     height: 38px;
-
     border: none;
     border-radius: 50%;
-
     background: var(--white);
     color: var(--navy);
-
     font-weight: 700;
     cursor: pointer;
     transition: 0.3s;
-
 }
 
 .page-btn:hover,
@@ -411,113 +363,148 @@ PAGINATION
 ========================================= */
 
 .bulletin-section {
-    padding: 65px 7.5%;
-    background: var(--navy);
+    background-image: url('../asset/img/background homepage/Misty\ Mountain\ Village at Sunrise.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    gap: 30px;
+    padding: 35px 7.5%;
 }
 
+.bulletin-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(7, 26, 51, 0.9);
+    z-index: 0;
+    pointer-events: none;
+}
 
-/* HEADER */
+/* =========================================
+   HEADER
+========================================= */
 
 .bulletin-header {
     display: flex;
     justify-content: space-between;
+    position: relative;
     align-items: flex-end;
     gap: 30px;
-    margin-bottom: 35px;
+    margin: 0;
 }
 
 .bulletin-label {
     display: inline-block;
-    color: var(--gold);
-    font-size: 12px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    color: var(--gold-light);
+    font-size: 19px;
     font-weight: 700;
     letter-spacing: 2px;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
 }
 
 .bulletin-heading h2 {
-    font-family: var(--heading-font);
-    font-size: 36px;
-    color: var(--white);
-    margin-bottom: 12px;
+    font-family: var(--font-heading);
+    font-size: 34px;
+    line-height: 1.1;
+    color: var(--cream);
+    margin: 0 0  15px;
 }
 
 .bulletin-heading h2 span {
-    color: var(--gold);
+    color: var(--gold-light);
 }
 
 .bulletin-heading p {
-    max-width: 550px;
+    max-width: 320px;
     color: var(--cream);
-    font-size: 18px;
-    line-height: 1.7;
+    font-size: 16px;
+    line-height: 1.8;
 }
 
+/* =========================================
+   ALL BULLETIN BUTTON
+========================================= */
 
-/* ALL BULLETIN BUTTON */
+.more-bulletin {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    position: relative;
+    margin: 0;
+    padding: 0;
+}
 
 .bulletin-all {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-
-    padding: 12px 20px;
-
-    border: 1px solid var(--navy);
+    display: flex;
+    align-items: center;    
+    min-width: none;;
+    max-width: 170px;
+    padding: 9px 17px;
+    gap: 25px;
+    border: 1px solid var(--gold-light);
     border-radius: 30px;
-
     color: var(--cream);
     text-decoration: none;
-
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 700;
-
-    white-space: nowrap;
     transition: 0.3s;
 }
 
 .bulletin-all:hover {
-    background: var(--navy);
-    color: var(--white);
+    background: var(--gold-light);
+    border-color: var(--navy);
+    color: var(--navy);
 }
 
 
-/* BULLETIN GRID */
+/* =========================================
+   BULLETIN GRID
+========================================= */
 
 .bulletin-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    position: relative;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
 }
 
 
-/* BULLETIN CARD */
+/* =========================================
+   BULLETIN CARD
+========================================= */
 
 .bulletin-card {
-    background: var(--white);
-    border-radius: 12px;
-    
+    display: flex;
+    align-items: stretch;
+    min-width: 200px;
+    min-height: 200px;
+    background: var(--cream);
+    border: 1px solid rgba(7, 26, 51, 0.06);
+    border-radius: 10px;
     overflow: hidden;
-
-    box-shadow:
-        0 4px 18px rgba(7, 26, 51, 0.06);
-
+    box-shadow: 0 3px 12px rgba(7, 26, 51, 0.05);
     transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .bulletin-card:hover {
-    transform: translateY(-6px);
-
-    box-shadow:
-        0 12px 28px rgba(7, 26, 51, 0.12);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(7, 26, 51, 0.10);
 }
 
-
-/* COVER */
+/* =========================================
+   COVER
+========================================= */
 
 .bulletin-cover {
     position: relative;
-    height: 300px;
+    flex: 0 0 32%;
+    min-width: 150px;
     overflow: hidden;
     background: #E8E3D8;
 }
@@ -526,98 +513,92 @@ PAGINATION
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: contain;
-
+    object-fit: cover;
     transition: transform 0.5s;
 }
 
 .bulletin-card:hover .bulletin-cover img {
-    transform: scale(1.04);
+    transform: scale(1.05);
 }
 
-
-/* EDITION */
+/* =========================================
+   EDITION
+========================================= */
 
 .bulletin-edition {
     position: absolute;
-    bottom: 10px;
-    right: 10px;
-
-    padding: 7px 10px;
-
-    background: var(--gold);
+    bottom: 7px;
+    right: 5px;
+    padding: 5px 7px;
+    background: #D4A84F;
     color: var(--navy);
-
-    border-radius: 20px;
-
-    font-size: 12px;
+    border-radius: 3px;
+    font-size: 9px;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
 }
 
-
-/* CONTENT */
+/* =========================================
+   CONTENT
+========================================= */
 
 .bulletin-content {
-    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-width: 0px;
+    padding: 12px 11px;
 }
 
 .bulletin-date {
     display: block;
-    color: #B98220;
-
-    font-size: 14px;
+    color: #8A8F96;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: 1.3px;
-
-    margin-bottom: 10px;
+    letter-spacing: 0.7px;
+    margin-bottom: 5px;
 }
 
 .bulletin-content h3 {
     font-family: var(--heading-font);
     color: var(--navy);
-
-    font-size: 24px;
-    line-height: 1.4;
-    min-height: 80px;
-
-    margin-bottom: 10px;
+    font-size: 21px;
+    line-height: 1.35;
+    min-height: 60px;
+    margin-bottom: 5px;
 }
 
 .bulletin-content p {
-    color: var(--text-gray);
-
+    color: var(--navy);
     font-size: 16px;
-    line-height: 1.7;
-
-    min-height: 100px;
+    line-height: 1.45;
+    margin-bottom: 8px;
 }
 
-
-/* ACTIONS */
+/* =========================================
+   ACTIONS
+========================================= */
 
 .bulletin-actions {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    border-top: 1px solid #EAE7E0;
-
-    padding-top: 17px;
-    margin-top: 15px;
+    gap: 5px;
+    border-top: 1px solid var(--gold);
+    padding-top: 8px;
+    margin-top: auto;
 }
 
 .bulletin-read {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-
+    gap: 5px;
     color: var(--navy);
     text-decoration: none;
-
-    font-size: 15px;
+    font-size: 12px;
     font-weight: 700;
-
+    white-space: nowrap;
     transition: 0.3s;
 }
 
@@ -626,27 +607,28 @@ PAGINATION
 }
 
 .bulletin-download {
-    width: 38px;
-    height: 38px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
+    flex: 0 0 25px;
+    width: 25px;
+    height: 25px;
     border-radius: 50%;
     background: #F1EBDD;
-
     color: var(--navy);
     text-decoration: none;
-
+    font-size: 10px;
+    position: relative;
+    z-index: 1;
     transition: 0.3s;
 }
 
-.bulletin-download:hover {
-    background: var(--navy);
-    color: var(--white);
-}
 
+
+.bulletin-download:hover {
+    background: var(--gold-light);
+    color: var(--navy);
+}
 
 /* =========================================
 QUOTE BANNER
@@ -654,22 +636,17 @@ QUOTE BANNER
 
 .sorotan-quote {
     position: relative;
-
     min-height: 115px;
     margin: 0 3.5% 30px;
-
     border-radius: 25px;
     overflow: hidden;
-
     background:
         url("../asset/img/background homepage/Misty Mountain Village at Sunrise.png")
         center / cover no-repeat;
-
     display: flex;
     justify-content: center;
     align-items: center;
     padding: 25px 30px;
-
 }
 
 .quote-overlay {
@@ -696,12 +673,9 @@ QUOTE BANNER
     justify-content: center;
     align-items: center;
     gap: 15px;
-
     margin-top: 12px;
-
     color: var(--gold);
     font-weight: 700;
-
 }
 
 .quote-reference span {
@@ -714,23 +688,17 @@ QUOTE BANNER
     position: absolute;
     right: 30px;
     z-index: 2;
-
     display: flex;
     align-items: center;
     gap: 10px;
-
     padding: 13px 22px;
-
     border-radius: 30px;
     background: var(--gold);
     color: var(--navy);
-
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
-
     transition: 0.3s;
-
 }
 
 .quote-button:hover {
@@ -743,8 +711,24 @@ RESPONSIVE
 
 @media (max-width: 1080px) {
 
-    .right-navbar {
-        gap: 18px;
+    .bulletin-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .bulletin-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+
+    .bulletin-heading p {
+        max-width: 500px;
+    }
+
+    .bulletin-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 15px;
     }
 
     .news-grid {
@@ -833,6 +817,35 @@ RESPONSIVE
     .quote-button {
         margin: 0;
     }
+
+    .bulletin-section {
+        padding: 45px 5%;
+    }
+
+    .bulletin-header {
+        gap: 20px;
+    }
+
+    .bulletin-heading h2 {
+        font-size: 32px;
+    }
+
+    .bulletin-heading p {
+        font-size: 13px;
+    }
+
+    .bulletin-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .bulletin-card {
+        min-height: 150px;
+    }
+
+    .bulletin-cover {
+        flex-basis: 35%;
+    }
 }
 
 @media (max-width: 480px) {
@@ -863,5 +876,58 @@ RESPONSIVE
 
     .news-card:not(.featured-card) .news-image {
         height: 190px;
+    }
+
+    .bulletin-section {
+        padding: 40px 5%;
+        gap: 25px;
+    }
+
+    .bulletin-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .bulletin-heading h2 {
+        font-size: 29px;
+    }
+
+    .bulletin-heading p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .bulletin-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .bulletin-card {
+        min-height: 155px;
+    }
+
+    .bulletin-cover {
+        flex-basis: 32%;
+    }
+
+    .bulletin-content {
+        padding: 13px;
+    }
+
+    .bulletin-date {
+        font-size: 10px;
+    }
+
+    .bulletin-content h3 {
+        font-size: 15px;
+    }
+
+    .bulletin-content p {
+        font-size: 11px;
+    }
+
+    .bulletin-read {
+        font-size: 11px;
     }
 }

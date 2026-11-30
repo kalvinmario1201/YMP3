@@ -26,151 +26,90 @@
 ===================================== */
 
 .about-hero {
-
     position: relative;
-
     min-height: 600px;
-
     display: flex;
-
     align-items: center;
-
     background:
-
         url("../asset/img/background homepage/Joyful\ Schoolchildren\ Over\ Mountain\ Village.png");
-
     background-size: cover;
-
     background-position: center;
-
     overflow: hidden;
     padding-top: 50px;
-
 }
 
 
 .about-hero-overlay {
-
     position: absolute;
-
     inset: 0;
-
     background:
-
         linear-gradient(
             90deg,
             rgba(7, 26, 51, 0.96) 0%,
             rgba(7, 26, 51, 0.80) 40%,
             rgba(7, 26, 51, 0.15) 100%
         );
-
 }
 
 
 .about-hero-content {
-
     position: relative;
-
     z-index: 2;
-
     max-width: 650px;
-
     margin-left: 9%;
-
     padding: 100px 0 120px;
-
     color: white;
-
 }
 
 
 .section-label {
-
     display: inline-block;
-
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-
     color: var(--gold);
-
     font-size: 19px;
-
     font-weight: 700;
-
     letter-spacing: 2px;
-
     margin-bottom: 15px;
-
 }
 
 
 .about-hero-content h1 {
-
     font-family: var(--font-heading);
-
     font-size: clamp(40px, 5vw, 62px);
-
     line-height: 1.05;
-
     font-weight: normal;
-
     margin: 0 0 20px;
-
 }
-
 
 .about-hero-content h1 span {
-
     color: var(--gold-light);
-
 }
-
 
 .about-hero-content p {
-
     font-size: 14px;
-
     line-height: 1.9;
-
     max-width: 460px;
-
     color: #E5EAF0;
-
     margin-bottom: 28px;
-
 }
 
-
 .gold-button {
-
     display: inline-flex;
-
     align-items: center;
-
     gap: 15px;
-
     background: var(--gold);
-
     color: var(--navy);
-
     padding: 15px 25px;
-
     border-radius: 30px;
-
     font-size: 13px;
-
     font-weight: 700;
-
     transition: 0.3s;
-
 }
 
 
 .gold-button:hover {
-
     background: var(--gold-light);
-
     transform: translateY(-3px);
-
 }
 
 /* =====================================
@@ -179,104 +118,66 @@
 
 .about-vision-mission {
     position: relative;
-    
     display: flex;
-
     flex-direction: row;
-
     gap: 35px;
-
     align-items: center;
-    
     width: 100%;
     max-width: 1200px;
-
     margin: 0 auto;
     padding: 50px 30px;
-
     box-sizing: border-box;
 }
 
 .about-vision-mission::after {
     content: "";
     position: absolute;
-
     width: 2px;
     height: 70%;
-
     background-color: #D4A84F;
-
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
 }
 
 .vision-card {
-
     display: flex;
-
     align-items: center;
-    
-
     flex: 1;
     max-width: 550px;
     height: 200px;
-
     gap: 1.3rem;
-
     padding: 10px 30px;
-
     border-radius: 12px;
-
     box-sizing: border-box;
-
 }
 
 
 .vision-icon {
-
     min-width: 90px;
-
     width: 90px;
-
     height: 90px;
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     background: var(--navy);
-
     color: var(--gold);
-
     border-radius: 50%;
-
     font-size: 70px;
-
 }
 
 
 .vision-card h2 {
-
     font-family: var(--font-heading);
-
     font-size: 32px;
-
     color: var(--navy);
-
     margin: 0 0 5px;
-
     height: 50px;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 15px;
-
-
 }
-
 
 .vision-card p {
     line-height: 20px;
@@ -296,7 +197,6 @@
     flex: 1;
     height: 2px;
     background-color: #D4A84F;
-
 }
 
 /* =====================================
@@ -310,21 +210,14 @@
     background-repeat: no-repeat;
     position: relative;
     display: grid;
-
     width: 100%;
     max-width: 1600px;
-
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.3fr);
-
     align-items: center;
-
     gap: clamp(80px, 5vw, 100px);
-
     padding: 60px clamp(20px, 5vw, 80px);
     margin: 0 auto;
-
     box-sizing: border-box;
-
 }
 
 .about-content::before {
@@ -354,31 +247,20 @@
 
 .about-introduction h2 {
     font-family: var(--font-heading);
-
     font-size: 34px;
-
     line-height: 1.1;
-
     color: var(--gold-light);
-
     margin: 0 0 18px;
 }
 
 
 .impact-description h2 {
-
     font-family: var(--font-heading);
-
     font-size: 34px;
-
     line-height: 1.1;
-
     color: var(--navy);
-
     margin: 0 0 18px;
-
 }
-
 
 .about-introduction p.description {
     line-height: 1.5;
@@ -390,7 +272,6 @@
     -webkit-line-clamp: 3;
     line-clamp: 3;
     -webkit-box-orient: vertical;
-
     overflow: hidden;
 }
 
@@ -405,7 +286,6 @@
     color: var(--cream);
     font-size: 16px;
     font-weight: bold;
-
     cursor: pointer;
     padding: 5px 0;
 }
@@ -493,13 +373,9 @@
 
 .our-services h2 {
     font-family: var(--font-heading);
-
     font-size: 34px;
-
     line-height: 1.1;
-
     color: var(--navy);
-
     margin: 0 0 18px;
 }
 
@@ -588,13 +464,10 @@
     align-items: center;
     gap: 20px;
     grid-template-areas: "text slider";
-
     width: 100%;
     max-width: 1200px;
-    
     padding: 8px 25px;
     margin: 0;
-
     box-sizing: border-box;
 }
 
@@ -610,19 +483,15 @@
 /* slider */
     .onestory-image-slider {
         grid-area: slider;
-
         position: relative ;
         display: flex;
         align-self: center;
-
         width: 100%;
         max-width: 500px;
         min-width: 0;
-
         margin: 0;
         overflow: hidden;
         border-radius: 12px;
-
         /* fitur swipe untuk touchscreen */
         touch-action: pan-y;
         user-select: none;
@@ -671,33 +540,29 @@
     }
 
     .obt {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    grid-template-areas: "text slider";
-    
-    align-items: center;
-    gap: 20px;
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        grid-template-areas: "text slider";
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 1200px;
+        padding: 8px 25px;
+        margin: 0;
+        box-sizing: border-box;
+    }
 
-    width: 100%;
-    max-width: 1200px;
-    
-    padding: 8px 25px;
-    margin: 0;
+    .obt-text {
+        min-width: 0;
+    }
 
-    box-sizing: border-box;
-}
-
-.obt-text {
-    min-width: 0;
-}
-
-.obt p {
-    margin: 0 0 16px;
-    padding: 0px;
-    text-align: justify;
-    line-height: 2rem;
-    min-width: 0;
-}
+    .obt p {
+        margin: 0 0 16px;
+        padding: 0px;
+        text-align: justify;
+        line-height: 2rem;
+        min-width: 0;
+    }
 
 /* slider */
     .obt-image-slider {
@@ -707,15 +572,12 @@
         position: relative ;
         display: flex;
         align-self: center;
-
         width: 100%;
         max-width: 500px;
         min-width: 0;
-
         margin: 0;
         overflow: hidden;
         border-radius: 12px;
-
         /* fitur swipe untuk touchscreen */
         touch-action: pan-y;
         user-select: none;
@@ -769,13 +631,10 @@
     align-items: center;
     gap: 20px;
     grid-template-areas: "text slider";
-
     width: 100%;
     max-width: 1200px;
-    
     padding: 8px 25px;
     margin: 0;
-
     box-sizing: border-box;
 }
 
@@ -791,19 +650,15 @@
 /* slider */
     .scripture-image-slider {
         grid-area: slider;
-
         position: relative ;
         display: flex;
         align-self: center;
-
         width: 100%;
         max-width: 500px;
         min-width: 0;
-
         margin: 0;
         overflow: hidden;
         border-radius: 12px;
-
         /* fitur swipe untuk touchscreen */
         touch-action: pan-y;
         user-select: none;
@@ -866,7 +721,6 @@
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: center;
     gap: 20px;
-
     width: 100%;
     max-width: 1200px;
     padding: 0px 30px;
@@ -888,11 +742,9 @@
     grid-row: 1;
     position: relative;
     align-self: center;
-
     width: 100%;
     max-width: 500px;
     min-width: 0;
-
     margin: 0;
     overflow: hidden;
     border-radius: 12px;
@@ -973,7 +825,6 @@
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: center;
     gap: 20px;
-
     width: 100%;
     max-width: 1200px;
     padding: 0px 30px;
@@ -1089,20 +940,13 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
     display: grid;
     position: relative;
-
     grid-template-columns: 1.1fr 2.9fr;
-
     align-items: center;
-
     gap: 100px 45px;
-
     padding: 65px 9%;
-
     color: white;
-
 }
 
 .our-values::before{
@@ -1121,52 +965,34 @@
 }
 
 .values-introduction h2 {
-
     font-family: var(--font-heading);
-
     font-size: 34px;
-
     line-height: 1.1;
-
     margin: 0 0 15px;
-
 }
 
 
 .values-introduction p {
-
     font-size: 16px;
-
     line-height: 1.8;
-
     color: #D5DCE5;
-
 }
 
 
 .values-list {
     position: relative;
     display: grid;
-
     align-items: center;
-
     justify-content: center;
-
     text-align: center;
-
     grid-template-columns: repeat(12, 1fr);
-
 }
 
 
 .value-item {
-
     text-align: center;
-
     padding: 10px 20px;
-
     border-left: 1px solid rgba(201, 162, 77, 0.45);
-
     grid-column: span 3;
 }
 
@@ -1185,44 +1011,31 @@
 .value-item:nth-child(4), .value-item:nth-child(7) {
     border-right: 1px solid rgba(201, 162, 77, 0.45)
 }
+
 .value-item i {
-
     color: var(--gold);
-
     font-size: 35px;
-
     margin-bottom: 20px;
-
 }
 
 .value-item h3 {
-
     font-size: 13px;
-
     margin-bottom: 12px;
-
     line-height: 1.5;
-
 }
 
 .value-item p {
-
     color: #D5DCE5;
-
     font-size: 11px;
-
     line-height: 1.8;
-
 }
 
 .peta-pelayanan {
     position: relative;
     grid-column: 1 / -1;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     width: 100%;
 }
 
@@ -1239,9 +1052,7 @@
     max-width: 800px;
     height: auto;
     object-fit: contain;
-
     cursor: zoom-in;
-
     transition: transform 0.3s ease;
 }
 
@@ -1250,19 +1061,12 @@
 ===================================== */
 
 .impact-section {
-
     display: grid;
-
     grid-template-columns: 1fr 1fr 1.5fr;
-
     align-items: center;
-
     gap: 50px;
-
     padding: 55px 9%;
-
     background: var(--cream);
-
 }
 
 .impact-description {
@@ -1270,17 +1074,11 @@
 }
 
 .impact-statistics {
-
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
     background: #F0EBE2;
-
     border-radius: 12px;
-
     padding: 25px 10px;
-
 }
 
 /* slider */
@@ -1291,7 +1089,6 @@
         overflow: hidden;
         width: 110%;
         max-width: 500px;
-
         /* fitur swipe untuk touchscreen */
         touch-action: pan-y;
         user-select: none;
@@ -1336,7 +1133,6 @@
         margin: 0;
         align-items: center;
         text-align: center;
-
         color: wheat;
     }
 
@@ -1365,56 +1161,34 @@
         visibility: visible;
     }
 
-    
-
 .stat-item {
-
     text-align: center;
-
     padding: 10px;
-
     border-right: 1px solid rgba(201, 162, 77, 0.5);
-
 }
 
 
 .stat-item:last-child {
-
     border-right: none;
-
 }
 
-
 .stat-item i {
-
     font-size: 25px;
-
     color: var(--navy);
-
     margin-bottom: 12px;
-
 }
 
 
 .stat-item h3 {
-
     font-family: var(--font-heading);
-
     font-size: 23px;
-
     color: var(--navy);
-
     margin: 0 0 5px;
-
 }
 
-
 .stat-item p {
-
     font-size: 11px;
-
     margin: 0;
-
 }
 
 /* =====================================
@@ -1422,25 +1196,16 @@
 ===================================== */
 
 .reveal {
-
     opacity: 0;
-
     transform: translateY(30px);
-
     transition: opacity 0.7s ease,
                 transform 0.7s ease;
-
 }
-
 
 .reveal.active {
-
     opacity: 1 !important;
-
     transform: none !important;
-
 }
-
 
 /* =====================================
    TABLET RESPONSIVE
@@ -1498,7 +1263,6 @@
     .impact-image-slider .slide-item img {
         width: 100%;
     }
-
 }
 
 /* =====================================
@@ -1506,7 +1270,6 @@
 ===================================== */
 
 @media screen and (max-width: 900px) {
-
     /* ================= HERO ================= */
 
     .about-hero {
@@ -1521,10 +1284,8 @@
     .about-hero-content {
         width: 100%;
         max-width: 100%;
-
         margin: 0;
         padding: 100px 7% 110px;
-
         box-sizing: border-box;
     }
 
@@ -1540,18 +1301,14 @@
         height: 65px;
     }
 
-
     /* ================= VISION & MISSION ================= */
 
     .about-vision-mission {
         display: flex;
         flex-direction: column;
-
         align-items: stretch;
-
         width: 100%;
         gap: 20px;
-
         padding: 40px 20px;
     }
 
@@ -1563,17 +1320,12 @@
     .vision-card {
         display: flex;
         flex-direction: row;
-
         align-items: flex-start;
-
         width: 100%;
         max-width: none;
-
         height: auto;
-
         gap: 15px;
         padding: 15px;
-
         box-sizing: border-box;
     }
 
@@ -1581,19 +1333,14 @@
         min-width: 65px;
         width: 65px;
         height: 65px;
-
         font-size: 45px;
     }
 
     .vision-card h2 {
         height: auto;
-
         font-size: 28px;
-
         justify-content: flex-start;
-
         gap: 10px;
-
         margin-bottom: 10px;
     }
 
@@ -1603,9 +1350,7 @@
 
     .vision-card p {
         height: auto;
-
         padding-bottom: 0;
-
         font-size: 15px;
         line-height: 1.6;
     }
@@ -1615,9 +1360,7 @@
 
     .about-content {
         grid-template-columns: 1fr;
-
         gap: 35px;
-
         padding: 45px 25px;
     }
 
@@ -1634,7 +1377,6 @@
         font-size: 16px;
         line-height: 1.7;
     }
-
 
     /* ================= CONTENT IMAGE SLIDER ================= */
 
@@ -1698,14 +1440,11 @@
         height: auto;
     }
 
-
     /* ================= OUR VALUES ================= */
 
     .our-values {
         grid-template-columns: 1fr;
-
         gap: 25px;
-
         padding: 45px 7%;
     }
 
@@ -1715,16 +1454,13 @@
 
     .values-list {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-
         gap: 20px 10px;
     }
 
     .value-item {
         grid-column: auto !important;
-
         border-left: none;
         border-right: none;
-
         padding: 12px 8px;
     }
 
@@ -1736,14 +1472,11 @@
         font-size: 11px;
     }
 
-
     /* ================= IMPACT SECTION ================= */
 
     .impact-section {
         grid-template-columns: 1fr;
-
         gap: 30px;
-
         padding: 45px 7%;
     }
 
@@ -1757,7 +1490,6 @@
 
     .impact-statistics {
         grid-column: auto;
-
         grid-template-columns: repeat(3, 1fr);
     }
 
@@ -1798,7 +1530,6 @@
     .impact-image-slider .next-button {
         right: 10px;
     }
-
 }
 
 /* =====================================
@@ -1842,7 +1573,6 @@
     .missionary-image-slider {
         grid-column: 1;
         grid-row: 2;
-
         width: 100%;
         max-width: 100%;
         margin: 0 auto;
@@ -1854,9 +1584,7 @@
 ===================================== */
 
 @media screen and (max-width: 480px) {
-
     /* ================= HERO ================= */
-
     .about-hero {
         min-height: 520px;
         background-position: 65% center;
@@ -1875,7 +1603,6 @@
         font-size: 13px;
     }
 
-
     /* ================= VISION & MISSION ================= */
 
     .about-vision-mission {
@@ -1892,7 +1619,6 @@
         min-width: 55px;
         width: 55px;
         height: 55px;
-
         font-size: 38px;
     }
 
@@ -1904,7 +1630,6 @@
         font-size: 16px;
         line-height: 1.6;
     }
-
 
     /* ================= ABOUT CONTENT ================= */
 
@@ -1956,7 +1681,6 @@
         font-size: 24px;
     }
 
-
     /* ================= OUR VALUES ================= */
 
     .our-values {
@@ -1994,7 +1718,6 @@
         line-height: 1.6;
     }
 
-
     /* ================= IMPACT ================= */
 
     .impact-section {
@@ -2019,9 +1742,7 @@
 
     .stat-item {
         border-right: none;
-
         border-bottom: 1px solid rgba(201, 162, 77, 0.4);
-
         padding: 15px 5px;
     }
 
