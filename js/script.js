@@ -98,6 +98,10 @@ const searchClose = document.querySelector(".search-close");
 
 const readMore = document.querySelector(".read-more");
 
+const categoryButtons = document.querySelectorAll(".category-btn");
+
+const newsCards = document.querySelectorAll(".news-card");
+
 const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -939,6 +943,41 @@ function toggleText(id, button) {
         button.textContent = "Lihat Selengkapnya..."
     }
 }
+
+categoryButtons.forEach(button => {
+
+button.addEventListener("click", () => {
+
+    const selectedCategory = button.dataset.category;
+
+    categoryButtons.forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    newsCards.forEach(card => {
+
+        const cardCategory = card.dataset.category;
+
+        if (
+            selectedCategory === "semua" ||
+            cardCategory === selectedCategory
+        ) {
+
+            card.classList.remove("hidden");
+
+        } else {
+
+            card.classList.add("hidden");
+
+        }
+
+    });
+
+});
+
+});
 
 // Search Box
 if (searchToggle && searchBox && searchContainer && searchClose) {
