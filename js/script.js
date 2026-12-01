@@ -76,6 +76,18 @@ const missionaryPrev = missionaryContainer?.querySelector(".prev-button");
 const missionaryNext = missionaryContainer?.querySelector(".next-button");
 const missionaryDots = missionaryContainer?.querySelectorAll(".dots");
 
+// Komen, like, share
+// LIKE
+const likeButton = document.getElementById("likeButton");
+const likeCount = document.getElementById("likeCount");
+// SHARE FACEBOOK
+const facebookShare = document.querySelector('[aria-label="Bagikan ke Facebook"]');
+// COPY LINK
+const copyLinkButton = document.querySelector('[aria-label="Salin Tautan"]');
+// PRINT ARTIKEL
+const printButton = document.querySelector('[aria-label="Cetak artikel"]');
+
+
 // ELEMEN LIGHTBOX
 const lightbox = document.getElementById("imageLightbox");
 const lightboxImage = document.getElementById("lightboxImage");
@@ -613,7 +625,7 @@ document.addEventListener("click", event => {
 
     // Abaikan gambar yang tidak memerlukan Lightbox
     if (image.closest(
-        "header, nav, footer, .logo, .social-icons, [data-no-lightbox]"
+        "header, nav, footer, .logo, .social-icons, news-sidebar, [data-no-lightbox]"
     )) return;
 
     // PETA
@@ -994,4 +1006,67 @@ if (searchToggle && searchBox && searchContainer && searchClose) {
         searchBox.classList.remove("active");
     });
 
+}
+
+// fungsi like, comment, share
+// LIKE BUTTON
+if (likeButton && likeCount) {
+    let isLiked = false;
+    let totalLikes = Number(likeCount.textContent);
+
+    likeButton.addEventListener("click", () => {
+        const heartIcon = likeButton.querySelector("i");
+
+        if (!isLiked) {
+            totalLikes++;
+            isLiked = true;
+
+            heartIcon.classList.remove("fa-reguler");
+            heartIcon.classList.add("fa-solid");
+        } else {
+            totalLikes--;
+            isLiked = false;
+
+            heartIcon.classList.remove("fa-solid");
+            heartIcon.classList.add("fa-reguler");
+        }
+
+        likeCount.textContent = totalLikes;
+    });
+}
+
+// SHARE FACEBOOK
+if (facebookShare) {
+
+    facebookShare.addEventListener("click", () => {
+        const articleURL = encodeURIComponent(window.location.href);
+
+        const facebookURL = `https://www.facebook.com/sharer/sharer.php?u=${articleURL}`;
+
+        window.open(
+            facebookURL,
+            "_blank",
+            "width=1000,height=500"
+        );
+    })
+}
+
+// COPY ARTICLE LINK
+if (copyLinkButton) {
+    copyLinkButton.addEventListener("click", async () => {
+        try {
+            await navigator.clipboard.writeText(window.location.href);
+
+            alert("Tautan artikel berhasil disalin!");
+        } catch (error) {
+            alert("Tidak dapat menyalin tautan. Silakan salin secara manual.");
+        }
+    });
+}
+
+if (printButton) {
+
+    printButton.addEventListener("click", () => {
+        window.print();
+    });
 }
