@@ -112,7 +112,9 @@ const readMore = document.querySelector(".read-more");
 
 const categoryButtons = document.querySelectorAll(".category-btn");
 
-const newsCards = document.querySelectorAll(".news-card");
+const newsGrid = document.querySelector("#newsGrid");
+
+const newsCards = document.querySelectorAll("#newsGrid .news-card");
 
 const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
@@ -962,6 +964,18 @@ button.addEventListener("click", () => {
 
     const selectedCategory = button.dataset.category;
 
+    newsGrid.className = "news-grid";
+
+    if (selectedCategory !== "semua") {
+        newsGrid.classList.add(`category-${selectedCategory}`);
+    }
+
+    newsGrid.className = "news-grid";
+
+    if (selectedCategory !== "semua") {
+        newsGrid.classList.add(`category-${selectedCategory}`);
+    }
+
     categoryButtons.forEach(btn => {
         btn.classList.remove("active");
     });
@@ -971,6 +985,11 @@ button.addEventListener("click", () => {
     newsCards.forEach(card => {
 
         const cardCategory = card.dataset.category;
+
+        console.log({
+            kategoriDipilih: selectedCategory,
+            kategoriArtikel: cardCategory
+        });
 
         if (
             selectedCategory === "semua" ||

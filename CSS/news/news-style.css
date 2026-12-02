@@ -607,6 +607,29 @@
         font-size: 18px;
     }
 
+    .article-interactions {
+        width: 100%;
+        margin: 30px auto;
+    }
+
+    .article-share {
+        gap: 40px;
+    }
+
+    .statistics-left {
+        gap: 20px;
+    }
+
+    .article-views,
+    .article-comments,
+    .like-button {
+        font-size: 15px;
+    }
+
+    .like-button i {
+        font-size: 25px;
+    }
+
 }
 
 /* =========================================
@@ -645,6 +668,72 @@
 
     .related-news-info h3 {
         font-size: 16px;
+    }
+
+    .article-interactions {
+        width: 100%;
+        margin: 25px auto;
+        padding-bottom: 20px;
+    }
+
+    /* SHARE ICONS */
+    .article-share {
+        justify-content: center;
+        gap: 45px;
+        padding: 25px 10px;
+    }
+
+    .share-btn {
+        font-size: 23px;
+    }
+
+    /* ARTICLE STATISTICS */
+    .article-statistics {
+        padding: 25px 5px;
+    }
+
+    .statistics-left {
+        gap: 15px;
+    }
+
+    .article-views,
+    .article-comments {
+        font-size: 13px;
+    }
+
+    .article-comments i {
+        font-size: 13px;
+    }
+
+    /* LIKE BUTTON */
+    .like-button {
+        gap: 7px;
+        font-size: 13px;
+    }
+
+    .like-button i {
+        font-size: 23px;
+    }
+
+    /* COMMENT SECTION */
+    .article-comment-section {
+        padding: 20px 15px;
+        margin-top: 15px;
+    }
+
+    .article-comment-section h3 {
+        font-size: 21px;
+    }
+
+    .comment-form input,
+    .comment-form textarea {
+        font-size: 14px;
+        padding: 12px;
+    }
+
+    .comment-submit {
+        width: 100%;
+        padding: 12px;
     }
 
 }

@@ -169,6 +169,30 @@ NEWS GRID
     gap: 18px;  
 }
 
+/* Pendidikan */
+.news-grid.category-pendidikan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+/* Pelayanan & Komunitas */
+.news-grid.category-komunitas {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+/* Kegiatan Lainnya */
+.news-grid.category-kegiatan {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: auto;
+    max-width: 950px;
+    margin: 0 auto;
+}
+
 .news-card {
     background: var(--white);
     border-radius: 12px;
@@ -183,7 +207,7 @@ NEWS GRID
 }
 
 .news-card.hidden {
-    display: none;
+    display: none !important;
 }
 
 /* =========================================
@@ -783,6 +807,12 @@ RESPONSIVE
         gap: 12px;
     }
 
+    .news-grid.category-pendidikan,
+    .news-grid.category-komunitas {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+    }
+
     .featured-card {
         grid-column: span 2;
         grid-row: auto;
@@ -864,6 +894,37 @@ RESPONSIVE
 
     .news-grid {
         grid-template-columns: 1fr;
+    }
+
+    .sorotan-news {
+        padding: 10px 4% 25px;
+    }
+
+    /* Semua kategori */
+    .news-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        gap: 15px;
+    }
+
+    /* Pendidikan */
+    .news-grid.category-pendidikan {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        gap: 15px;
+    }
+
+    /* Pelayanan & Komunitas */
+    .news-grid.category-komunitas {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+        gap: 15px;
+    }
+
+    /* Tampilan kartu */
+    .news-card {
+        width: 100%;
+        border-radius: 10px;
     }
 
     .featured-card {
