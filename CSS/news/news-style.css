@@ -497,6 +497,8 @@
     border: 1px solid #ddd;
     border-radius: 5px;
 
+    max-width: 1150px;
+    
     background: #fff;
     font-family: Arial, sans-serif;
     font-size: 15px;
