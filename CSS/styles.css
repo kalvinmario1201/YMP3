@@ -1141,6 +1141,12 @@
         background: rgba(255, 255, 255, 0.35);
     }
 
+    /* SEMBUNYIKAN NAVIGASI JIKA HANYA ADA SATU GAMBAR */
+    #lightboxPrev[hidden],
+    #lightboxNext[hidden] {
+        display: none !important;
+    }
+
    /* ========================================
    RESPONSIVE TABLET
    Ukuran layar 769px - 1080px
@@ -1937,6 +1943,10 @@
         right: 15px;
         bottom: 15px;
         font-size: 25px;
+    }
+
+    .lightbox-zoom-controls {
+        display: none !important;
     }
 
     #imageLightbox {

@@ -158,7 +158,6 @@ menuToggle.addEventListener("click", () => {
 });
 
 // FUNGSI SLIDER
-// FUNGSI SLIDER
 function setupSlider(container) {
     if (!container) return;
 
@@ -552,6 +551,17 @@ function openLightbox(images, index) {
 
     currentImageIndex = index;
 
+    // tampilkan tombol navigasi jika gambar lebih dari satu
+    const showNavigation = activeImages.length > 1;
+
+    if (prevLightbox) {
+        prevLightbox.style.display = showNavigation ? "flex" : "none";
+    }
+
+    if (nextLightbox) {
+        nextLightbox.style.display = showNavigation ? "flex" : "none";
+    }
+
     showLightboxImage();
 
     lightbox.classList.add("active");
@@ -627,18 +637,35 @@ document.addEventListener("click", event => {
 
     // Abaikan gambar yang tidak memerlukan Lightbox
     if (image.closest(
-        "header, nav, footer, .logo, .social-icons, news-sidebar, [data-no-lightbox]"
+        "header, nav, footer, .logo, .social-icons, .news-sidebar, [data-no-lightbox]"
     )) return;
 
     // PETA
     const map = image.closest(".peta-jangkauan");
 
     if (map) {
-
         openLightbox([image], 0);
+        return;
+    }
+
+    // ARTICLE IMAGE GROUP
+    const article = image.closest(".news-article");
+
+    if (article) {
+
+        const articleImages = Array.from(
+            article.querySelectorAll(
+                ".article-hero-image img, .article-image img"
+            )
+        );
+
+        const index = articleImages.indexOf(image);
+
+        if (index !== -1) {
+            openLightbox(articleImages, index);
+        }
 
         return;
-
     }
 
     // SLIDER
@@ -655,13 +682,60 @@ document.addEventListener("click", event => {
         }
 
         return;
-
     }
 
     // GAMBAR DI LUAR SLIDER
     openLightbox([image], 0);
 
 });
+
+// KLIK GAMBAR
+// document.addEventListener("click", event => {
+
+//     const image = event.target.closest("img");
+
+//     if (!image) return;
+
+//     // Abaikan gambar dalam Lightbox
+//     if (image.closest("#imageLightbox")) return;
+
+//     // Abaikan gambar yang tidak memerlukan Lightbox
+//     if (image.closest(
+//         "header, nav, footer, .logo, .social-icons, .news-sidebar, [data-no-lightbox]"
+//     )) return;
+
+//     // PETA
+//     const map = image.closest(".peta-jangkauan");
+
+//     if (map) {
+
+//         openLightbox([image], 0);
+
+//         return;
+
+//     }
+
+//     // SLIDER
+//     const slider = image.closest(sliderSelector);
+
+//     if (slider) {
+
+//         const images = Array.from(slider.querySelectorAll("img"));
+
+//         const index = images.indexOf(image);
+
+//         if (index !== -1) {
+//             openLightbox(images, index);
+//         }
+
+//         return;
+
+//     }
+
+//     // GAMBAR DI LUAR SLIDER
+//     openLightbox([image], 0);
+
+// });
 
 
 // ================= TOMBOL NAVIGASI =================
@@ -963,12 +1037,6 @@ categoryButtons.forEach(button => {
 button.addEventListener("click", () => {
 
     const selectedCategory = button.dataset.category;
-
-    newsGrid.className = "news-grid";
-
-    if (selectedCategory !== "semua") {
-        newsGrid.classList.add(`category-${selectedCategory}`);
-    }
 
     newsGrid.className = "news-grid";
 
