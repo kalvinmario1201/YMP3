@@ -1,32 +1,66 @@
-    :root {
-    --color-primary-background: #061B33;
-    --color-dark-section: #0B2A4A;
-    --color-button-line-accent: #D4A84F;
-    --color-highlight-hover: #E5C477;
-    --color-light-background-section: #F7F4EC;
-    --color-text:#FFFFFF;
-    --color-secondary-text: #B8C1CC;
-    }
-    
-    html {
+/* ================= GLOBAL VARIABLES ================= */
+:root {
+    /* Font */
+    --font-title: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    --font-heading: 'GFS Didot', Georgia, serif;
+    --font-paragraph: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    --font-link: Arial, Helvetica, sans-serif;
+
+    /* Colors */
+    --navy: #071A33;
+    --head: #C6A15B;
+    --gold: #D4A84F;
+    --gold-light: #D8BD83;
+    --white: #FFFFFF;
+    --cream: #F8F6F1;
+
+    /* Font Sizes */
+    --text-head: 38px;
+    --text-title: 50px;
+    --text-sub-head: 26px;
+    --text-paragraph: 18px;
+    --text-lg: 32px;
+    --text-xl: 40px;
+}
+
+html {
     scroll-behavior: smooth;
     }
 
-    body {
-        margin: 0;
-        background: var(--cream);
-        font-family: var(--font-body);
-        color: var(--text-dark);
-    }
 
-    a {
-        text-decoration: none;
-    }
-    * {
-        font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
-        margin: 0px;
-        scroll-behavior: smooth;
-    }
+* {
+    margin: 0px;
+    scroll-behavior: smooth;
+}
+
+h1, h2 {
+    font-family: var(--font-heading);
+    font-size: var(--text-title);
+    font-weight: bolder;
+}
+
+h3, h4 {
+    font-family: var(--font-title);
+    font-size: var(--text-head);
+    font-weight: bolder;
+}
+
+h5, h6 {
+    font-family: var(--font-title);
+    font-size: var(--text-sub-head);
+    font-weight: bolder;
+}
+
+p {
+    font-family: var(--font-paragraph);
+    font-size: var(--text-paragraph);
+}
+
+a {
+    font-family: var(--font-link);
+    font-size: var(--text-paragraph);
+    font-weight: bolder;
+}
 
     #backToTop{
         position: fixed;
@@ -37,7 +71,6 @@
         border: none;
         border-radius: 50%;
         background: var(--color-secondary);
-        color: white;
         font-size: 22px;
         cursor: pointer;
         opacity: 0;
@@ -47,7 +80,6 @@
         border-radius: 50%;
         background-color: #D4A84F;
         color: red;
-        font-size: 35px;
     }
 
     #backToTop.show{
@@ -121,9 +153,7 @@
 
     /* item */
     .right-navbar a{
-        color: var(--color-text);
-        font-family:Arial, Helvetica, sans-serif;
-        font-size:18px;
+        color: var(--white);
         font-weight:bold;
         text-decoration:none;
         position:relative;
@@ -137,7 +167,7 @@
         bottom:-8px;
         width:0%;
         height:2px;
-        background:var(--color-highlight-hover);
+        background:var(--gold-light);
         transition:.35s ease;
     }
 
@@ -146,13 +176,13 @@
     }
 
     .navbar-container .right-navbar ul li a:hover{
-        color:var(--color-highlight-hover);
+        color:var(--gold);
         background-color: rgba(0, 0, 255, 0);
     }
 
     .right-navbar a:hover,
     .right-navbar a.active {
-        color: var(--color-highlight-hover);
+        color: var(--gold-light);
 
     }
 
@@ -163,7 +193,7 @@
         bottom: -8px;
         width: 0%;
         height: 2px;
-        background: var(--color-highlight-hover);
+        background: var(--gold-light);
         transition: .35s ease;
     }
 
@@ -243,8 +273,9 @@
     }
     
     .support {
+        font-family: var(--font-paragraph);
         background-color: #D4A84F;
-        color: var(--color-light-background-section);
+        color: var(--white);
         border-radius: 10px;
         min-width: 130px;
         min-height: 45px;
@@ -265,7 +296,7 @@
     }
 
     .support a:hover {
-        color: var(--color-primary-background);
+        color: var(--navy);
     }
 
     /* content (isi) */
@@ -288,7 +319,6 @@
         padding: 95px 0px 0px;
         position: relative;
         text-align: center;
-        color: var(--color-text);
     }
 
     .hero::before {
@@ -311,20 +341,19 @@
     }
 
     .hero-text .head {
-        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-        color: #D4A84F;
+        color: var(--head);
+        font-weight: bolder;
+        font-size: var(--text-head);
+        font-family: var(--font-heading);
         text-align: left;
         margin-top: 0px;
         padding-left: 40px;
         margin-bottom: 10px;
-        font-family: "Arial", sans-serif;
-        font-size: 17px;
         letter-spacing: 2px;
         text-transform: uppercase;
     }
 
     .hero-text h4:nth-child(2) {
-        font-family: Arial, Helvetica, sans-serif;
         font-size: clamp(2rem,5vw,3rem);
         margin-bottom: 10px;
         padding-top: 10px;
@@ -333,6 +362,7 @@
     .hero-text h1 {
         width: 60%;
         font-family: 'Dancing Script', cursive;
+        color: var(--white);
         font-size: clamp(3.4rem,6vw,5rem);
         font-weight: 400;
         letter-spacing: 1px;
@@ -342,14 +372,13 @@
     }
 
     .hero-text .foot {
-        font-family: 'Arial', sans-serif;
         text-align: left;
         width: 50%;
+        color: white;
         padding-left: 40px;
         padding-top: 30px;
         padding-bottom: 80px;
-        letter-spacing: 1px;
-        line-height: 1.5rem;
+        line-height: 1.6rem;
         font-size: clamp(0.4rem,2vw,1rem);
         font-weight:520;
     }
@@ -380,11 +409,10 @@
 
     .visi-text {
         flex: 1;
-        padding-left: 10px;
+        padding-left: 20px;
     }
 
     .visi-title {
-        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
         font-weight: bold;
         white-space: nowrap;
         font-size: 32px;
@@ -482,7 +510,7 @@
         margin-top: 0px;
         padding-top: 40px;
         padding-bottom: 30px;
-        background-color: var(--color-primary-background);
+        background-color: var(--navy);
         display:flex;
         flex-direction: column;
         justify-content: center;
@@ -491,18 +519,17 @@
     }
 
     .aktivitas-container h1 {
-        font-size: 50px;       
+        color: var(--white);       
     }
     
     .aktivitas-container h4 {
-        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-        font-size: 20px;
-        color: #D4A84F;
+        
+        
+        color: var(--head);
     }
 
     .program-title {
         text-align: left;
-        color: var(--color-text);
         padding-left: 55px;
     }
 
@@ -511,7 +538,7 @@
         padding-top: 0px;
         padding-left: 70px;
         padding-bottom: 40px;
-        background-color: var(--color-primary-background);
+        background-color: var(--navy);
         flex-direction: row;
         justify-content: left;
         z-index: 1;
@@ -534,8 +561,7 @@
         z-index: 1;
     }
 
-    .card-container h2 {
-        font-size: 25px;
+    .card-container h5 {
         width: 10px;
         height: 50px;
         padding-left: 50px;
@@ -890,7 +916,7 @@
 
     /* footer */
     .footer {
-        background-color: var(--color-primary-background) ;
+        background-color: var(--navy) ;
         padding: 40px 100px 20px 100px;
         font-family: Arial, Helvetica, sans-serif;
         font-size: 14px;

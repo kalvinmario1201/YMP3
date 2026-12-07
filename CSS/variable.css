@@ -1,0 +1,25 @@
+/* ========================================
+   GLOBAL FONT
+======================================== */
+
+:root {
+
+    /* FONT FAMILY */
+    --font-heading: 'GFS Didot', serif;
+    --font-body: 'Montserrat', sans-serif;
+
+    /* GLOBAL COLORS */
+    --navy: #071A33;
+    --gold: #C6A15B;
+    --gold-light: #D8BD83;
+    --white: #FFFFFF;
+    --cream: #F8F6F1;
+
+    /* GLOBAL FONT SIZE */
+    --text-xs: 12px;
+    --text-sm: 14px;
+    --text-md: 16px;
+    --text-lg: 20px;
+    --text-xl: 28px;
+
+}
