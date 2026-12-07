@@ -637,7 +637,7 @@ document.addEventListener("click", event => {
 
     // Abaikan gambar yang tidak memerlukan Lightbox
     if (image.closest(
-        "header, nav, footer, .logo, .social-icons, .news-sidebar, [data-no-lightbox]"
+        "header, nav, footer, .logo, .social-icons, .news-sidebar, .testimony, .card-container, [data-no-lightbox]"
     )) return;
 
     // PETA
