@@ -70,14 +70,13 @@ a {
     height: 55px;
     border: none;
     border-radius: 50%;
-    background: var(--color-secondary);
+    background: var(--gold);
     font-size: 30px;
     cursor: pointer;
     opacity: 0;
     visibility: hidden;
     transition: .3s;
     z-index: 999;
-    background-color: #D4A84F;
     color: red;
 }
 
@@ -394,7 +393,7 @@ justify-content: center;
 
 /* visi */
 .visi-container {
-    background-color: var(--color-light-background-section);
+    background-color: var(--cream);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -494,12 +493,12 @@ justify-content: center;
 .dot {
     width: 8px;
     height: 8px;
-    background-color: rgba(255, 255, 255, 0.4);
+    background-color: rgba(255, 255, 255, 0.2);
     border-radius: 50%;
 }
 
 .dot.active {
-    background-color: var(--color-light-background-section);
+    background-color: var(--gold-light);
 }
 
 /* content preview */
@@ -577,15 +576,15 @@ justify-content: center;
 .card-container .content {
     border: solid;
     border-color: #D4A84F;
-    background-color: var(--color-surface);
-    color: #FFFFFF;
+    background-color: var(--navy);
+    color: var(--white);
     border-radius: 16px;
     overflow: hidden;
     gap: 1.3rem;
     display: flex;
     flex-direction: column;
     width: 370px;
-    max-width: 500x;
+    max-width: 500px;
 }
 
 
@@ -602,7 +601,7 @@ justify-content: center;
     display:flex;
     align-items:center;
     gap:0px;
-    background:var(--color-background);
+    background:var(--cream);
     border-radius:30px;
     padding:40px;
     height: 500px;
@@ -1145,368 +1144,980 @@ body img:not(
     display: none !important;
 }
 
-   /* ========================================
-   RESPONSIVE TABLET
-   Ukuran layar 769px - 1080px
-======================================== */
-
+/* ================= RESPONSIVE 1080px ================= */
 @media screen and (max-width: 1080px) {
+
+    /* GLOBAL */
+    :root {
+        --text-head: 32px;
+        --text-title: 42px;
+        --text-sub-head: 23px;
+        --text-paragraph: 18px;
+        --text-lg: 28px;
+        --text-xl: 34px;
+    }
 
     /* NAVBAR */
     .navbar-container {
-        padding: 12px 25px;
+        padding: 10px 3%;
     }
 
     .left-navbar img {
-        width: 70px;
+        width: 65px;
+    }
+
+    .right-navbar {
+        margin-right: 80px;
     }
 
     .right-navbar ul {
-        gap: 18px;
+        gap: 1.5rem;
     }
 
     .right-navbar a {
-        font-size: 14px;
+        font-size: 16px;
+    }
+
+    .support {
+        min-width: 110px;
+        min-height: 40px;
     }
 
     .support a {
-        padding: 9px 14px;
-        font-size: 13px;
+        font-size: 16px;
+        padding: 8px 12px;
     }
 
     /* HERO */
     .hero {
-        padding-left: 40px;
-        padding-right: 40px;
+        min-height: 380px;
+    }
+
+    .hero-text {
+        padding-left: 50px;
+    }
+
+    .hero-text .head {
+        font-size: 21px;
+        padding-left: 25px;
     }
 
     .hero-text h1 {
-        font-size: 44px;
+        font-size: clamp(2.8rem, 5vw, 4rem);
+        width: 65%;
+        padding-left: 25px;
     }
 
     .hero-text .foot {
+        width: 60%;
+        padding-left: 25px;
         font-size: 17px;
+        line-height: 1.5;
+    }
+
+    .wave-divider {
+        height: 80px;
     }
 
     /* VISI */
     .visi-container {
-        gap: 30px;
-        padding: 60px 35px;
+        height: auto;
+        min-height: 420px;
+        padding: 40px 35px;
+        gap: 25px;
+    }
+
+    .visi-text {
+        padding-left: 10px;
+    }
+
+    .visi-title {
+        margin-bottom: 20px;
     }
 
     .visi-content {
-        font-size: 17px;
+        font-size: 20px;
+        line-height: 1.7;
+        word-spacing: 2px;
+    }
+
+    .slide img {
+        height: 300px;
     }
 
     /* PROGRAM */
+    .program-title {
+        padding-left: 40px;
+    }
+
     .card-container {
-        gap: 20px;
-        padding-left: 30px;
+        padding-left: 40px;
         padding-right: 30px;
+        gap: 1.5rem;
     }
 
     .card-container .content {
-        padding: 22px 18px;
+        flex: 1 1 280px;
+        max-width: 350px;
     }
 
-    .card-container .content img {
-        width: 80px;
+    .card-container img {
+        padding-left: 35px;
     }
 
-    .card-container .content h5 {
-        font-size: 18px;
+    .card-container h5 {
+        width: auto;
+        height: auto;
+        padding-left: 35px;
     }
 
-    .card-container .content p {
-        font-size: 15px;
+    .card-container p {
+        padding-left: 35px;
+        font-size: 17px;
+        line-height: 26px;
+        height: auto;
+        min-height: 75px;
     }
 
     /* TESTIMONY */
     .testimony {
-        gap: 30px;
-        padding: 50px 35px;
+        height: auto;
+        min-height: 400px;
+        padding: 35px;
+        gap: 20px;
+    }
+
+    .testimony-image {
+        width: 50%;
+    }
+
+    .testimony-image img {
+        width: 110%;
+        padding-left: 10px;
+    }
+
+    .testimony-content h3 {
+        font-size: 30px;
+        line-height: 1.3;
     }
 
     .testimony-content h2 {
-        font-size: 32px;
+        width: auto;
+        font-size: 38px;
     }
 
     .testimony-content p {
-        font-size: 16px;
+        width: auto;
+        font-size: 18px;
+        line-height: 1.6;
+        padding-bottom: 20px;
     }
 
-    /* CUPLIKAN BERITA */
+    /* CUPLIKAN NEWS */
+    .info-terkini h3 {
+        font-size: 38px;
+    }
+
     .cuplikan-grid {
-        padding-left: 25px;
-        padding-right: 25px;
+        padding: 30px 35px;
     }
 
-    .featured-overlay h3 {
-        font-size: 27px;
+    .cuplikan-image {
+        max-height: 430px;
     }
 
-    .featured-overlay p {
-        font-size: 15px;
+    .cuplikan-featured .featured-overlay h3 {
+        font-size: 26px;
+    }
+
+    .cuplikan-featured .featured-overlay p {
+        font-size: 18px;
     }
 
     /* JOIN US */
     .join-us-section {
-        padding: 55px 30px;
+        padding-top: 65px;
+        padding-bottom: 90px;
     }
 
-    .join-us-icons {
-        gap: 25px;
+    .join-us-section .join-us-icons {
+        gap: 100px;
+    }
+
+    .join-us-section .join-us-title {
+        font-size: 32px;
     }
 
     /* FOOTER */
+    .footer {
+        padding: 35px 50px 20px;
+    }
+
     .footer-container {
         gap: 25px;
-        padding: 45px 30px;
     }
+
+    .footer-col-2 {
+        padding-left: 20px;
+    }
+
+    .footer p {
+        font-size: 16px;
+    }
+
+    .social-link {
+        font-size: 18px;
+    }
+
+    .social-icons {
+        gap: 40px;
+    }
+
 }
 
-/* ========================================
-   RESPONSIVE MOBILE
-   Ukuran layar maksimal 768px
-======================================== */
-
+/* ================= RESPONSIVE 768px ================= */
 @media screen and (max-width: 768px) {
+
+    /* GLOBAL */
+    :root {
+        --text-head: 28px;
+        --text-title: 36px;
+        --text-sub-head: 21px;
+        --text-paragraph: 17px;
+    }
 
     /* NAVBAR */
     .navbar-container {
-        padding: 10px 15px;
+        padding: 10px 4%;
     }
 
     .left-navbar img {
         width: 60px;
     }
 
+    .menu-toggle {
+        display: block;
+        order: 2;
+        color: white;
+        font-size: 28px;
+    }
+
+    .right-navbar {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        margin: 0;
+        background: var(--navy);
+        flex: none;
+    }
+
+    .right-navbar.active {
+        display: flex;
+    }
+
     .right-navbar ul {
-        gap: 12px;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        padding: 15px 0;
+    }
+
+    .right-navbar ul li {
+        width: 100%;
+        text-align: center;
+        padding: 12px 0;
     }
 
     .right-navbar a {
-        font-size: 12px;
+        font-size: 17px;
+    }
+
+    .search-container {
+        order: 3;
+    }
+
+    .search-toggle {
+        margin-right: 5px;
+    }
+
+    .support {
+        order: 4;
+        min-width: 100px;
+        min-height: 38px;
+        margin-right: 0;
     }
 
     .support a {
-        padding: 8px 10px;
-        font-size: 11px;
+        font-size: 14px;
+        padding: 8px;
     }
 
     /* HERO */
     .hero {
-        padding-left: 25px;
-        padding-right: 25px;
+        min-height: 350px;
+        padding-top: 80px;
+        background-position: center;
     }
 
-    .hero-text h1 {
-        font-size: 35px;
+    .hero-text {
+        padding-left: 20px;
+        padding-right: 20px;
     }
 
     .hero-text .head {
-        font-size: 14px;
+        font-size: 18px;
+        padding-left: 10px;
+        letter-spacing: 1px;
+    }
+
+    .hero-text h1 {
+        width: 85%;
+        font-size: clamp(2.5rem, 7vw, 3.5rem);
+        padding-left: 10px;
+        margin-top: 20px;
     }
 
     .hero-text .foot {
-        font-size: 14px;
-        line-height: 1.6;
+        width: 85%;
+        font-size: 15px;
+        padding-left: 10px;
+        padding-top: 20px;
+        padding-bottom: 70px;
+        line-height: 1.5;
+    }
+
+    .wave-divider {
+        height: 65px;
     }
 
     /* VISI */
     .visi-container {
-        gap: 20px;
-        padding: 45px 20px;
+        flex-direction: column;
+        height: auto;
+        max-height: none;
+        padding: 45px 35px;
+        gap: 30px;
+    }
+
+    .visi-text {
+        width: 100%;
+        padding-left: 0;
+        flex: none;
+    }
+
+    .visi-title {
+        margin-bottom: 15px;
+        text-align: center;
     }
 
     .visi-content {
-        font-size: 14px;
+        max-width: 100%;
+        font-size: 18px;
         line-height: 1.7;
+        text-align: justify;
+    }
+
+    .visi-image-slider {
+        width: 100%;
+        max-width: 550px;
+        flex: none;
+    }
+
+    .slide img {
+        height: 320px;
+        max-width: none;
     }
 
     /* PROGRAM */
+    .aktivitas-container {
+        padding-top: 35px;
+        padding-bottom: 25px;
+    }
+
+    .program-title {
+        padding-left: 35px;
+    }
+
     .card-container {
-        gap: 12px;
-        padding: 20px 15px 50px;
+        justify-content: center;
+        padding: 0 30px 40px;
+        gap: 25px;
     }
 
     .card-container .content {
-        padding: 18px 12px;
+        flex: 1 1 280px;
+        max-width: 400px;
     }
 
-    .card-container .content img {
-        width: 65px;
+    .card-container img {
+        width: 55px;
+        height: 55px;
+        padding-left: 30px;
     }
 
-    .card-container .content h5 {
-        font-size: 15px;
+    .card-container h5 {
+        font-size: 21px;
+        padding-left: 30px;
     }
 
-    .card-container .content p {
-        font-size: 13px;
-    }
-
-    .card-container .content .more {
-        font-size: 12px;
+    .card-container p {
+        padding-left: 30px;
+        padding-right: 25px;
+        font-size: 17px;
+        line-height: 25px;
     }
 
     /* TESTIMONY */
     .testimony {
-        gap: 20px;
-        padding: 40px 20px;
+        flex-direction: column;
+        height: auto;
+        padding: 40px 30px;
+        gap: 30px;
+    }
+
+    .testimony-image {
+        width: 100%;
+    }
+
+    .testimony-image img {
+        width: 100%;
+        max-height: 350px;
+        object-fit: cover;
+        padding-left: 0;
+        border-radius: 15px;
+    }
+
+    .testimony-content {
+        width: 100%;
     }
 
     .testimony-content h3 {
-        font-size: 14px;
+        font-size: 27px;
     }
 
     .testimony-content h2 {
-        font-size: 25px;
+        width: 100%;
+        font-size: 36px;
     }
 
     .testimony-content p {
-        font-size: 13px;
+        width: 100%;
+        font-size: 17px;
         line-height: 1.7;
+        padding-bottom: 10px;
     }
 
-    /* CUPLIKAN BERITA */
+    /* CUPLIKAN NEWS */
+    .info-terkini {
+        padding: 35px 20px;
+    }
+
+    .info-terkini h3 {
+        font-size: 32px;
+    }
+
     .cuplikan-grid {
-        padding: 20px 15px;
+        padding: 25px 25px;
     }
 
-    .featured-overlay {
-        padding: 20px;
+    .cuplikan-image {
+        max-height: 400px;
     }
 
-    .featured-overlay h3 {
-        font-size: 21px;
+    .cuplikan-featured .featured-overlay h3 {
+        font-size: 23px;
     }
 
-    .featured-overlay p {
-        font-size: 13px;
+    .cuplikan-featured .featured-overlay p {
+        font-size: 16px;
+        line-height: 1.5;
+        padding-bottom: 0px;
     }
 
     /* JOIN US */
     .join-us-section {
-        padding: 40px 20px;
+        height: auto;
+        padding: 60px 20px 80px;
+        gap: 50px;
     }
 
-    .join-us-title {
-        font-size: 25px;
+    .join-us-section .join-us-title {
+        font-size: 28px;
+        text-align: center;
+        padding-bottom: 0;
     }
 
-    .join-us-icons {
-        gap: 15px;
+    .join-us-section .join-us-icons {
+        gap: 80px;
+        padding-bottom: 20px;
+    }
+
+    .join-us-section .join-card {
+        width: 85px;
+        height: 85px;
+    }
+
+    .join-us-section .join-caption {
+        font-size: 15px;
     }
 
     /* FOOTER */
-    .footer-container {
-        gap: 15px;
-        padding: 35px 20px;
+    .footer {
+        padding: 35px 35px 25px;
     }
 
-    .footer-col-2 p {
-        font-size: 12px;
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 35px;
     }
+
+    .footer-col {
+        max-width: none;
+    }
+
+    .footer-col-2 {
+        grid-column: 1 / -1;
+        padding-left: 0;
+    }
+
+    .social-link {
+        align-items: flex-start;
+    }
+
+    .social-link .follow-us {
+        text-align: left;
+        padding-bottom: 5px;
+    }
+
+    .social-icons {
+        justify-content: flex-start;
+        gap: 45px;
+    }
+
+    .footer p {
+        font-size: 15px;
+    }
+
+    #imageLightbox {
+        width: 100%;
+        height: 100%;
+        height: 100dvh;
+
+        justify-content: center;
+        align-items: center;
+
+        padding: 0;
+    }
+
+    #lightboxImage {
+        max-width: 90vw;
+        max-height: 80vh;
+        max-height: 80dvh;
+
+        width: auto;
+        height: auto;
+
+        object-fit: contain;
+
+        margin: 0 auto;
+    }
+
+    #lightboxCaption {
+        bottom: 20px;
+        width: 85%;
+        font-size: 14px;
+    }
+
+    .lightbox-close {
+        top: 15px;
+        right: 15px;
+
+        font-size: 32px;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        width: 40px;
+        height: 40px;
+
+        font-size: 22px;
+    }
+
+    .lightbox-prev {
+        left: 10px;
+    }
+
+    .lightbox-next {
+        right: 10px;
+    }
+
 }
 
-/* ========================================
-   SMALL MOBILE
-   Ukuran layar maksimal 480px
-======================================== */
-
+/* ================= RESPONSIVE 480px ================= */
 @media screen and (max-width: 480px) {
 
+    /* GLOBAL */
+    :root {
+        --text-head: 23px;
+        --text-title: 30px;
+        --text-sub-head: 18px;
+        --text-paragraph: 15px;
+    }
+
+    /* NAVBAR */
     .navbar-container {
-        padding: 9px 12px;
-        gap: 7px;
+        padding: 8px 15px;
+    }
+
+    .left-navbar {
+        margin-left: 0;
     }
 
     .left-navbar img {
-        width: 45px;
+        width: 48px;
     }
 
     .menu-toggle {
-        font-size: 24px;
+        font-size: 25px;
     }
 
-    .support a {
-        font-size: 11px;
-        padding: 7px 9px;
+    .right-navbar a {
+        font-size: 15px;
     }
 
-    .hero {
-        min-height: 500px;
-        padding: 110px 15px 35px;
+    .search-container {
+        flex-basis: 30px;
+        width: 30px;
     }
 
-    .hero-text .head {
-        font-size: 10px;
+    .search-toggle {
+        font-size: 19px;
+        margin-right: 0;
     }
 
-    .hero-text h1 {
-        font-size: 2.2rem;
+    .search-box {
+        right: -45px;
+        padding: 5px;
     }
 
-    .hero-text .foot {
+    .search-box input {
+        width: 85px;
+        padding: 8px;
         font-size: 12px;
     }
 
+    .search-box button[type="submit"] {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .support {
+        min-width: 80px;
+        min-height: 32px;
+        border-radius: 7px;
+    }
+
+    .support a {
+        font-size: 12px;
+        padding: 6px;
+    }
+
+    /* HERO */
+    .hero {
+        min-height: 330px;
+        padding-top: 65px;
+        background-position: center;
+    }
+
+    .hero-text {
+        padding: 0 20px;
+    }
+
+    .hero-text .head {
+        font-size: 13px;
+        padding-left: 0;
+        letter-spacing: 1px;
+        line-height: 1.5;
+    }
+
+    .hero-text h1 {
+        width: 100%;
+        font-size: clamp(2.2rem, 9vw, 2.8rem);
+        padding-left: 0;
+        margin-top: 15px;
+        line-height: 1.2;
+    }
+
+    .hero-text .foot {
+        width: 100%;
+        font-size: 12px;
+        padding: 18px 0 65px;
+        line-height: 1.5;
+    }
+
+    .wave-divider {
+        height: 45px;
+    }
+
+    /* VISI */
     .visi-container {
-        padding: 35px 17px;
+        padding: 35px 20px;
+        gap: 25px;
     }
 
     .visi-title {
-        font-size: 23px;
+        margin-bottom: 15px;
+    }
+
+    .visi-title h3 {
+        font-size: 25px;
     }
 
     .visi-content {
         font-size: 15px;
+        line-height: 1.7;
+        word-spacing: 1px;
+    }
+
+    .visi-image-slider {
+        border-radius: 10px;
     }
 
     .slide img {
-        height: 220px;
+        height: 230px;
     }
 
-    .aktivitas-container h1 {
-        font-size: 28px;
+    .prev-button,
+    .next-button {
+        width: 32px;
+        height: 32px;
+        font-size: 20px;
+    }
+
+    .slider-dots {
+        bottom: 10px;
+        gap: 6px;
+    }
+
+    .dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    /* PROGRAM */
+    .aktivitas-container {
+        padding-top: 30px;
+        padding-bottom: 20px;
+    }
+
+    .program-title {
+        padding-left: 20px;
+    }
+
+    .program-title h4 {
+        font-size: 20px;
+    }
+
+    .program-title h1 {
+        font-size: 30px;
     }
 
     .card-container {
-        padding-left: 38px;
-        padding-right: 38px;
+        padding: 0 10px;
+        gap: 20px;
     }
 
-    .card-container h2 {
-        font-size: 26px;
+    .card-container .content {
+        width: 100%;
+        max-width: 250px;
+        flex: 1 1 100%;
+        border-radius: 12px;
+    }
+
+    .card-container img {
+        width: 45px;
+        height: 45px;
+        padding: 20px 0 5px 15px;
+    }
+
+    .card-container h5 {
+        font-size: 18px;
+        height: auto;
+        padding: 0 10px 5px 15px;
     }
 
     .card-container p {
-        font-size: 22px;
-        padding: 10px 18px;
+        font-size: 15px;
+        line-height: 23px;
+        height: auto;
+        min-height: 0;
+        padding: 0 15px 8px 15px;
+    }
+
+    .card-container .more {
+        font-size: 14px;
+    }
+
+    /* TESTIMONY */
+    .testimony {
+        padding: 30px 20px;
+        gap: 20px;
+        border-radius: 0;
+    }
+
+    .testimony-image img {
+        max-height: 230px;
+        border-radius: 10px;
+    }
+
+    .testimony-content h3 {
+        font-size: 21px;
+        line-height: 1.4;
     }
 
     .testimony-content h2 {
-        font-size: 26px;
+        font-size: 29px;
+        line-height: 1.3;
+        padding-bottom: 15px;
     }
 
-    .info-terkini h2 {
+    .testimony-content p {
+        font-size: 15px;
+        line-height: 1.7;
+        padding-bottom: 0;
+    }
+
+    /* CUPLIKAN NEWS */
+    .info-terkini {
+        padding: 30px 15px;
+    }
+
+    .info-terkini h3 {
         font-size: 25px;
     }
 
-    .join-us-title {
+    .cuplikan-grid {
+        padding: 15px;
+    }
+
+    .cuplikan-image {
+        height: 350px;
+        max-height: none;
+        border-radius: 12px;
+    }
+
+    .cuplikan-image img {
+        object-position: center;
+    }
+
+    .cuplikan-featured .featured-overlay h3 {
+        font-size: 19px;
+        padding-bottom: 10px;
+    }
+
+    .cuplikan-featured .featured-overlay p {
+        font-size: 14px;
+        line-height: 1.5;
+        padding-bottom: 0px;
+        margin-bottom: 0px;
+    }
+
+    .cuplikan-footer {
+        margin-top: 0px;
+    }
+
+    .more {
+        font-size: 14px;
+        margin: 10px;
+    }
+
+    /* JOIN US */
+    .join-us-section {
+        padding: 45px 15px 65px;
+        gap: 45px;
+    }
+
+    .join-us-section .join-us-title {
         font-size: 23px;
+        text-align: center;
     }
 
-    .quote p {
-        font-size: 18px;
+    .join-us-section .join-us-icons {
+        gap: 45px;
+        justify-content: center;
     }
 
-    .footer {
-        padding: 35px 15px 20px;
+    .join-us-section .join-card {
+        width: 70px;
+        height: 70px;
     }
 
-    .search-box input {
-        width: 90px;
+    .join-us-section .join-caption {
+        font-size: 12px;
+        bottom: -40px;
+        white-space: normal;
+        width: 110px;
+    }
+
+    /* FOOTER */
+    .footer-container {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .footer-col {
+        width: 100%;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer-col-2 {
+        width: 100%;
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .social-link {
+        width: 100%;
+        align-items: center;
+        text-align: center;
+        padding-bottom: 40px;
+    }
+
+    .social-link .follow-us {
+        width: 100%;
+        text-align: center;
+    }
+
+    .social-icons {
+        width: 100%;
+        justify-content: center;
+        gap: 40px;
+    }
+
+    .social-icons .social-card {
+        justify-content: center;
+    }
+
+    .footer p {
+        text-align: center;
+    }
+
+    .footer h2 {
+        text-align: center;
+    }
+
+    /* BACK TO TOP */
+    #backToTop {
+        width: 40px;
+        height: 40px;
+        right: 40px;
+        bottom: 15px;
+        font-size: 23px;
     }
 }
