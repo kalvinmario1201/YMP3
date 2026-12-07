@@ -3,16 +3,21 @@
 ===================================== */
 
 .about-hero {
-    position: relative;
-    min-height: 600px;
     display: flex;
     align-items: center;
     background:
         url("../asset/img/background homepage/Joyful\ Schoolchildren\ Over\ Mountain\ Village.png");
     background-size: cover;
     background-position: center;
+    min-height: 400px;
     overflow: hidden;
     padding-top: 50px;
+    display: flex;
+    justify-content:left;
+    align-items:center;
+    padding: 95px 0px 0px;
+    position: relative;
+    
 }
 
 
@@ -41,7 +46,6 @@
 
 .section-label {
     display: inline-block;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     color: var(--gold);
     font-size: 19px;
     font-weight: 700;
@@ -51,7 +55,6 @@
 
 
 .about-hero-content h1 {
-    font-family: var(--font-heading);
     font-size: clamp(40px, 5vw, 62px);
     line-height: 1.05;
     font-weight: normal;
@@ -70,23 +73,17 @@
     margin-bottom: 28px;
 }
 
-.gold-button {
+.more {
     display: inline-flex;
-    align-items: center;
-    gap: 15px;
+    
+    gap: 10px;
     background: var(--gold);
     color: var(--navy);
-    padding: 15px 25px;
+    padding: 15px 15px;
     border-radius: 30px;
     font-size: 13px;
     font-weight: 700;
     transition: 0.3s;
-}
-
-
-.gold-button:hover {
-    background: var(--gold-light);
-    transform: translateY(-3px);
 }
 
 /* =====================================
