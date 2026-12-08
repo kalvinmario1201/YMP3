@@ -970,15 +970,84 @@ summary::after{
         padding: 10px 15px;
     }
 
-    .studies-content,
-    .missionary-content {
-        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-        gap: 18px;
+    /* OUR PROGRAM */
+    .our-program {
+        padding: 50px 35px;
     }
 
+    .our-services h2 {
+        font-size: 42px;
+    }
+
+    /* SUMMARY */
+    .our-services > .bible-translation,
+    .our-services > .studies,
+    .our-services > .missionary {
+        padding-left: 20px;
+    }
+
+    .our-services summary {
+        font-size: 1.9rem;
+        letter-spacing: 1.5px;
+    }
+
+    .method > summary {
+        font-size: 1.5rem;
+        letter-spacing: 3px;
+    }
+
+    .method {
+        padding-left: 20px;
+    }
+
+    /* TRANSLATION METHOD */
+    .translation-method {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 20px;
+        padding: 8px 15px;
+    }
+
+    .method p,
+    .studies-text p,
+    .missionary-text p {
+        font-size: 21px;
+        line-height: 1.8rem;
+    }
+
+    /* SLIDER */
+    .onestory-image-slider,
+    .obt-image-slider,
+    .scripture-image-slider,
     .studies-image-slider,
     .missionary-image-slider {
-        max-width: 420px;
+        max-width: 100%;
+    }
+
+    .onestory-image-slider .slide img {
+        max-height: 300px;
+    }
+
+    .obt-image-slider .slide img {
+        max-height: 350px;
+    }
+
+    .scripture-image-slider .slide img {
+        max-height: 280px;
+    }
+
+    .studies-image-slider .slide img {
+        max-height: 350px;
+    }
+
+    .missionary-image-slider .slide img {
+        height: 300px;
+    }
+
+    /* STUDIES */
+    .studies-content,
+    .missionary-content {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+        gap: 20px;
     }
 
     /* OUR VALUES */
@@ -1278,45 +1347,92 @@ summary::after{
 ===================================== */
 
 @media (max-width: 768px) {
-    .onestory {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-            "text"
-            "slider";
-        align-items: start;
-        gap: 30px;
-        padding: 30px 20px;
+    .our-program {
+        padding: 45px 25px;
     }
 
-    .onestory-image-slider {
+    .our-services h2 {
+        font-size: 36px;
+    }
+
+    /* SUMMARY */
+    .our-services > .bible-translation,
+    .our-services > .studies,
+    .our-services > .missionary {
+        padding-left: 10px;
+    }
+
+    .our-services summary {
+        font-size: 1.6rem;
+        letter-spacing: 1px;
+    }
+
+    .method > summary {
+        font-size: 1.3rem;
+        letter-spacing: 2px;
+        padding-top: 18px;
+    }
+
+    .method {
+        padding-left: 15px;
+    }
+
+    /* TRANSLATION METHOD */
+    .translation-method,
+    .studies-content,
+    .missionary-content {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+        width: 100%;
+        padding: 10px 10px;
+    }
+
+    .method p,
+    .studies-text p,
+    .missionary-text p {
+        font-size: 19px;
+        line-height: 1.7rem;
+        text-align: justify;
+    }
+
+    /* OBT TEXT */
+    .obt-text {
+        width: 100%;
+    }
+
+    /* SLIDER */
+    .onestory-image-slider,
+    .obt-image-slider,
+    .scripture-image-slider,
+    .studies-image-slider,
+    .missionary-image-slider {
         width: 100%;
         max-width: 100%;
+        grid-column: auto;
+        grid-row: auto;
+        align-self: stretch;
     }
 
     .onestory-image-slider .slide img {
-        height: 250px;
+        max-height: 350px;
     }
 
-    .studies-content,
-    .missionary-content {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 10px 15px;
+    .obt-image-slider .slide img {
+        max-height: 350px;
     }
 
-    .studies-text,
-    .missionary-text {
-        grid-column: 1;
-        grid-row: 1;
+    .scripture-image-slider .slide img {
+        max-height: 350px;
     }
 
-    .studies-image-slider,
-    .missionary-image-slider {
-        grid-column: 1;
-        grid-row: 2;
-        width: 100%;
-        max-width: 100%;
-        margin: 0 auto;
+    .studies-image-slider .slide img {
+        max-height: 350px;
+    }
+
+    .missionary-image-slider .slide img {
+        height: 350px;
     }
 }
 
@@ -1392,24 +1508,93 @@ summary::after{
         height: 230px;
     }
 
+    /* OUR PROGRAM */
+    .our-program {
+        padding: 35px 15px;
+    }
+
+    .our-services h2 {
+        font-size: 29px;
+        margin-bottom: 15px;
+    }
+
+    /* SECTION LABEL */
+    .our-services .section-label h5 {
+        font-size: 12px;
+    }
+
+    /* SUMMARY */
+    .our-services > .bible-translation,
+    .our-services > .studies,
+    .our-services > .missionary {
+        padding-left: 5px;
+    }
+
+    .our-services summary {
+        font-size: 1.2rem;
+        letter-spacing: 0.5px;
+    }
+
+    .our-services summary::after {
+        margin-right: 8px;
+        font-size: 0.85rem;
+    }
+
+    .method {
+        padding-left: 10px;
+    }
+
+    .method > summary {
+        font-size: 1rem;
+        letter-spacing: 1px;
+        padding-top: 15px;
+    }
+
+    /* CONTENT */
+    .translation-method,
     .studies-content,
     .missionary-content {
         gap: 15px;
-        padding: 8px 5px;
+        padding: 10px 5px;
     }
 
+    .method p,
     .studies-text p,
     .missionary-text p {
-        font-size: 0.9rem;
-        line-height: 1.7rem;
+        font-size: 16px;
+        line-height: 1.55rem;
         text-align: left;
     }
 
+    /* SLIDER */
+    .onestory-image-slider,
+    .obt-image-slider,
+    .scripture-image-slider,
     .studies-image-slider,
     .missionary-image-slider {
         width: 100%;
         max-width: 100%;
-        border-radius: 10px;
+        border-radius: 8px;
+    }
+
+    .onestory-image-slider .slide img {
+        max-height: 260px;
+    }
+
+    .obt-image-slider .slide img {
+        max-height: 260px;
+    }
+
+    .scripture-image-slider .slide img {
+        max-height: 240px;
+    }
+
+    .studies-image-slider .slide img {
+        max-height: 260px;
+    }
+
+    .missionary-image-slider .slide img {
+        height: 260px;
     }
 
     /* ================= PETA ================= */
