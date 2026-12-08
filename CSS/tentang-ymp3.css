@@ -55,10 +55,8 @@
 
 
 .about-hero-content h1 {
-    font-size: clamp(40px, 5vw, 62px);
-    line-height: 1.05;
     font-weight: normal;
-    margin: 0 0 20px;
+    margin: 0 0 30px;
 }
 
 .about-hero-content h1 span {
@@ -66,24 +64,15 @@
 }
 
 .about-hero-content p {
-    font-size: 14px;
-    line-height: 1.9;
-    max-width: 460px;
+    line-height: 1.4;
+    max-width: 600px;
     color: #E5EAF0;
     margin-bottom: 28px;
 }
 
-.more {
-    display: inline-flex;
-    
-    gap: 10px;
-    background: var(--gold);
-    color: var(--navy);
-    padding: 15px 15px;
-    border-radius: 30px;
-    font-size: 13px;
-    font-weight: 700;
-    transition: 0.3s;
+.about-hero-content .more {
+    margin: 0;
+    padding: 5px 7px; 
 }
 
 /* =====================================
@@ -95,12 +84,12 @@
     display: flex;
     flex-direction: row;
     gap: 35px;
-    align-items: center;
     width: 100%;
-    max-width: 1200px;
+    justify-content: center;
     margin: 0 auto;
     padding: 50px 30px;
     box-sizing: border-box;
+    background: var(--cream);
 }
 
 .about-vision-mission::after {
@@ -116,10 +105,8 @@
 
 .vision-card {
     display: flex;
-    align-items: center;
     flex: 1;
     max-width: 550px;
-    height: 200px;
     gap: 1.3rem;
     padding: 10px 30px;
     border-radius: 12px;
@@ -142,7 +129,6 @@
 
 
 .vision-card h2 {
-    font-family: var(--font-heading);
     font-size: 32px;
     color: var(--navy);
     margin: 0 0 5px;
@@ -154,11 +140,9 @@
 }
 
 .vision-card p {
-    line-height: 20px;
+    line-height: 1.4;
     padding-bottom: 20px;
-    font-size: 18px;
     margin: 0;
-    height: 60px;
 }
 
 .vision-card h2::before {
@@ -219,36 +203,25 @@
     width: 100%;
     min-width: 0;
     max-width: 700px;
-    color: #D4A84F;
     border-radius: 12px;
 }
 
 .about-introduction h2 {
-    font-family: var(--font-heading);
     font-size: 34px;
     line-height: 1.1;
     color: var(--gold-light);
     margin: 0 0 18px;
 }
 
-
-.impact-description h2 {
-    font-family: var(--font-heading);
-    font-size: 34px;
-    line-height: 1.1;
-    color: var(--navy);
-    margin: 0 0 18px;
-}
-
 .about-introduction p.description {
     line-height: 1.5;
     font-size: 21px;
-    padding-bottom: 20px;
+    padding-bottom: 0px;
     color: var(--white);
     margin-bottom: 22px;
     display: -webkit-box;
-    -webkit-line-clamp: 3;
-    line-clamp: 3;
+    -webkit-line-clamp: 5;
+    line-clamp: 5;
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
@@ -258,19 +231,11 @@
     overflow: visible;
 }
 
-.read-more {
-    background: none;
-    border: none;
-    color: var(--cream);
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    padding: 5px 0;
-}
-
-.read-more:hover {
-    text-decoration: underline;
-    color: #D4A84F;
+.impact-description h2 {
+    font-size: 34px;
+    line-height: 1.1;
+    color: var(--navy);
+    margin: 0 0 18px;
 }
 
 .impact-description p {
