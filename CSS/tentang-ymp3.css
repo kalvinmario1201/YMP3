@@ -44,11 +44,10 @@
 }
 
 
-.section-label {
+.section-label h5 {
     display: inline-block;
     color: var(--gold);
-    font-size: 19px;
-    font-weight: 700;
+    font-size: 35px;
     letter-spacing: 2px;
     margin-bottom: 15px;
 }
@@ -72,7 +71,7 @@
 
 .about-hero-content .more {
     margin: 0;
-    padding: 5px 7px; 
+    padding: 0;
 }
 
 /* =====================================
@@ -207,7 +206,7 @@
 }
 
 .about-introduction h2 {
-    font-size: 34px;
+    font-size: 50px;
     line-height: 1.1;
     color: var(--gold-light);
     margin: 0 0 18px;
@@ -215,7 +214,7 @@
 
 .about-introduction p.description {
     line-height: 1.5;
-    font-size: 21px;
+    font-size: 26px;
     padding-bottom: 0px;
     color: var(--white);
     margin-bottom: 22px;
@@ -231,19 +230,19 @@
     overflow: visible;
 }
 
-.impact-description h2 {
-    font-size: 34px;
-    line-height: 1.1;
-    color: var(--navy);
-    margin: 0 0 18px;
+.read-more {
+    background: none;
+    border: none;
+    color: var(--gold-light);
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 5px 0;
 }
 
-.impact-description p {
-    line-height: 1.5;
-    font-size: 14px;
-    padding-bottom: 20px;
-    color: var(--text-dark);
-    margin-bottom: 22px;
+.read-more:hover {
+    text-decoration: underline;
+    color: #D4A84F;
 }
 
 .section-label::before, .section-label::after {
@@ -284,24 +283,6 @@
         display: block;
     }
 
-    .content-image-slider .prev-button,
-    .content-image-slider .next-button {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        background-color: rgba(0, 0, 0, 0.5);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        font-size: 28px;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;;
-    }
-
     .content-image-slider:hover .prev-button,
     .content-image-slider:hover .next-button {
         opacity: 1;
@@ -315,8 +296,7 @@
 }
 
 .our-services h2 {
-    font-family: var(--font-heading);
-    font-size: 34px;
+    font-size: 50px;
     line-height: 1.1;
     color: var(--navy);
     margin: 0 0 18px;
@@ -324,7 +304,6 @@
 
 .our-services .bible-translation {
     overflow: hidden;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     border-radius: 10px;
     padding-left: 30px;
 }
@@ -333,27 +312,25 @@
     scroll-margin-top: 250px;
 }
 
-.bible-translation > summary {
-    font-size: 1.5rem;
-    font-weight:bolder;
-    padding-bottom: 10px;
-    letter-spacing: 5px;
+summary {
+    font-size: 2.2rem;
+    letter-spacing: 2px;
     cursor: pointer;
     list-style: none;
     user-select: none;
 }
 
-.bible-translation > summary::webkit-details-marker {
+summary::webkit-details-marker {
     display: none;
 }
 
-.bible-translation > summary::after{
+summary::after{
     content: "▶";
     float: left;
     transition: transform 0.3s ease;
 }
 
-.bible-translation[open] > summary::after {
+[open] > summary::after {
     transform: rotate(90deg);
 }
 
@@ -366,12 +343,11 @@
 .our-services .method {
     overflow: hidden;
     border-radius: 10px;
-    padding-left: 20px;
+    padding-left: 30px;
 }
 
 .method > summary {
-    font-size: 1.2rem;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 1.8rem;
     font-weight:bolder;
     padding-top: 20px;
     padding-bottom: 0px;
@@ -381,46 +357,33 @@
     user-select: none;
 }
 
-.method > summary::webkit-details-marker {
-    display: none;
-}
-
-.method > summary::after {
-    content: "▶";
-    float: left;
-    transition: transform 0.3s ease;
-}
-
-.method[open] > summary::after {
-    transform: rotate(90deg);
-}
-
 .method {
     display: grid;
     grid-template-rows: 0fr;
     transform: grid-template-rows 0.35s ease;
 }
 
-.onestory {
+.method p {
+    grid-area: text;
+    font-size: 26px;
+    margin: 0;
+    padding: 0 0 15px 0;
+    text-align: justify;
+    line-height: 2.1rem;
+    min-width: 0;
+}
+
+.translation-method {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     align-items: center;
-    gap: 20px;
+    gap: 10px;
     grid-template-areas: "text slider";
     width: 100%;
     max-width: 1200px;
     padding: 8px 25px;
     margin: 0;
     box-sizing: border-box;
-}
-
-.onestory p {
-    grid-area: text;
-    margin: 0;
-    padding: 0px;
-    text-align: justify;
-    line-height: 2rem;
-    min-width: 0;
 }
 
 /* slider */
@@ -458,52 +421,13 @@
         display: block;
     }
 
-    .onestory-image-slider .prev-button,
-    .onestory-image-slider .next-button {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        background-color: rgba(0, 0, 0, 0.5);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        font-size: 28px;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;;
-    }
-
     .onestory-image-slider:hover .prev-button,
     .onestory-image-slider:hover .next-button {
         opacity: 1;
         visibility: visible;
     }
 
-    .obt {
-        display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-        grid-template-areas: "text slider";
-        align-items: center;
-        gap: 20px;
-        width: 100%;
-        max-width: 1200px;
-        padding: 8px 25px;
-        margin: 0;
-        box-sizing: border-box;
-    }
-
     .obt-text {
-        min-width: 0;
-    }
-
-    .obt p {
-        margin: 0 0 16px;
-        padding: 0px;
-        text-align: justify;
-        line-height: 2rem;
         min-width: 0;
     }
 
@@ -544,51 +468,11 @@
         display: block;
     }
 
-    .obt-image-slider .prev-button,
-    .obt-image-slider .next-button {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        background-color: rgba(0, 0, 0, 0.5);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        font-size: 28px;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;;
-    }
-
     .obt-image-slider:hover .prev-button,
     .obt-image-slider:hover .next-button {
         opacity: 1;
         visibility: visible;
     }
-
-    .scripture {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 20px;
-    grid-template-areas: "text slider";
-    width: 100%;
-    max-width: 1200px;
-    padding: 8px 25px;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-.scripture p {
-    grid-area: text;
-    margin: 0;
-    padding: 0px;
-    text-align: justify;
-    line-height: 2rem;
-    min-width: 0;
-}
 
 /* slider */
     .scripture-image-slider {
@@ -620,27 +504,9 @@
         max-width: 1200px;
         min-width: 0;
         height: 100%;
-        max-height: 200px;
+        max-height: 300px;
         object-fit: cover;
         display: block;
-    }
-
-    .scripture-image-slider .prev-button,
-    .scripture-image-slider .next-button {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        background-color: rgba(0, 0, 0, 0.5);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        font-size: 28px;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;;
     }
 
     .scripture-image-slider:hover .prev-button,
@@ -649,118 +515,82 @@
         visibility: visible;
     }
 
-
-.our-services > .studies {
-    display: block;
-    width: 100%;
-    overflow: hidden;
-    border-radius: 10px;
-    padding-left: 30px;
-    box-sizing: border-box;
-}
-
-.studies-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 20px;
-    width: 100%;
-    max-width: 1200px;
-    padding: 0px 30px;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-.studies-text {
-    grid-column: 1;
-    text-align: justify;
-    line-height: 2rem;
-    margin: 0;
-    padding: 0px;
-    min-width: 0;
-}
-
-.studies-image-slider {
-    grid-column: 2;
-    grid-row: 1;
-    position: relative;
-    align-self: center;
-    width: 100%;
-    max-width: 500px;
-    min-width: 0;
-    margin: 0;
-    overflow: hidden;
-    border-radius: 12px;
-}
-
-.studies-image-slider .slide {
-        display: flex;
+    .our-services > .studies {
+        display: block;
         width: 100%;
-        transition: transform 0.5s ease;
+        overflow: hidden;
+        border-radius: 10px;
+        padding-left: 30px;
+        box-sizing: border-box;
     }
 
-.studies-image-slider .slide img {
-    flex: 0 0 100%;
-    width: 100%;
-    max-width: 1200px;
-    min-width: 0;
-    height: 100%;
-    max-height: 400px;
-    object-fit: cover;
-    display: block;
-}
+    .studies-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+        align-items: center;
+        gap: 20px;
+        width: 100%;
+        max-width: 1200px;
+        padding: 0px 0px;
+        margin: 0;
+        box-sizing: border-box;
+    }
 
-.studies-image-slider .prev-button,
-.studies-image-slider .next-button {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 40px;
-    height: 40px;
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    font-size: 28px;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;;
-}
+    .studies-text p {
+        font-size: 26px;
+        grid-column: 1;
+        text-align: justify;
+        line-height: 2.1rem;
+        margin: 0;
+        padding: 0px;
+        min-width: 0;
+    }
 
-.studies-image-slider:hover .prev-button,
-.studies-image-slider:hover .next-button {
-    opacity: 1;
-    visibility: visible;
-}
+    .studies-image-slider {
+        grid-column: 2;
+        grid-row: 1;
+        position: relative;
+        align-self: center;
+        width: 100%;
+        max-width: 500px;
+        min-width: 0;
+        margin: 0;
+        overflow: hidden;
+        border-radius: 12px;
+    }
 
-#pendidikan {
-    scroll-margin-top: 300px;
-}
+    .studies-image-slider .slide {
+            display: flex;
+            width: 100%;
+            transition: transform 0.5s ease;
+        }
 
-.studies summary {
-    font-size: 1.5rem;
-    font-weight:bolder;
-    padding-top: 20px;
-    padding-bottom: 10px;
-    letter-spacing: 5px;
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-}
+    .studies-image-slider .slide img {
+        flex: 0 0 100%;
+        width: 100%;
+        max-width: 1200px;
+        min-width: 0;
+        height: 100%;
+        max-height: 400px;
+        object-fit: cover;
+        display: block;
+    }
 
-.studies summary::webkit-details-marker {
-    display: none;
-}
+    .studies-image-slider:hover .prev-button,
+    .studies-image-slider:hover .next-button {
+        opacity: 1;
+        visibility: visible;
+    }
 
-.studies summary::after{
-    content: "▶";
-    float: left;
-    transition: transform 0.3s ease;
-}
+    #pendidikan {
+        scroll-margin-top: 300px;
+    }
 
-.studies[open] summary::after {
-    transform: rotate(90deg);
+.our-services > .bible-translation,
+.our-services > .studies,
+.our-services > .missionary {
+    padding-left: 30px;
+    box-sizing: border-box;
 }
 
 .missionary-content {
@@ -770,15 +600,16 @@
     gap: 20px;
     width: 100%;
     max-width: 1200px;
-    padding: 0px 30px;
+    padding: 0px 0px;
     margin: 0;
     box-sizing: border-box;
 }
 
-.missionary-text {
+.missionary-text p {
+    font-size: 26px;
     grid-column: 1;
     text-align: justify;
-    line-height: 2rem;
+    line-height: 2.1rem;
     margin: 0;
     padding: 0px;
     min-width: 0;
@@ -815,24 +646,6 @@
     display: block;
 }
 
-.missionary-image-slider .prev-button,
-.missionary-image-slider .next-button {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 40px;
-    height: 40px;
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    font-size: 28px;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;;
-}
-
 .missionary-image-slider:hover .prev-button,
 .missionary-image-slider:hover .next-button {
     opacity: 1;
@@ -843,36 +656,6 @@
     scroll-margin-top: 400px;
 }
 
-.missionary summary {
-    font-size: 1.5rem;
-    font-weight:bolder;
-    padding-bottom: 10px;
-    letter-spacing: 5px;
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-}
-
-.missionary summary::webkit-details-marker {
-    display: none;
-}
-
-.missionary summary::after{
-    content: "▶";
-    float: left;
-    transition: transform 0.3s ease;
-}
-
-.missionary[open] summary::after {
-    transform: rotate(90deg);
-}
-
-.our-services > .bible-translation,
-.our-services > .studies,
-.our-services > .missionary {
-    padding-left: 30px;
-    box-sizing: border-box;
-}
 
 /* =====================================
    OUR VALUES
@@ -1067,6 +850,21 @@
         align-items: center;
         box-sizing: border-box;
         z-index: 2;
+    }
+
+    .impact-description h2 {
+        font-size: 34px;
+        line-height: 1.1;
+        color: var(--navy);
+        margin: 0 0 18px;
+    }
+
+    .impact-description p {
+        line-height: 1.5;
+        font-size: 14px;
+        padding-bottom: 20px;
+        color: var(--text-dark);
+        margin-bottom: 22px;
     }
 
     .impact-image-slider .image-caption p {

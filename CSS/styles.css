@@ -62,6 +62,12 @@ a {
     font-weight: bolder;
 }
 
+summary {
+    font-family: var(--font-title);
+    font-size: var(--text-sub-head);
+    font-weight: bolder;
+}
+
 #backToTop{
     position: fixed;
     right: 25px;
