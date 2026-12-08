@@ -1365,6 +1365,25 @@ body img:not(
         font-size: 32px;
     }
 
+    /* QUOTE */
+    .quote {
+        height: 430px;
+    }
+
+    .quote img {
+        width: 23%;
+    }
+
+    .quote p {
+        width: 75%;
+        font-size: 21px;
+        line-height: 1.7;
+    }
+
+    .quote .chapter {
+        padding-top: 15px;
+    }
+
     /* FOOTER */
     .footer {
         padding: 35px 50px 20px;
@@ -1658,6 +1677,29 @@ body img:not(
         font-size: 16px;
         line-height: 1.5;
         padding-bottom: 0;
+    }
+
+    /* QUOTE */
+    .quote {
+        height: 380px;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    .quote img {
+        width: 28%;
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .quote p {
+        width: 90%;
+        font-size: 19px;
+        line-height: 1.6;
+    }
+
+    .quote .chapter {
+        padding-top: 10px;
     }
 
     /* JOIN US */
@@ -2029,6 +2071,27 @@ body img:not(
     .more {
         font-size: 14px;
         margin: 10px;
+    }
+
+    /* QUOTE */
+    .quote {
+        height: 330px;
+        padding: 20px 15px;
+    }
+
+    .quote img {
+        width: 38%;
+        padding: 10px 0;
+    }
+
+    .quote p {
+        width: 100%;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .quote .chapter {
+        padding-top: 5px;
     }
 
     /* JOIN US */

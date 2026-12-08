@@ -681,51 +681,6 @@ summary::after{
     padding: 25px 10px;
 }
 
-/* slider */
-    /* .impact-image-slider {
-        flex: 1;
-        position: relative ;
-        border-radius: 12px;
-        overflow: hidden;
-        width: 110%;
-        max-width: 500px;
-        
-        touch-action: pan-y;
-        user-select: none;
-        -webkit-user-select: none;
-    }
-
-    .impact-image-slider .slide {
-        display: flex;
-        transition: transform 0.5s ease;
-    }
-
-    .impact-image-slider .slide-item {
-        position: relative;
-        flex: 0 0 100%;
-        height: 200px;
-    }
-
-    .impact-image-slider .slide-item img {
-        width: 120%;
-        height: 100%;
-        object-fit: cover;
-        display: block;
-    }
-
-    .impact-image-slider .image-caption {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: 100%;
-        padding: 25px 20px 10px;
-        text-align: center;
-        justify-content: center;
-        align-items: center;
-        box-sizing: border-box;
-        z-index: 2;
-    } */
-
     .impact-description h2 {
         font-size: 50px;
         line-height: 1.1;
@@ -740,41 +695,6 @@ summary::after{
         color: var(--text-dark);
         margin-bottom: 22px;
     }
-
-    /* .impact-image-slider .image-caption p {
-        font-size: 26px;
-        background-color: rgba(0, 0, 0, 0.8);
-        border-radius: 12px;
-        margin: 0;
-        align-items: center;
-        text-align: center;
-        color: wheat;
-    }
-
-
-    .impact-image-slider .prev-button,
-    .impact-image-slider .next-button {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        background-color: rgba(0, 0, 0, 0.5);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        font-size: 28px;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;;
-    }
-
-    .impact-image-slider:hover .prev-button,
-    .impact-image-slider:hover .next-button {
-        opacity: 1;
-        visibility: visible;
-    } */
 
 .stat-item {
     text-align: center;
@@ -1044,28 +964,72 @@ summary::after{
         gap: 20px;
     }
 
-    /* OUR VALUES */
-    .our-values {
-        grid-template-columns: 1fr;
-        gap: 25px;
+    /* IMPACT SECTION */
+    .impact-section {
+        grid-template-columns: 1fr 1.3fr;
+        gap: 30px;
+        padding: 30px 5%;
     }
 
-    /* IMPACT */
-    .impact-section {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px;
+    .impact-description h2 {
+        font-size: 40px;
+    }
+
+    .impact-description p {
+        font-size: 21px;
     }
 
     .impact-statistics {
-        grid-column: span 2;
+        padding: 20px 8px;
     }
 
-    .impact-image-slider {
-        width: 100%;
+    .stat-item {
+        padding: 10px 5px;
     }
 
-    .impact-image-slider .slide-item img {
-        width: 100%;
+    .stat-item i {
+        font-size: 26px;
+    }
+
+    .stat-item h3 {
+        font-size: 26px;
+        height: 75px;
+    }
+
+    .stat-item p {
+        font-size: 20px;
+    }
+
+
+    /* OUR VALUES */
+    .our-values {
+        gap: 70px 30px;
+        padding: 55px 6%;
+    }
+
+    .values-introduction h2 {
+        font-size: 42px;
+    }
+
+    .values-introduction p {
+        font-size: 22px;
+    }
+
+    .value-item {
+        padding: 10px 12px;
+    }
+
+    .value-item i {
+        font-size: 42px;
+        margin-bottom: 15px;
+    }
+
+    .value-item h3 {
+        font-size: 21px;
+    }
+
+    .peta-jangkauan img {
+        max-width: 100%;
     }
 }
 
@@ -1428,6 +1392,91 @@ summary::after{
     .missionary-image-slider .slide img {
         height: 350px;
     }
+
+     /* IMPACT SECTION */
+    .impact-section {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 45px 6%;
+    }
+
+    .impact-description {
+        padding-left: 0;
+    }
+
+    .impact-description h2 {
+        font-size: 36px;
+    }
+
+    .impact-description p {
+        font-size: 19px;
+        padding-bottom: 0;
+        margin-bottom: 10px;
+    }
+
+    .impact-statistics {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 20px 5px;
+    }
+
+    .stat-item {
+        padding: 10px 5px;
+    }
+
+    .stat-item i {
+        font-size: 25px;
+    }
+
+    .stat-item h3 {
+        font-size: 23px;
+        height: 65px;
+    }
+
+    .stat-item p {
+        font-size: 17px;
+    }
+
+
+    /* OUR VALUES */
+    .our-values {
+        gap: 50px;
+        padding: 50px 6%;
+    }
+
+    .values-introduction h2 {
+        font-size: 36px;
+    }
+
+    .values-introduction p {
+        font-size: 19px;
+        line-height: 1.7;
+    }
+
+    .values-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 10px;
+    }
+
+    .value-item {
+        grid-column: auto !important;
+        border-left: none;
+        border-right: none !important;
+        padding: 15px 10px;
+    }
+
+    .value-item i {
+        font-size: 38px;
+        margin-bottom: 12px;
+    }
+
+    .value-item h3 {
+        font-size: 19px;
+    }
+
+    .peta-jangkauan img {
+        width: 100%;
+    }
+
 }
 
 /* =====================================
@@ -1591,91 +1640,94 @@ summary::after{
         height: 260px;
     }
 
-    /* ================= PETA ================= */
-
-    .peta-pelayanan {
-        padding: 25px 15px;
-    }
-
-    .peta-pelayanan h2 {
-        font-size: 24px;
-    }
-
-    /* ================= OUR VALUES ================= */
-
-    .our-values {
-        padding: 35px 15px;
-    }
-
-    .values-introduction h2 {
-        font-size: 27px;
-    }
-
-    .values-introduction p {
-        font-size: 14px;
-    }
-
-    .values-list {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 15px 5px;
-    }
-
-    .value-item {
-        padding: 10px 5px;
-    }
-
-    .value-item i {
-        font-size: 28px;
-        margin-bottom: 12px;
-    }
-
-    .value-item h3 {
-        font-size: 13px;
-    }
-
-    .value-item p {
-        font-size: 14px;
-        line-height: 1.6;
-    }
-
-    /* ================= IMPACT ================= */
-
+    /* IMPACT SECTION */
     .impact-section {
-        padding: 35px 15px;
-        gap: 25px;
+        gap: 20px;
+        padding: 35px 5%;
     }
 
     .impact-description h2 {
-        font-size: 27px;
+        font-size: 29px;
+        line-height: 1.2;
     }
 
     .impact-description p {
         font-size: 16px;
+        line-height: 1.6;
     }
 
     .impact-statistics {
-        grid-template-columns: 1fr;
-        gap: 10px;
-
-        padding: 20px 10px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        padding: 15px 3px;
+        border-radius: 10px;
     }
 
     .stat-item {
-        border-right: none;
-        border-bottom: 1px solid rgba(201, 162, 77, 0.4);
-        padding: 15px 5px;
+        padding: 8px 3px;
     }
 
-    .stat-item:last-child {
-        border-bottom: none;
+    .stat-item i {
+        font-size: 21px;
+        margin-bottom: 8px;
     }
 
-    .impact-image-slider .slide-item {
-        height: 210px;
+    .stat-item h3 {
+        font-size: 19px;
+        height: 55px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
-    .impact-image-slider .image-caption p {
+    .stat-item p {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+
+    /* OUR VALUES */
+    .our-values {
+        gap: 35px;
+        padding: 40px 5%;
+    }
+
+    .values-introduction h2 {
+        font-size: 29px;
+        line-height: 1.2;
+    }
+
+    .values-introduction p {
         font-size: 16px;
+        line-height: 1.6;
+    }
+
+    .values-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 5px;
+    }
+
+    .value-item {
+        padding: 12px 5px;
+    }
+
+    .value-item i {
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+
+    .value-item h3 {
+        font-size: 16px;
+        line-height: 1.4;
+    }
+
+    .peta-pelayanan {
+        width: 100%;
+        overflow: hidden;
+    }
+
+    .peta-jangkauan img {
+        width: 100%;
+        height: auto;
     }
 
 }
