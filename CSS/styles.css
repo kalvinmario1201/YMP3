@@ -18,7 +18,7 @@
     --text-head: 38px;
     --text-title: 50px;
     --text-sub-head: 26px;
-    --text-paragraph: 20px;
+    --text-paragraph: 21px;
     --text-lg: 32px;
     --text-xl: 40px;
 }
@@ -36,7 +36,7 @@ html {
 h1, h2 {
     font-family: var(--font-heading);
     font-size: var(--text-title);
-    font-weight: bolder;
+    font-weight: normal;
 }
 
 h3, h4 {
@@ -306,84 +306,68 @@ justify-content: center;
 
 /* content (isi) */
 .hero {
-    background-image: 
-        linear-gradient(
-            90deg,
-            rgba(30, 81, 190, 1),
-            rgba(30, 81, 190, 0.7),
-            rgba(30, 81, 190, 0.1)   
-        ),
-        url('../asset/img/background homepage/background\ alam\ papua.jpg');
+    background:
+        url("../asset/img/background homepage/background\ alam\ papua.jpg");
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
     min-height: 400px;
+    overflow: hidden;
     display: flex;
     justify-content:left;
     align-items:center;
-    padding: 95px 0px 0px;
     position: relative;
-    text-align: center;
+    
 }
 
-.hero::before {
-    content: '';
+.hero-overlay {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* overlay gelap */
-    z-index: 0;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 26, 51, 0.96) 0%,
+            rgba(7, 26, 51, 0.80) 40%,
+            rgba(7, 26, 51, 0.15) 100%
+        );
 }
 
-.hero-text {
+.hero-content {
     position: relative;
     z-index: 2;
-    max-width: 1200px;   
-    width: 100%;
-    padding: 0px 0 0px;
-    padding-left: 80px;
+    max-width: 1200px;
+    margin-left: 9%;
+    padding: 100px 0 120px;
+    color: white;
 }
 
-.hero-text .head {
-    color: var(--head);
-    font-weight: bolder;
-    text-align: left;
-    margin-top: 0px;
-    padding-left: 40px;
-    margin-bottom: 10px;
+.section-label h5 {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 35px;
     letter-spacing: 2px;
-    text-transform: uppercase;
+    margin: 15px 0;
 }
 
-.hero-text h4:nth-child(2) {
-    font-size: clamp(2rem,5vw,3rem);
-    margin-bottom: 10px;
-    padding-top: 10px;
-}
-
-.hero-text h1 {
+.head {
     width: 60%;
     font-family: 'Dancing Script', cursive;
     color: var(--white);
     font-size: clamp(3.4rem,6vw,5rem);
     font-weight: 400;
     letter-spacing: 1px;
-    padding-left: 40px;
-    margin-top: 25px;
+    margin: 25px 0;
     text-align: left;
 }
 
-.hero-text .foot {
-    text-align: left;
-    width: 50%;
-    color: white;
-    padding-left: 40px;
-    padding-top: 30px;
-    padding-bottom: 80px;
-    line-height: 1.6rem;
-    font-size: clamp(0.6rem,4vw,1.2rem);
-    font-weight:520;
+span {
+    color: var(--gold);
+}
+
+.hero-content p {
+    line-height: 1.4;
+    max-width: 800px;
+    color: #E5EAF0;
+    margin-bottom: 28px;
 }
 
 .wave-divider {
@@ -399,7 +383,7 @@ justify-content: center;
 
 /* visi */
 .visi-container {
-    background-color: var(--cream);
+    background-color: var(--white);
     display: flex;
     justify-content: center;
     align-items: center;
@@ -504,7 +488,7 @@ justify-content: center;
 }
 
 .dot.active {
-    background-color: var(--gold-light);
+    background-color: blue;
 }
 
 /* content preview */
@@ -607,7 +591,6 @@ justify-content: center;
     display:flex;
     align-items:center;
     gap:0px;
-    background:var(--cream);
     border-radius:30px;
     padding:40px;
     height: 500px;
@@ -650,7 +633,6 @@ justify-content: center;
     color: var(--head);
     margin-top: 0px;
     padding-top: 40px;
-    padding-bottom: 40px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -674,7 +656,7 @@ justify-content: center;
     max-width: 1200px;
     width: 100%;
     margin: 0 auto;
-    padding: 40px 24px;
+    padding: 20px 24px;
     justify-self: center;
     gap: 28px;
 }
@@ -726,11 +708,12 @@ justify-content: center;
 .cuplikan-footer {
     display: flex;
     justify-content: center;
-    margin-top: 20px;
+    margin: 0px;
+    padding-bottom: 40px;
 }
 
 .more {
-    margin: 20px;
+    margin: 10px;
     align-self: flex-end;
     font-weight: bold;
     padding: 10px;
@@ -743,7 +726,7 @@ justify-content: center;
     text-decoration: none;
     background-color: var(--gold);
     border-radius: 18px;
-    color: var(--cream);
+    color: var(--navy);
 }
 
 #support-us {
@@ -816,13 +799,10 @@ justify-content: center;
     transition: opacity 0.5s ease, bottom 0.5s ease;
 }
 
-.join-us-section .join-card:hover img {
-    transform: scale(1.2);
-}
-
 .join-us-section .join-card:hover .join-caption {
     bottom: -50px;
     opacity: 1;
+    color: var(--gold);
 }
 
 .quote {

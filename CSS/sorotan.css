@@ -38,22 +38,9 @@ HERO
     color: white;
 }
 
-.section-label {
-    display: inline-block;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    color: var(--gold);
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-}
-
 .sorotan-hero h1 {
-    font-family: var(--font);
-    font-size: clamp(40px, 5vw, 62px);
-    line-height: 1.05;
     font-weight: normal;
-    margin: 0 0 20px;
+    margin: 0 0 30px;
 }
 
 .sorotan-hero h1 span {
@@ -61,9 +48,8 @@ HERO
 }
 
 .sorotan-hero p {
-    font-size: 14px;
-    line-height: 1.9;
-    max-width: 460px;
+    line-height: 1.4;
+    max-width: 600px;
     color: #E5EAF0;
     margin-bottom: 28px;
 }
@@ -95,7 +81,7 @@ KATEGORI
     background: #FFFFFF;
     color: var(--navy);
     font-family: var(--body-font);
-    font-size: 13px;
+    font-size: 20px;
     font-weight: 600;
     cursor: pointer;
     transition: 0.3s;
@@ -103,7 +89,7 @@ KATEGORI
 }
 
 .category-btn:hover {
-    background: #EFE6D4;
+    background: var(--gold);
 }
 
 .category-btn.active {
@@ -112,7 +98,7 @@ KATEGORI
 }
 
 .category-btn i {
-    font-size: 15px;
+    font-size: 20px;
 }
 
 /* =========================================
@@ -213,7 +199,7 @@ FEATURED CARD
     background:
         linear-gradient(
             transparent 30%,
-            rgba(0, 0, 0, 0.85) 100%
+            rgba(0, 0, 0, 0.85) 80%
         );
 }
 
@@ -226,7 +212,7 @@ FEATURED CARD
     background: var(--gold);
     color: var(--navy);
     border-radius: 30px;
-    font-size: 12px;
+    font-size: 20px;
     font-weight: 700;
 }
 
@@ -237,7 +223,6 @@ FEATURED CARD
     bottom: 0;
     left: 0;
     z-index: 2;
-    
     padding: 25px;
     color: var(--white);
 }
@@ -247,19 +232,18 @@ FEATURED CARD
     align-items: center;
     gap: 7px;
     color: var(--white);
-    font-size: 12px;
+    font-size: 20px;
     font-weight: 600;
 }
 
 .featured-overlay h2 {
-    font-family: var(--heading-font);
-    font-size: 25px;
+    font-size: 30px;
     line-height: 1.3;
     margin: 12px 0;
+    color: var(--gold-light);
 }
 
 .featured-overlay p {
-    font-size: 14px;
     line-height: 1.6;
     margin-bottom: 15px;
     max-width: 500px;
@@ -290,47 +274,31 @@ NEWS CONTENT
 }
 
 .news-content h2 {
-    font-family: var(--heading-font);
-    font-size: 17px;
+    font-size: 20px;
     line-height: 1.4;
     margin-bottom: 8px;
     color: var(--navy);
 }
 
 .news-content h3 {
-    font-family: var(--heading-font);
-    font-size: 16px;
+    font-size: 20px;
     line-height: 1.4;
     margin-bottom: 8px;
     color: var(--navy);
 }
 
 .news-content p {
-    font-size: 13px;
+    font-size: 18px;
     line-height: 1.5;
     color: var(--text-dark);
     margin-bottom: 12px;
 }
 
-.read-more {
+.sorotan-news .more {
     display: inline-flex;
     align-items: center;
     align-self: flex-end;
-    margin-top: auto;
     gap: 9px;
-    color: #B98220;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.read-more:hover {
-    color: var(--navy);
-    gap: 14px;
-    padding: 4px 4px;
-    border-radius: 12px;
-    background-color: #E5BE69;
 }
 
 /* =========================================
@@ -403,19 +371,8 @@ PAGINATION
     margin: 0;
 }
 
-.bulletin-label {
-    display: inline-block;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    color: var(--gold-light);
-    font-size: 19px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-}
-
 .bulletin-heading h2 {
-    font-family: var(--font-heading);
-    font-size: 34px;
+    font-size: 50px;
     line-height: 1.1;
     color: var(--cream);
     margin: 0 0  15px;
@@ -426,9 +383,9 @@ PAGINATION
 }
 
 .bulletin-heading p {
-    max-width: 320px;
+    max-width: 800px;
+    font-size: 26px;
     color: var(--cream);
-    font-size: 16px;
     line-height: 1.8;
 }
 
@@ -444,29 +401,6 @@ PAGINATION
     margin: 0;
     padding: 0;
 }
-
-.bulletin-all {
-    display: flex;
-    align-items: center;    
-    min-width: none;;
-    max-width: 170px;
-    padding: 9px 17px;
-    gap: 25px;
-    border: 1px solid var(--gold-light);
-    border-radius: 30px;
-    color: var(--cream);
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 700;
-    transition: 0.3s;
-}
-
-.bulletin-all:hover {
-    background: var(--gold-light);
-    border-color: var(--navy);
-    color: var(--navy);
-}
-
 
 /* =========================================
    BULLETIN GRID
@@ -565,18 +499,17 @@ PAGINATION
     margin-bottom: 5px;
 }
 
-.bulletin-content h3 {
-    font-family: var(--heading-font);
+.bulletin-content h2 {
     color: var(--navy);
-    font-size: 21px;
+    font-size: 28px;
     line-height: 1.35;
-    min-height: 60px;
+    min-height: 110px;
     margin-bottom: 5px;
 }
 
 .bulletin-content p {
     color: var(--navy);
-    font-size: 16px;
+    font-size: 24px;
     line-height: 1.45;
     margin-bottom: 8px;
 }
@@ -601,14 +534,15 @@ PAGINATION
     gap: 5px;
     color: var(--navy);
     text-decoration: none;
-    font-size: 12px;
+    font-size: 18px;
     font-weight: 700;
     white-space: nowrap;
     transition: 0.3s;
 }
 
 .bulletin-read:hover {
-    color: #B98220;
+    color: var(--gold);
+    border-radius: 18px;
 }
 
 .bulletin-download {
@@ -622,7 +556,7 @@ PAGINATION
     background: #F1EBDD;
     color: var(--navy);
     text-decoration: none;
-    font-size: 10px;
+    font-size: 18px;
     position: relative;
     z-index: 1;
     transition: 0.3s;
@@ -635,80 +569,6 @@ PAGINATION
     color: var(--navy);
 }
 
-/* =========================================
-QUOTE BANNER
-========================================= */
-
-.sorotan-quote {
-    position: relative;
-    min-height: 115px;
-    margin: 0 3.5% 30px;
-    border-radius: 25px;
-    overflow: hidden;
-    background:
-        url("../asset/img/background homepage/Misty Mountain Village at Sunrise.png")
-        center / cover no-repeat;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 25px 30px;
-}
-
-.quote-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(5, 22, 43, 0.75);
-}
-
-.quote-content {
-    position: relative;
-    z-index: 2;
-    text-align: center;
-    color: var(--white);
-}
-
-.quote-content blockquote {
-    font-family: var(--heading-font);
-    font-size: 20px;
-    font-style: italic;
-}
-
-.quote-reference {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 15px;
-    margin-top: 12px;
-    color: var(--gold);
-    font-weight: 700;
-}
-
-.quote-reference span {
-    width: 70px;
-    height: 1px;
-    background: var(--gold);
-}
-
-.quote-button {
-    position: absolute;
-    right: 30px;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 13px 22px;
-    border-radius: 30px;
-    background: var(--gold);
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.quote-button:hover {
-    background: var(--gold-hover);
-}
 
 /* =========================================
 RESPONSIVE
