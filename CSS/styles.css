@@ -1809,8 +1809,8 @@ body img:not(
     }
 
     .support a {
-        font-size: 11px;
-        padding: 7px 9px;
+        font-size: 12px;
+        padding: 3px 5px;
     }
 
     /* HERO */
@@ -1914,35 +1914,35 @@ body img:not(
     }
 
     .card-container {
-        padding: 0 10px;
+        padding: 40px 10px;
         gap: 20px;
     }
 
     .card-container .content {
         width: 100%;
-        max-width: 250px;
+        max-width: 320px;
         flex: 1 1 100%;
         border-radius: 12px;
     }
 
     .card-container img {
-        width: 45px;
-        height: 45px;
-        padding: 20px 0 5px 15px;
+        width: 60px;
+        height: 60px;
+        padding: 20px 0 10px 20px;
     }
 
     .card-container h5 {
-        font-size: 18px;
+        font-size: 26px;
         height: auto;
-        padding: 0 10px 5px 15px;
+        padding: 0 10px 5px 20px;
     }
 
     .card-container p {
-        font-size: 15px;
-        line-height: 23px;
+        font-size: 19px;
+        line-height: 25px;
         height: auto;
         min-height: 0;
-        padding: 0 15px 8px;
+        padding: 0 20px 8px;
     }
 
     .card-container .more {
@@ -1992,11 +1992,12 @@ body img:not(
     }
 
     .cuplikan-image {
-        height: 350px;
+        height: 400px;
         max-height: none;
         width: 100%;
-        max-width: 300px;
+        max-width: 400px;
         border-radius: 12px;
+        justify-self: center;
     }
 
     .cuplikan-image img {
@@ -2047,9 +2048,10 @@ body img:not(
 
     .join-us-section .join-caption {
         font-size: 12px;
-        bottom: -40px;
+        bottom: -45px;
         white-space: normal;
-        width: 110px;
+        width: 120px;
+        justify-content: center;
     }
 
     /* FOOTER */
