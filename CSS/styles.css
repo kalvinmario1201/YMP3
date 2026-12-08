@@ -825,14 +825,14 @@ justify-content: center;
     opacity: 1;
 }
 
-/* .quote {
+.quote {
     background-image: url('../asset/img/background homepage/Golden Sunrise Over Misty Mountains.png');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     border-bottom: solid;
     border-color: #D4A84F;
-    height: 400px;
+    height: 500px;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -874,7 +874,7 @@ z-index: 0;
 .quote .chapter {
     color: wheat;
     padding-top: 30px;
-} */
+}
 
 /* footer */
 .footer {
