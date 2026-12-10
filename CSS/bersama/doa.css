@@ -137,7 +137,13 @@
    NEWSLETTER SECTION
 ================================================== */
 .prayer-newsletters {
-    padding: 70px 5%;
+    display: grid;
+    grid-template-columns: 500px minmax(0, 2fr);
+    align-items: center;
+    gap: 90px;
+
+    padding: 70px 4.5%;
+
     background:
         linear-gradient(
             180deg,
@@ -145,18 +151,17 @@
             rgba(7, 26, 51, 0.35) 40%,
             rgba(7, 26, 51, 0.95) 100%
         );
-    background-position: center 70%;
 }
 
 /* HEADING */
 .newsletter-heading {
-    max-width: 650px;
-    margin: 0 auto 45px;
-    text-align: center;
+    width: 100%;
+    margin: 0;
+    text-align: left;
 }
 
 .newsletter-heading h2 {
-    font-size: 60px;
+    font-size: 42px;
     font-weight: normal;
     line-height: 1.15;
     color: var(--navy);
@@ -164,8 +169,9 @@
 }
 
 .newsletter-heading p {
-    line-height: 1.7;
     font-size: 26px;
+    line-height: 1.7;
+    font-size: 17px;
     color: var(--cream);
 }
 
@@ -176,15 +182,19 @@
 .newsletter-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 22px;
+    gap: 16px;
+
+    min-width: 0;
 }
 
 .newsletter-card {
     min-width: 0;
     border-radius: 12px;
     overflow: hidden;
+
     box-shadow:
         0 5px 20px rgba(7, 26, 51, 0.10);
+
     transition: transform 0.35s ease;
 }
 
@@ -192,10 +202,9 @@
     transform: translateY(-7px);
 }
 
-/* IMAGE */
 .newsletter-image {
     position: relative;
-    height: 300px;
+    height: 210px;
     overflow: hidden;
 }
 
@@ -397,16 +406,26 @@
 
     }
 
+    .prayer-newsletters {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .newsletter-heading {
+        max-width: 650px;
+    }
+
+    .newsletter-heading h2 {
+        font-size: 38px;
+    }
+
     .newsletter-grid {
-
-        grid-template-columns: repeat(2, 1fr);
-
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
     }
 
     .newsletter-image {
-
-        height: 320px;
-
+        height: 260px;
     }
 
     .prayer-closing {
@@ -523,16 +542,25 @@
 
     }
 
+    .prayer-newsletters {
+        padding: 50px 5%;
+    }
+
+    .newsletter-heading h2 {
+        font-size: 32px;
+    }
+
+    .newsletter-heading p {
+        font-size: 16px;
+    }
+
     .newsletter-grid {
-
         grid-template-columns: 1fr;
-
+        gap: 20px;
     }
 
     .newsletter-image {
-
-        height: 300px;
-
+        height: 280px;
     }
 
     .prayer-closing {
