@@ -138,9 +138,9 @@
 ================================================== */
 .prayer-newsletters {
     display: grid;
-    grid-template-columns: 500px minmax(0, 2fr);
+    grid-template-columns: 600px minmax(0, 2fr);
     align-items: center;
-    gap: 90px;
+    gap: 100px;
 
     padding: 70px 4.5%;
 
@@ -150,7 +150,9 @@
             rgba(7, 26, 51, 0.05) 0%,
             rgba(7, 26, 51, 0.35) 40%,
             rgba(7, 26, 51, 0.95) 100%
-        );
+        ),
+        url("../../asset/img/background homepage/MVIMG_20260507_175305 (1).jpg")
+        center 70% / cover;
 }
 
 /* HEADING */
@@ -161,133 +163,186 @@
 }
 
 .newsletter-heading h2 {
-    font-size: 42px;
+    font-size: 51px;
     font-weight: normal;
     line-height: 1.15;
-    color: var(--navy);
+    color: var(--cream);
     margin-bottom: 18px;
 }
 
 .newsletter-heading p {
     font-size: 26px;
     line-height: 1.7;
-    font-size: 17px;
+    font-size: 26px;
     color: var(--cream);
 }
 
 /* ==================================================
-   NEWSLETTER GRID
+   PRAYER SUBSCRIPTION
 ================================================== */
 
-.newsletter-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px;
+.prayer-subscription {
+    padding: 35px;
+    background: transparent;
 
-    min-width: 0;
-}
-
-.newsletter-card {
-    min-width: 0;
-    border-radius: 12px;
-    overflow: hidden;
+    border: 2px solid rgba(201, 162, 77, 1);
+    border-radius: 15px;
 
     box-shadow:
-        0 5px 20px rgba(7, 26, 51, 0.10);
-
-    transition: transform 0.35s ease;
+        0 10px 35px rgba(7, 26, 51, 0.12);
 }
 
-.newsletter-card:hover {
-    transform: translateY(-7px);
+/* HEADING */
+
+.subscription-heading {
+    margin-bottom: 25px;
 }
 
-.newsletter-image {
-    position: relative;
-    height: 210px;
-    overflow: hidden;
-}
-
-.newsletter-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.6s ease;
-}
-
-.newsletter-card:hover .newsletter-image img {
-    transform: scale(1.08);
-}
-
-
-/* IMAGE OVERLAY */
-.newsletter-image-overlay {
-    position: absolute;
-    inset: 0;
-    background:
-        linear-gradient(
-            180deg,
-            rgba(7, 26, 51, 0.05) 0%,
-            rgba(7, 26, 51, 0.35) 40%,
-            rgba(7, 26, 51, 0.95) 100%
-        );
-}
-
-/* DATE */
-.newsletter-date {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    padding: 9px 15px;
-    border-radius: 30px;
-    background: var(--gold);
-    color: var(--navy);
-    font-family: var(--font-link);
-    font-size: 12px;
-    font-weight: bold;
-    z-index: 2;
-}
-
-/* CARD CONTENT */
-.newsletter-card-content {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    padding: 22px;
-    color: var(--white);
-    z-index: 2;
-}
-
-.newsletter-card-content h2 {
-    font-size: 23px;
+.subscription-heading h3 {
+    font-size: 40px;
     font-weight: normal;
-    line-height: 1.2;
-    margin-bottom: 12px;
+    color: var(--gold);
+    margin-bottom: 10px;
 }
 
-.newsletter-card-content p {
-    line-height: 1.5;
-    font-size: 18px;
-    color: #E5EAF0;
-    margin-bottom: 18px;
+.subscription-heading p {
+    font-size: 20px;
+    line-height: 1.6;
+    color: var(--cream);
 }
 
-.newsletter-card-content a {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    color: var(--gold-light);
+/* ==================================================
+   FORM GROUP
+================================================== */
+
+.prayer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
     font-family: var(--font-link);
-    font-size: 14px;
+    font-size: 18px;
     font-weight: bold;
-    text-decoration: none;
+    color: var(--gold);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    color: var(--navy);
+    background: #F8F9FB;
+
+    border: 1px solid #D8DEE7;
+    border-radius: 8px;
+
+    outline: none;
     transition: 0.3s ease;
 }
 
-.newsletter-card-content a:hover {
+.form-group input::placeholder {
+    color: #9CA3AF;
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 0 3px rgba(201, 162, 77, 0.12);
+}
+
+/* ==================================================
+   FORM CONSENT
+================================================== */
+
+.form-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.form-consent input {
+    width: 17px;
+    height: 17px;
+    margin-top: 3px;
+
+    accent-color: var(--gold);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.form-consent label {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--cream);
+    cursor: pointer;
+}
+
+/* ==================================================
+   PRAYER SUBMIT BUTTON
+================================================== */
+
+.prayer-submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 15px 22px;
+
+    background: transparent;
     color: var(--white);
+
+    border: none;
+    border-radius: 50px;
+
+    font-family: var(--font-link);
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.35s ease;
+}
+
+.prayer-submit:hover {
+    border: 2px solid var(--gold);
+    color: var(--gold);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 7px 18px rgba(201, 162, 77, 0.25);
+}
+
+.prayer-submit i {
+    transition: transform 0.3s ease;
+}
+
+.prayer-submit:hover i {
+    transform: translateX(5px);
+}
+
+/* ==================================================
+   FORM NOTE
+================================================== */
+
+.form-note {
+    text-align: center;
+    font-size: 12px;
+    color: #94A3B8;
+    margin-top: -8px;
 }
 
 /* ==================================================
@@ -408,24 +463,22 @@
 
     .prayer-newsletters {
         grid-template-columns: 1fr;
-        gap: 30px;
+        gap: 40px;
+
+        padding: 65px 6%;
     }
 
     .newsletter-heading {
-        max-width: 650px;
+        max-width: 700px;
     }
 
     .newsletter-heading h2 {
-        font-size: 38px;
+        font-size: 42px;
     }
 
-    .newsletter-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
-    }
-
-    .newsletter-image {
-        height: 260px;
+    .prayer-subscription {
+        width: 100%;
+        max-width: 700px;
     }
 
     .prayer-closing {
@@ -471,10 +524,25 @@
 
     }
 
-    .newsletter-heading {
+    .prayer-newsletters {
+        padding: 55px 5%;
+        gap: 30px;
+    }
 
-        max-width: 100%;
+    .newsletter-heading h2 {
+        font-size: 36px;
+    }
 
+    .newsletter-heading p {
+        font-size: 16px;
+    }
+
+    .prayer-subscription {
+        padding: 25px;
+    }
+
+    .subscription-heading h3 {
+        font-size: 23px;
     }
 
     .prayer-closing {
@@ -543,24 +611,28 @@
     }
 
     .prayer-newsletters {
-        padding: 50px 5%;
+        padding: 45px 5%;
     }
 
     .newsletter-heading h2 {
         font-size: 32px;
     }
 
-    .newsletter-heading p {
-        font-size: 16px;
+    .prayer-subscription {
+        padding: 20px;
     }
 
-    .newsletter-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
+    .subscription-heading h3 {
+        font-size: 21px;
     }
 
-    .newsletter-image {
-        height: 280px;
+    .form-group input {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .prayer-submit {
+        font-size: 14px;
     }
 
     .prayer-closing {

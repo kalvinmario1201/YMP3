@@ -310,11 +310,11 @@ justify-content: center;
         url("../asset/img/background homepage/background\ alam\ papua.jpg");
     background-size: cover;
     background-position: center;
-    min-height: 400px;
+    max-height: 600px;
     overflow: hidden;
     display: flex;
     justify-content:left;
-    align-items:center;
+    align-items: first baseline ;
     position: relative;
     
 }
