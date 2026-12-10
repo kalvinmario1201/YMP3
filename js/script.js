@@ -116,6 +116,17 @@ const newsGrid = document.querySelector("#newsGrid");
 
 const newsCards = document.querySelectorAll("#newsGrid .news-card");
 
+// FLYER SLIDER
+const flyerSlider = document.querySelector(".flyer-slider");
+
+// form pendaftaran
+const applicationForm = document.getElementById("serviceApplicationForm");
+const applicationStatus = document.getElementById("applicationStatus");
+
+// form komentar
+const commentForm = document.getElementById("serviceCommentForm");
+const commentStatus = document.getElementById("commentStatus");
+
 const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -1156,5 +1167,163 @@ if (printButton) {
 
     printButton.addEventListener("click", () => {
         window.print();
+    });
+}
+
+// FLYER SLIDER
+if (flyerSlider) {
+    const track = flyerSlider.querySelector(".flyer-track");
+    const cards = [...track.querySelectorAll(".flyer-card")];
+
+    const prevButton = document.querySelector(".flyer-prev");
+    const nextButton = document.querySelector(".flyer-next");
+    const dotsContainer = document.querySelector(".flyer-dots");
+
+    let currentIndex = 0;
+    let maxIndex = 0;
+    let cardStep = 0;
+    let maxScroll = 0;
+
+    function updateFlyerSlider() {
+        if (!cards.length || !flyerSlider.clientWidth) return;
+
+        const cardStyle = getComputedStyle(track);
+
+        const gap = parseFloat(cardStyle.columnGap) || 0;
+
+        cardStep = cards[0].offsetWidth + gap;
+
+        maxScroll = Math.max(
+            0,
+            track.scrollWidth = flyerSlider.clientWidth
+        );
+
+        maxIndex = Math.max(
+            0,
+            Math.ceil(maxScroll / cardStep)
+        );
+
+        currentIndex = Math.min(currentIndex, maxIndex);
+
+        track.style.transform =
+                `translateX(-${Math.min(
+                    currentIndex * cardStep,
+                    maxScroll
+                )}px)`;
+
+        updateFlyerControls();
+    }
+
+    function createFlyerDots() {
+        dotsContainer.innerHTML = "";
+
+        for (let i = 0; i <= maxIndex; i++) {
+            const dot = document.createElement("button");
+
+            dot.type = "button";
+
+            dot.setAttribute(
+                "aria-label",
+                `Tampilkan posisi flyer ${i + 1}`
+            );
+
+            dot.addEventListener("click", () => {
+                currentIndex = i;
+
+                updateFlyerSlider();
+
+            });
+
+            dotsContainer.appendChild(dot);
+        }
+
+        updateFlyerControls();
+    }
+
+    function updateFlyerControls() {
+        prevButton.disabled = currentIndex === 0;
+
+        nextButton.disabled = currentIndex >= maxIndex;
+
+        const dots = dotsContainer.querySelectorAll("button");
+
+        dots.forEach((dot, index) => {
+            dot.classList.toggle(
+                "active",
+                index === currentIndex
+            );
+
+            dot.setAttribute(
+                "aria-current",
+                index === currentIndex ? "ture" : "false"
+            );
+        });
+
+        const hasOverflow = maxIndex > 0;
+
+            prevButton.hidden = !hasOverflow;
+            nextButton.hidden = !hasOverflow;
+            dotsContainer.hidden = !hasOverflow;
+    }
+
+    prevButton.addEventListener("click", () => {
+        if (currentIndex > 0) {
+            currentIndex--;
+            updateFlyerSlider();
+        }
+    });
+
+    nextButton.addEventListener("click", () => {
+        if (currentIndex < maxIndex) {
+            currentIndex++;
+
+            updateFlyerSlider
+        }
+    });
+
+    function initializeFlyerSlider() {
+        updateFlyerSlider();
+
+        createFlyerDots();
+
+        updateFlyerSlider();
+
+    }
+
+    window.addEventListener(
+        "resize",
+        initializeFlyerSlider
+    );
+
+    // memperbarui slider ketika section yang sebelumnya tersembunyi mulai ditampilkan
+    if ("ResizeObserver" in window) {
+        const flyerObserver = new ResizeObserver(() => {
+            initializeFlyerSlider();
+        });
+
+        flyerObserver.observe(flyerSlider);
+    }
+    initializeFlyerSlider();
+
+}
+
+if (applicationForm) {
+    applicationForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!applicationForm.reportValidity()) return;
+
+        applicationStatus.textContent =
+            "Formulir berhasil divalidasi. Silahkan hubungkan formulir dengan layanan pengiriman data YMP3";
+    });
+}
+
+if (commentForm) {
+    commentForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!commentForm.reportValidity()) return;
+
+        commentStatus.textContent =
+            "Komentar berhasil divalidasi. Formulir belum terhubung dengan sistem pengiriman YMP3";
     });
 }

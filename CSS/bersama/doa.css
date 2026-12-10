@@ -152,7 +152,7 @@
             rgba(7, 26, 51, 0.95) 100%
         ),
         url("../../asset/img/background homepage/MVIMG_20260507_175305 (1).jpg")
-        center 70% / cover;
+        center 65% / cover;
 }
 
 /* HEADING */
@@ -276,7 +276,6 @@
     width: 17px;
     height: 17px;
     margin-top: 3px;
-
     accent-color: var(--gold);
     cursor: pointer;
     flex-shrink: 0;
@@ -297,33 +296,22 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 12px;
-
+    gap: 10px;
     width: 100%;
     padding: 15px 22px;
-
     background: transparent;
     color: var(--white);
-
     border: none;
     border-radius: 50px;
-
     font-family: var(--font-link);
     font-size: 15px;
     font-weight: bold;
-
     cursor: pointer;
     transition: 0.35s ease;
 }
 
 .prayer-submit:hover {
-    border: 2px solid var(--gold);
     color: var(--gold);
-
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 7px 18px rgba(201, 162, 77, 0.25);
 }
 
 .prayer-submit i {
@@ -331,7 +319,7 @@
 }
 
 .prayer-submit:hover i {
-    transform: translateX(5px);
+    transform: translateX(10px);
 }
 
 /* ==================================================

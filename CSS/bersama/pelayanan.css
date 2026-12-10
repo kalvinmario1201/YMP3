@@ -1,0 +1,734 @@
+/* ================= HERO ================= */
+
+.service-hero {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 23, 45, 0.97) 0%,
+            rgba(5, 23, 45, 0.88) 35%,
+            rgba(5, 23, 45, 0.25) 100%
+        ),
+        url("../asset/img/bersama-ymp3/pelayanan-banner.jpg");
+
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.service-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 650px;
+}
+
+.section-label {
+    display: inline-block;
+    letter-spacing: 1.5px;
+    margin-bottom: 15px;
+}
+
+.service-hero h1 {
+    line-height: 1.12;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.service-hero h1 span {
+    display: block;
+    color: var(--gold);
+}
+
+.service-hero p {
+    max-width: 650px;
+    line-height: 1.7;
+    color: #E5EAF0;
+    margin-bottom: 25px;
+}
+
+
+/* ================= FOCUS PELAYANAN ================= */
+.service-focus {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 40px clamp(25px, 6vw, 90px);
+    background: var(--white);
+    border-bottom: 1px solid rgba(7, 26, 51, 0.08);
+}
+
+.service-focus-item {
+    text-align: center;
+    padding: 10px 25px;
+    border-right: 1px solid rgba(212, 168, 79, 0.55);
+}
+
+.service-focus-item:last-child {
+    border-right: none;
+}
+
+.service-focus-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 13px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--navy);
+    color: var(--gold);
+    border-radius: 50%;
+    font-size: 35px;
+}
+
+.service-focus-item h2 {
+    color: var(--navy);
+    font-size: 30px;
+    margin-bottom: 5px;
+    min-height: 90px;
+}
+
+.service-focus-item p {
+    font-size: 21px;
+    line-height: 1.6;
+    max-width: 230px;
+    margin: auto;
+}
+
+
+/* ================= HEADING SECTION ================= */
+
+.service-section-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+}
+
+.service-section-heading h2{
+    color: var(--navy);
+    line-height: 1.2;
+    margin-bottom: 13px;
+}
+
+.application-heading h2,
+.comments-intro h2 {
+    color: var(--gold-light);
+    line-height: 1.2;
+    margin-bottom: 13px;
+}
+
+.service-section-heading p{
+    color: var(--cream);
+    font-size: 28px;
+    line-height: 1.7;
+}
+
+.application-heading p {
+    color: var(--navy);
+    font-size: 28px;
+    line-height: 1.7;
+}
+
+
+/* ================= FLYER ================= */
+
+.service-flyers {
+    padding: 65px clamp(20px, 5vw, 75px);
+    background:
+        linear-gradient(
+            180deg,
+            rgba(7, 26, 51, 0.15) 0%,
+            rgba(7, 26, 51, 0.45) 40%,
+            rgba(7, 26, 51, 1) 100%
+        );
+}
+
+.flyer-slider-wrapper {
+    position: relative;
+    max-width: 1500px;
+    margin: auto;
+    padding: 0 40px;
+}
+
+.flyer-slider {
+    overflow: hidden;
+    width: 100%;
+}
+
+.flyer-track {
+    display: flex;
+    gap: 22px;
+    transition: transform 0.55s ease;
+    will-change: transform;
+}
+
+.flyer-card {
+    flex: 0 0 calc((100% - 44px) / 3);
+    min-width: 0;
+    background: var(--white);
+    border: 1px solid rgba(7, 26, 51, 0.08);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(7, 26, 51, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.flyer-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(7, 26, 51, 0.13);
+}
+
+.flyer-image {
+    height: 210px;
+    overflow: hidden;
+    background: #EAE6DC;
+}
+
+.flyer-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.flyer-card:hover .flyer-image img {
+    transform: scale(1.05);
+}
+
+.flyer-info {
+    padding: 22px;
+}
+
+.flyer-category {
+    display: inline-block;
+    color: #A47A2F;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.flyer-info h3 {
+    font-family: var(--font-heading);
+    font-size: 21px;
+    color: var(--service-navy);
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.flyer-info p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #687386;
+    margin-bottom: 18px;
+}
+
+.flyer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--service-navy);
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.flyer-link:hover {
+    color: #B88A36;
+}
+
+.flyer-nav-button {
+    position: absolute;
+    top: 40%;
+    z-index: 3;
+    width: 42px;
+    height: 42px;
+    border: 1px solid rgba(7, 26, 51, 0.15);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--service-navy);
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: 0.3s ease;
+}
+
+.flyer-nav-button:hover {
+    background: var(--service-navy);
+    color: var(--service-gold);
+}
+
+.flyer-prev {
+    left: -5px;
+}
+
+.flyer-next {
+    right: -5px;
+}
+
+.flyer-nav-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.flyer-dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    margin-top: 30px;
+}
+
+.flyer-dots button {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: #C9C9C9;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.flyer-dots button.active {
+    width: 25px;
+    border-radius: 10px;
+    background: var(--service-gold);
+}
+
+
+/* ================= FORM PENDAFTARAN ================= */
+
+.service-application {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.5fr);
+    max-width: 1500px;
+    margin: 20px auto 60px;
+    padding: 0 25px;
+}
+
+.application-image {
+    position: relative;
+    min-height: 550px;
+    display: flex;
+    align-items: flex-end;
+    padding: 35px;
+    overflow: hidden;
+    border-radius: 15px 0 0 15px;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(5, 23, 45, 0.88),
+            rgba(5, 23, 45, 0.05)
+        ),
+        url("../asset/img/bersama-ymp3/pelayanan-quote.jpg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.application-image-content {
+    position: relative;
+    z-index: 2;
+    color: var(--white);
+}
+
+.application-image-content span h5{
+    color: var(--gold);
+    margin: 0;
+    letter-spacing: 1.5px;
+}
+
+.application-image-content h2 {
+    line-height: 1.2;
+    margin: 15px 0;
+    color: var(--white);
+}
+
+.application-image-content h2 span {
+    color: var(--gold-light);
+    font-weight: bolder;
+}
+
+.application-image-content p {
+    line-height: 1.7;
+    color: #E5EAF0;
+}
+
+.application-content {
+    padding: 45px clamp(25px, 4vw, 55px);
+    background: var(--white);
+    border-radius: 0 15px 15px 0;
+    box-shadow: 0 5px 20px rgba(7, 26, 51, 0.07);
+}
+
+.application-heading h2 {
+    color: var(--navy);
+}
+
+.application-heading p {
+    color: #687386;
+    margin-bottom: 25px;
+}
+
+.service-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    max-width: 350px;
+}
+
+.form-group label {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--navy);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #D9DDE3;
+    border-radius: 7px;
+    background: #FCFCFB;
+    color: var(--service-text);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input,
+.form-group select {
+    min-height: 46px;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--service-gold);
+    box-shadow: 0 0 0 3px rgba(212, 168, 79, 0.13);
+}
+
+.form-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.form-consent input {
+    margin-top: 4px;
+    accent-color: var(--service-navy);
+}
+
+.form-consent label {
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.application-submit,
+.comment-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: fit-content;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 30px;
+    background: var(--navy);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.application-submit:hover,
+.comment-submit:hover {
+    background: var(--service-gold);
+    color: var(--service-navy);
+    transform: translateY(-2px);
+}
+
+.form-status {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #526B49;
+}
+
+
+/* ================= KOMENTAR ================= */
+
+.service-comments {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    gap: 45px;
+    max-width: 1450px;
+    margin: 0 auto 60px;
+    padding: 40px clamp(25px, 5vw, 65px);
+    background: var(--white);
+    border: 1px solid rgba(7, 26, 51, 0.08);
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(7, 26, 51, 0.06);
+}
+
+.comments-intro {
+    padding-right: 35px;
+    border-right: 1px solid rgba(212, 168, 79, 0.4);
+}
+
+.comments-icon {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    background: var(--gold);
+    color: var(--navy);
+    border-radius: 50%;
+    font-size: 40px;
+}
+
+.comments-intro h2 {
+    color: var(--navy);
+}
+
+.comments-intro p {
+    line-height: 1.8;
+    color: #687386;
+}
+
+.comments-form-wrapper h2 {
+    font-size: 35px;
+    color: var(--navy);
+    margin-bottom: 22px;
+}
+
+.service-comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media screen and (max-width: 1080px) {
+
+    .service-hero {
+        min-height: 390px;
+    }
+
+    .flyer-card {
+        flex-basis: calc((100% - 22px) / 2);
+    }
+
+    .service-application {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    }
+
+    .application-content {
+        padding: 35px 25px;
+    }
+
+    .service-comments {
+        gap: 25px;
+    }
+
+}
+
+
+@media screen and (max-width: 768px) {
+
+    .service-hero {
+        min-height: 370px;
+        padding: 60px 30px;
+        background-position: 60% center;
+    }
+
+    .service-hero p {
+        max-width: 430px;
+        font-size: 15px;
+    }
+
+    .service-focus {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 30px 20px;
+        row-gap: 25px;
+    }
+
+    .service-focus-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .service-flyers {
+        padding: 50px 20px;
+    }
+
+    .flyer-card {
+        flex-basis: 100%;
+    }
+
+    .flyer-image {
+        height: 230px;
+    }
+
+    .service-application {
+        grid-template-columns: 1fr;
+        margin: 10px 20px 45px;
+        padding: 0;
+    }
+
+    .application-image {
+        min-height: 300px;
+        border-radius: 15px 15px 0 0;
+    }
+
+    .application-content {
+        border-radius: 0 0 15px 15px;
+    }
+
+    .service-comments {
+        grid-template-columns: 1fr;
+        margin: 0 20px 45px;
+        padding: 30px 25px;
+    }
+
+    .comments-intro {
+        padding-right: 0;
+        padding-bottom: 25px;
+        border-right: none;
+        border-bottom: 1px solid rgba(212, 168, 79, 0.4);
+    }
+
+}
+
+
+@media screen and (max-width: 480px) {
+
+    .service-hero {
+        min-height: 380px;
+        padding: 50px 22px;
+        background-position: 65% center;
+    }
+
+    .service-hero h1 {
+        font-size: 35px;
+    }
+
+    .service-hero p {
+        font-size: 14px;
+    }
+
+    .service-hero-button {
+        padding: 11px 17px;
+        font-size: 13px;
+    }
+
+    .service-focus {
+        padding: 25px 12px;
+    }
+
+    .service-focus-item {
+        padding: 10px;
+    }
+
+    .service-focus-item h3 {
+        font-size: 16px;
+    }
+
+    .service-focus-item p {
+        font-size: 12px;
+    }
+
+    .service-focus-icon {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .service-section-heading h2 {
+        font-size: 27px;
+    }
+
+    .flyer-slider-wrapper {
+        padding: 0 20px;
+    }
+
+    .flyer-nav-button {
+        width: 34px;
+        height: 34px;
+    }
+
+    .flyer-prev {
+        left: -8px;
+    }
+
+    .flyer-next {
+        right: -8px;
+    }
+
+    .flyer-image {
+        height: 200px;
+    }
+
+    .flyer-info {
+        padding: 18px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .application-image {
+        min-height: 260px;
+        padding: 25px;
+    }
+
+    .application-content {
+        padding: 30px 20px;
+    }
+
+    .application-heading h2 {
+        font-size: 26px;
+    }
+
+    .application-submit,
+    .comment-submit {
+        width: 100%;
+    }
+
+    .service-comments {
+        padding: 25px 18px;
+    }
+
+    .comments-intro h2 {
+        font-size: 26px;
+    }
+
+}
