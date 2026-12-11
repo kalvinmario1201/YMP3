@@ -230,28 +230,77 @@
 .form-grid { 
     display: grid; 
     grid-template-columns: repeat(2, minmax(0, 1fr)); 
-    gap: 17px 24px; 
+    gap: 17px 10px; 
+    align-items: start;
+}
+
+/* KOLOM KIRI */
+.form-phone {
+    grid-column: 1;
+    grid-row: 3;
+}
+.donation-purpose {
+    grid-column: 1;
+    grid-row: 4;
+}
+
+.donation-commitment {
+    grid-column: 1;
+    grid-row: 5;
+}
+
+.upload-field {
+    grid-column: 1;
+    grid-row: 6;
+}
+
+/* KOLOM KANAN */
+.form-field.donation-comment {
+    grid-column: 2;
+    grid-row: 3 / 6;
+    height: 100%;
+}
+
+.donation-comment .textarea-wrap {
+    flex: 1;
+    display: flex;
+    width: 80%;
+}
+
+.donation-comment textarea {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 200px;
+    box-sizing: border-box;
+    resize: vertical;
 }
 
 .form-field { 
     min-width: 0;
-    max-width: 600px;
+    max-width: 550px;
     display: flex; 
     flex-direction: column; 
     gap: 7px; 
 }
 
 .form-field.name-field {
-    max-width: 625px;
+    max-width: 577px;
+
 }
 
 .form-field.full-width { 
     grid-column: 1 / -1; 
-    max-width: 310px;
+    max-width: 610px;
+    min-height: 42px;
+}
+
+.form-field.full-width select {
+    min-height: 60px;
 }
 
 .form-field.full-width.form-phone {
-    max-width: 600px;
+    max-width: 551px;
 }
 
 .form-field > label:not(.upload-box) {
@@ -315,11 +364,13 @@
 }
 
 .textarea-wrap > i { 
-    top: 17px; 
-    transform: none; 
+    top: 11px; 
+    transform: none;
+    font-size: 20px;
 }
 
 .form-field textarea { 
+    min-width: 608px;
     min-height: 68px; 
     resize: vertical; 
     padding: 11px 12px 10px 44px; 
@@ -372,270 +423,49 @@
 
 .form-note { 
     min-height: 18px; 
-    margin: 12px 0 0; 
+    margin: 12px auto; 
     text-align: center; 
     color: #8A4B12; 
     font-size: 12px; }
 
-.submit-button { 
-    min-width: 205px; 
+.submit-button {
+    position: relative;
     min-height: 45px; 
     margin: 8px auto 0; 
-    padding: 12px 22px; 
+    padding: 12px 16px;
+    border-radius: 12px;
     display: flex; 
-    font-size: 13px; }
+    font-size: 16px;
+    transition: .3s ease;
+    transform: scaleX(1);
+}
 
-.submit-button i:first-child { 
-    font-size: 15px; 
+.submit-button i { 
+    font-size: 18px;
+    padding: 0 10px;
+}
+
+.submit-button:hover {
+    background-color: var(--gold-light);
+    font-weight: bolder;
+    transition: .3s ease;
+    transform: scaleX(1.1);
 }
 
 .privacy-note { 
     margin: 10px 0 0; 
     text-align: center; 
     color: #8292A8; 
-    font-size: 10px; 
+    font-size: 18px; 
 }
 
-/* FOOTER */
-.site-footer { 
-    position: relative; 
-    color: white; 
-    background: 
-        linear-gradient(
-            110deg, #031D37, #082E50); 
-    border-top: 6px solid var(--gold); }
-
-.footer-main { 
-    display: grid; 
-    grid-template-columns: 1.2fr .65fr 1.1fr .65fr 1.35fr; 
-    gap: 24px; 
-    padding-top: 34px; 
-    padding-bottom: 30px; 
-}
-
-.footer-brand, 
-.footer-column, 
-.footer-newsletter { 
-    min-width: 0;
-}
-
-.footer-brand { 
-    border-right: 1px solid rgba(212,168,79,.6); 
-}
-
-.footer-brand .brand { 
-    font-size: 25px; 
-}
-
-.footer-brand .brand img { 
-    width: 42px; 
-    height: 42px; 
-}
-
-.footer-brand p { 
-    margin: 15px 0 0 22px; 
-    font: italic 17px/1.35 var(--font-paragraph); }
-
-.footer-column { 
-    display: flex; 
-    flex-direction: column; 
-    gap: 7px; 
-}
-
-.footer-column h3, 
-.footer-newsletter h3 { 
-    margin: 0 0 7px; 
-    color: var(--gold-light); 
-    font-size: 13px; 
-}
-
-.footer-column a { 
-    font-size: 11px; 
-    line-height: 1.35; 
-}
-
-.footer-column a:hover, 
-.footer-bottom a:hover { 
-    color: var(--gold-light); 
-}
-
-.social-links { 
-    display: flex; 
-    gap: 12px; }
-
-.social-links a { 
-    display: grid; 
-    place-items: center; 
-    width: 25px; 
-    height: 25px; 
-    border-radius: 50%; 
-    color: var(--navy); 
-    background: white; 
-    font-size: 13px; }
-
-.footer-newsletter { 
-    padding-left: 20px; 
-    border-left: 1px solid rgba(212,168,79,.6); 
-}
-
-.footer-newsletter h3 { 
-    display: flex; 
-    align-items: center; 
-    gap: 8px; 
-}
-
-.footer-newsletter h3 i { 
-    font-size: 21px; 
-}
-
-.footer-newsletter p { 
-    margin: 0 0 12px; 
-    font-size: 10px; 
-}
-
-.footer-newsletter form { 
-    display: flex; 
-    gap: 8px; 
-}
-
-.footer-newsletter input { 
-    width: 100%; 
-    min-width: 0; 
-    padding: 10px; 
-    border: 0; 
-    border-radius: 5px; 
-    font-size: 11px; 
-}
-
-.footer-newsletter button { 
-    padding: 0 16px; 
-    font-size: 11px; 
-}
-
-.footer-newsletter small { 
-    display: block; 
-    margin-top: 6px; 
-    font-size: 10px; 
-}
-
-.footer-bottom { 
-    min-height: 54px; 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    gap: 16px; 
-    border-top: 1px solid rgba(255,255,255,.15); 
-    font-size: 10px;
- }
-
-.footer-bottom div { 
-    display: flex; 
-    gap: 9px; 
-}
-
-.back-to-top { 
-    position: fixed; 
-    z-index: 30; 
-    right: 22px; 
-    bottom: 20px; 
-    width: 42px; 
-    height: 42px; 
-    border: 0; 
-    border-radius: 50%; 
-    color: var(--navy); 
-    background: var(--gold-light); 
-    cursor: pointer; 
-    opacity: 0; 
-    visibility: hidden; 
-    transform: translateY(8px); 
-    transition: .25s;
- }
-
-.back-to-top.visible {
-     opacity: 1; 
-     visibility: visible; 
-     transform: translateY(0); 
-    }
 
 /* TABLET */
 @media (max-width: 1000px) {
-    .main-nav { 
-        gap: 13px; 
-    }
-
-    .main-nav a { 
-        font-size: 11px; 
-    }
-
-    .footer-main { 
-        grid-template-columns: repeat(4, 1fr); 
-    }
-
-    .footer-newsletter { 
-        grid-column: 1 / -1; 
-        padding: 18px 0 0; 
-        border-left: 0; 
-        border-top: 1px solid rgba(212,168,79,.6); 
-    }
+    
 
 }
 @media (max-width: 760px) {
-    .site-header { 
-        height: 64px; 
-    }
-
-    .navbar-container { 
-        gap: 12px; 
-    }
-
-    .brand {
-        font-size: 22px;
-    }
-
-    .brand img {
-        width: 38px;
-        height: 38px;
-    }
-
-    .menu-toggle { 
-        display: block;
-        margin-left: auto;
-    }
-
-    .main-nav {
-        position: absolute; 
-        top: 64px; 
-        left: 0; 
-        right: 0;
-        display: none; 
-        flex-direction: column; 
-        align-items: stretch; 
-        gap: 0;
-        padding: 8px 5% 16px; 
-        background: rgba(4,25,47,.98);
-    }
-
-    .main-nav.open { 
-        display: flex; 
-    }
-
-    .main-nav a { 
-        padding: 12px 0; 
-        font-size: 13px; 
-    }
-
-    .nav-actions { 
-        gap: 10px; 
-    }
-
-    .search-button { 
-        padding-left: 12px; 
-    }
-
-    .support-button { 
-        padding: 10px 13px; 
-        font-size: 10px; 
-    }
 
     .donation-hero { 
         min-height: 470px; 
@@ -723,18 +553,6 @@
         gap: 15px; 
     }
 
-    .footer-main { 
-        grid-template-columns: repeat(2, 1fr); 
-    }
-
-    .footer-brand { 
-        border-right: 0; 
-    }
-
-    .footer-newsletter { 
-        grid-column: 1 / -1; 
-    }
-
 }
 
 
@@ -742,18 +560,6 @@
     
     .page-shell { 
         width: 92%; 
-    }
-
-    .nav-actions .search-button { 
-        display: none; 
-    }
-
-    .support-button { 
-        padding: 9px 11px; 
-    }
-
-    .donation-hero { 
-        min-height: 440px; 
     }
 
     .hero-inner { 
@@ -840,15 +646,5 @@
         gap: 22px 16px; 
     }
 
-    .footer-brand p { 
-        margin-left: 0; 
-        font-size: 15px; 
-    }
-
-    .footer-bottom { 
-        flex-direction: column; 
-        justify-content: center; 
-        padding: 14px 0; 
-        text-align: center; }
 }
 

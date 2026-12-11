@@ -356,7 +356,7 @@
 
 .application-image-content p {
     line-height: 1.7;
-    color: #E5EAF0;
+    color: var(--cream);
 }
 
 .application-content {
@@ -371,7 +371,7 @@
 }
 
 .application-heading p {
-    color: #687386;
+    color: var(--navy);
     margin-bottom: 25px;
 }
 
@@ -391,7 +391,7 @@
     display: flex;
     flex-direction: column;
     gap: 9px;
-    max-width: 350px;
+    max-width: 300px;
 }
 
 .form-group label {
@@ -405,7 +405,7 @@
 .form-group textarea {
     width: 100%;
     padding: 13px 15px;
-    border: 1px solid #D9DDE3;
+    border: 1px solid var(--navy);
     border-radius: 7px;
     background: #FCFCFB;
     color: var(--service-text);
@@ -519,7 +519,7 @@
 
 .comments-intro p {
     line-height: 1.8;
-    color: #687386;
+    color: var(--navy);
 }
 
 .comments-form-wrapper h2 {
