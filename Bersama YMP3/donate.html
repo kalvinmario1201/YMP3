@@ -90,293 +90,165 @@
 
 
     <main>
-        <section class="donation-hero">
-            <div class="donation-hero-overlay"></div>
+        <!-- HERO -->
+        <section class="donation-hero" aria-labelledby="hero-title">
+            <div class="hero-photo" role="img" aria-label="Anak-anak Papua tersenyum di lingkungan sekolah"></div>
+            <div class="hero-shade"></div>
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <span class="section-label"><h5>DONASI</h5></span>
+                    <h1 id="hero-title">Mari Berbagi<br><em>untuk Papua</em></h1>
+                    <blockquote>
+                        “Karena itu, apabila ada kesempatan bagi kita,<br class="desktop-break">
+                        marilah kita berbuat baik kepada semua orang...”
+                    </blockquote>
+                    <p class="verse">— Galatia 6:10</p>
+                    <a class="hero-cta" href="#donation-account">
+                        Dukung Pelayanan YMP3 <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-wave" aria-hidden="true"></div>
+        </section>
 
-            <div class="donation-hero-content">
-                <span class="section-label">
-                    <h5>DUKUNG PELAYANAN KAMI</h5>
-                </span>
+        <!-- INFORMASI REKENING -->
+        <section class="donation-account page-shell" id="donation-account" aria-label="Informasi rekening donasi">
+            <div class="account-intro">
+                <span class="account-icon"><i class="fa-solid fa-building-columns"></i></span>
+                <h2>Transfer ke<br>Rekening Berikut:</h2>
+            </div>
 
-                <h1>
-                    Bersama Melayani,
-                    Menjangkau Lebih Banyak Komunitas
-                </h1>
-
-                <p>
-                    Setiap dukungan menjadi bagian dari perjalanan
-                    pelayanan YMP3 dalam menjangkau komunitas bahasa
-                    melalui penerjemahan Alkitab, pendidikan, dan
-                    pelayanan masyarakat.
-                </p>
+            <div class="account-details">
+                <div class="account-row">
+                    <i class="fa-regular fa-credit-card"></i>
+                    <span>Nama Bank</span>
+                    <strong>[Nama Bank]</strong>
+                </div>
+                <div class="account-row">
+                    <i class="fa-solid fa-hashtag"></i>
+                    <span>Nomor Rekening</span>
+                    <strong>[Nomor Rekening]</strong>
+                    <button class="copy-account" type="button" aria-label="Salin nomor rekening" title="Salin nomor rekening" disabled>
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+                <div class="account-row">
+                    <i class="fa-solid fa-user"></i>
+                    <span>a.n. Yayasan</span>
+                    <strong>[Nama Yayasan]</strong>
+                </div>
             </div>
         </section>
 
-        <section class="donation-account">
-
-            <div class="donation-account-content">
-
-                <span class="section-label">
-                    <h5>INFORMASI DONASI</h5>
-                </span>
-
-                <h2>
-                    Salurkan Dukungan Anda
-                </h2>
-
-                <p>
-                    Saudara bisa memberi untuk pelayanan ini
-                    melalui transfer ke rekening berikut:
-                </p>
-
-                <div class="bank-account-card">
-
-                    <h3>Informasi Rekening</h3>
-
-                    <p>Nama Bank</p>
-                    <h4>[Nama Bank]</h4>
-
-                    <p>Nomor Rekening</p>
-                    <h4>[Nomor Rekening]</h4>
-
-                    <p>Atas Nama</p>
-                    <h4>Yayasan [Nama Yayasan]</h4>
-
-                </div>
-
-                <div class="donation-instruction">
-
-                    <h3>Konfirmasi Donasi</h3>
-
-                    <p>
-                        Setelah melakukan transfer, silakan isi
-                        formulir di bawah ini dan unggah bukti
-                        transfer untuk membantu proses verifikasi.
-                    </p>
-
-                </div>
-
+        <!-- KONFIRMASI TRANSFER -->
+        <section class="confirmation-strip page-shell" id="kontak">
+            <div class="confirmation-icon"><i class="fa-regular fa-envelope"></i></div>
+            <p>
+                Mohon untuk mengabarkan kepada kami dengan mengisi form di bawah ini<br class="desktop-break">
+                atau melalui email <a href="mailto:info@ymp3.org">info@ymp3.org</a> dan WhatsApp kami.
+            </p>
+            <div class="confirmation-contacts">
+                <a href="mailto:info@ymp3.org"><i class="fa-solid fa-envelope"></i><span>info@ymp3.org</span></a>
+                <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp"></i><span>+62 812 3456 7890</span>
+                </a>
             </div>
-
         </section>
 
-        <section class="donation-form-section">
+        <!-- FORM DONASI -->
+        <section class="donation-form-section page-shell" id="donation-form">
+            <div class="form-card">
+                <div class="form-heading">
+                    <span class="section-label"><h5>DETAIL DONASI</h5></span>
+                    <h2>Isi Form Donasi di Bawah Ini</h2>
+                    <p>Dukungan Anda akan sangat berarti bagi pelayanan YMP3 di Tanah Papua.</p>
+                </div>
 
-            <div class="donation-form-header">
+                <form id="donationForm" class="donation-form" action="#" method="post" enctype="multipart/form-data">
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="firstName">Nama Depan <b>*</b></label>
+                            <input type="text" id="firstName" name="firstName" placeholder="Masukkan nama depan" autocomplete="given-name" required>
+                        </div>
 
-                <span class="section-label">
-                    <h5>FORMULIR DONASI</h5>
-                </span>
+                        <div class="form-field">
+                            <label for="lastName">Nama Belakang <b>*</b></label>
+                            <input type="text" id="lastName" name="lastName" placeholder="Masukkan nama belakang" autocomplete="family-name" required>
+                        </div>
 
-                <h2>
-                    Terima Kasih atas Dukungan Anda
-                </h2>
+                        <div class="form-field">
+                            <label for="email">Email <b>*</b></label>
+                            <div class="input-with-icon">
+                                <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                <input type="email" id="email" name="email" placeholder="Masukkan alamat email" autocomplete="email" required>
+                            </div>
+                        </div>
 
-                <p>
-                    Silakan lengkapi informasi berikut untuk
-                    membantu kami mencatat dan memverifikasi
-                    dukungan yang diberikan.
-                </p>
+                        <div class="form-field">
+                            <label for="address">Alamat <b>*</b></label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                                <input type="text" id="address" name="address" placeholder="Masukkan alamat lengkap" autocomplete="street-address" required>
+                            </div>
+                        </div>
 
+                        <div class="form-field full-width">
+                            <label for="phone">Phone <b>*</b></label>
+                            <div class="input-with-icon">
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                <input type="tel" id="phone" name="phone" placeholder="Masukkan nomor telepon" autocomplete="tel" required>
+                            </div>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="donationPurpose">Saya Memberi Untuk: <b>*</b></label>
+                            <select id="donationPurpose" name="donationPurpose" required>
+                                <option value="" selected disabled>Pilih salah satu opsi</option>
+                                <option value="penerjemahan">Penerjemahan Alkitab</option>
+                                <option value="pendidikan">Pendidikan</option>
+                                <option value="pendukung">Pelayanan Pendukung &amp; Pelayanan Masyarakat</option>
+                                <option value="kebutuhan-terbesar">Bagian yang paling membutuhkan</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field full-width">
+                            <label for="donationCommitment">Komitmen saya: <b>*</b></label>
+                            <select id="donationCommitment" name="donationCommitment" required>
+                                <option value="" selected disabled>Pilih salah satu opsi</option>
+                                <option value="bulanan">Sekali sebulan</option>
+                                <option value="tiga-bulan">Tiap 3 bulan</option>
+                                <option value="tahunan">Sekali setahun</option>
+                                <option value="sekali-kirim">Sekali kirim</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="proofOfTransfer">Upload Bukti Transfer <b>*</b></label>
+                            <label class="upload-box" for="proofOfTransfer">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span class="upload-main" id="uploadFileName">Klik untuk mengunggah file</span>
+                                <small>atau seret file ke sini (JPG, PNG, PDF)</small>
+                            </label>
+                            <input class="visually-hidden" type="file" id="proofOfTransfer" name="proofOfTransfer" accept=".jpg,.jpeg,.png,.pdf,image/jpeg,image/png,application/pdf" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="donationComment">Komentar (Opsional)</label>
+                            <div class="input-with-icon textarea-wrap">
+                                <i class="fa-regular fa-message" aria-hidden="true"></i>
+                                <textarea id="donationComment" name="donationComment" placeholder="Tuliskan pesan atau doa untuk kami..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p class="form-note" id="formStatus" role="status" aria-live="polite"></p>
+                    <button class="submit-button" type="submit">
+                        <i class="fa-solid fa-paper-plane"></i> Kirim Donasi <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <p class="privacy-note">Informasi yang Anda berikan digunakan untuk keperluan pencatatan dan konfirmasi donasi.</p>
+                </form>
             </div>
-
-
-            <form id="donationForm">
-
-                <!-- INFORMASI PRIBADI -->
-
-                <div class="form-group">
-                    <label for="firstName">Nama Depan</label>
-                    <input
-                        type="text"
-                        id="firstName"
-                        name="firstName"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="lastName">Nama Belakang</label>
-                    <input
-                        type="text"
-                        id="lastName"
-                        name="lastName"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Alamat Email</label>
-                    <input
-                        type="email"
-                        id="email"
-                        name="email"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="address">Alamat</label>
-                    <input
-                        type="text"
-                        id="address"
-                        name="address"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Nomor Telepon</label>
-                    <input
-                        type="tel"
-                        id="phone"
-                        name="phone"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="donationAmount">
-                        Nominal Donasi
-                    </label>
-
-                    <input
-                        type="number"
-                        id="donationAmount"
-                        name="donationAmount"
-                        min="1"
-                        step="1"
-                        placeholder="Masukkan nominal donasi"
-                        required
-                    >
-                </div>
-
-                <!-- TUJUAN DONASI -->
-
-                <div class="form-group">
-
-                    <label for="donationPurpose">
-                        Saya Memberi Untuk
-                    </label>
-
-                    <select
-                        id="donationPurpose"
-                        name="donationPurpose"
-                        required
-                    >
-                        <option value="" disabled selected>
-                            Pilih Tujuan Donasi
-                        </option>
-
-                        <option value="penerjemahan">
-                            Penerjemahan Alkitab
-                        </option>
-
-                        <option value="pendidikan">
-                            Pendidikan
-                        </option>
-
-                        <option value="pelayanan-pendukung">
-                            Pelayanan Pendukung & Pelayanan Masyarakat
-                        </option>
-
-                        <option value="kebutuhan-terbesar">
-                            Bagian yang Paling Membutuhkan
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- KOMITMEN DONASI -->
-
-                <div class="form-group">
-
-                    <label for="donationCommitment">
-                        Frekuensi Donasi
-                    </label>
-
-                    <select
-                        id="donationCommitment"
-                        name="donationCommitment"
-                        required
-                    >
-                        <option value="" disabled selected>
-                            Pilih Komitmen Donasi
-                        </option>
-
-                        <option value="bulanan">
-                            Sekali Sebulan
-                        </option>
-
-                        <option value="tiga-bulan">
-                            Tiap 3 Bulan
-                        </option>
-
-                        <option value="tahunan">
-                            Sekali Setahun
-                        </option>
-
-                        <option value="sekali-kirim">
-                            Sekali Kirim
-                        </option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- BUKTI TRANSFER -->
-
-                <div class="form-group">
-
-                    <label for="proofOfTransfer">
-                        Unggah Bukti Transfer
-                    </label>
-
-                    <input
-                        type="file"
-                        id="proofOfTransfer"
-                        name="proofOfTransfer"
-                        accept=".jpg,.jpeg,.png,.pdf"
-                        required
-                    >
-
-                    <small>
-                        Format yang diterima: JPG, PNG, dan PDF.
-                    </small>
-
-                </div>
-
-
-                <!-- KOMENTAR -->
-
-                <div class="form-group">
-
-                    <label for="donationComment">
-                        Komentar (Opsional)
-                    </label>
-
-                    <textarea
-                        id="donationComment"
-                        name="donationComment"
-                        rows="5"
-                        placeholder="Tuliskan pesan atau informasi tambahan..."
-                    ></textarea>
-
-                </div>
-
-
-                <!-- TOMBOL KIRIM -->
-
-                <button type="submit" class="donation-submit">
-                    Kirim Formulir
-                </button>
-
-            </form>
-
         </section>
-        
     </main>
     
 
