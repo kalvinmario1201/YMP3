@@ -1,533 +1,690 @@
-.bible-translation > summary {
-    font-size: 1.6rem;
-    font-weight:bolder;
-    padding-bottom: 10px;
-    letter-spacing: 5px;
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-}
+/* ==================================================
+   PRAYER SECTION
+================================================== */
 
-.bible-translation > summary::webkit-details-marker {
-    display: none;
-}
-
-.bible-translation > summary::after{
-    content: "▶";
-    float: left;
-    transition: transform 0.3s ease;
-}
-
-.bible-translation[open] > summary::after {
-    transform: rotate(90deg);
-}
-
-.bible-translation {
-    display: grid;
-    grid-template-rows: 0fr;
-    transform: grid-template-rows 0.35s ease;
-}
-
-.our-services .method {
+.prayer-section {
+    background: var(--cream);
+    color: var(--navy);
     overflow: hidden;
-    border-radius: 10px;
-    padding-left: 20px;
 }
 
-.method > summary {
-    font-size: 1.2rem;
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-weight:bolder;
-    padding-top: 20px;
-    padding-bottom: 0px;
-    letter-spacing: 5px;
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
+
+/* ==================================================
+   HERO BACKGROUND
+================================================== */
+
+.prayer-hero {
+    background:
+        url("../../asset/img/background homepage/Sunrise Prayer Over the Valley.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 680px;
 }
 
-.method > summary::webkit-details-marker {
-    display: none;
+
+/* ==================================================
+   HERO TYPOGRAPHY
+================================================== */
+
+.prayer-hero .hero-content h1 {
+    width: 65%;
+    font-size: clamp(3rem, 5vw, 4.5rem);
+    font-weight: normal;
+    line-height: 1.15;
+    margin: 25px 0;
+    color: var(--white);
 }
 
-.method > summary::after {
-    content: "▶";
-    float: left;
-    transition: transform 0.3s ease;
+.prayer-hero .hero-content h1 span {
+    color: var(--gold);
 }
 
-.method[open] > summary::after {
-    transform: rotate(90deg);
+.prayer-hero .hero-content p {
+    max-width: 650px;
+    line-height: 1.5;
+    color: #E5EAF0;
 }
 
-.method {
+
+/* ==================================================
+   PRAYER INTRODUCTION
+================================================== */
+
+.prayer-introduction {
     display: grid;
-    grid-template-rows: 0fr;
-    transform: grid-template-rows 0.35s ease;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 40px;
+    padding: 65px 7.5%;
+    background-color: var(--cream);
+    
 }
 
-.onestory {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 20px;
-    grid-template-areas: "text slider";
-    width: 100%;
-    max-width: 1200px;
-    padding: 8px 25px;
-    margin: 0;
-    box-sizing: border-box;
+
+/* LEFT CONTENT */
+
+.prayer-intro h2 {
+    font-family: var(--font-heading);
+    font-size: 35px;
+    line-height: 1.15;
+    font-weight: normal;
+    color: var(--navy);
+    margin-bottom: 20px;
+    height: 75px;
 }
 
-.onestory p {
-    grid-area: text;
-    margin: 0;
-    padding: 0px;
-    text-align: justify;
-    line-height: 2rem;
-    min-width: 0;
+.prayer-intro p {
+    line-height: 1.7;
+    color: #555F6D;
+    margin-bottom: 20px;
 }
 
-/* slider */
-    .onestory-image-slider {
-        grid-area: slider;
-        position: relative ;
-        display: flex;
-        align-self: center;
-        width: 100%;
-        max-width: 500px;
-        min-width: 0;
-        margin: 0;
-        overflow: hidden;
-        border-radius: 12px;
-        /* fitur swipe untuk touchscreen */
-        touch-action: pan-y;
-        user-select: none;
-        -webkit-user-select: none;
-    }
+/* INTRO DIVIDER */
 
-    .onestory-image-slider .slide {
-        display: flex;
-        width: 100%;
-        transition: transform 0.5s ease;
-    }
+.prayer-intro-divider {
 
-    .onestory-image-slider .slide img {
-        flex: 0 0 100%;
-        width: 100%;
-        max-width: 1200px;
-        min-width: 0;
-        height: 100%;
-        max-height: 340px;
-        object-fit: cover;
-        display: block;
-    }
+    width: 1px;
+    height: auto;
 
-    .onestory-image-slider .prev-button,
-    .onestory-image-slider .next-button {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        background-color: rgba(0, 0, 0, 0.5);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        font-size: 28px;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;;
-    }
+    background: var(--gold);
 
-    .onestory-image-slider:hover .prev-button,
-    .onestory-image-slider:hover .next-button {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    .obt {
-        display: grid;
-        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-        grid-template-areas: "text slider";
-        align-items: center;
-        gap: 20px;
-        width: 100%;
-        max-width: 1200px;
-        padding: 8px 25px;
-        margin: 0;
-        box-sizing: border-box;
-    }
-
-    .obt-text {
-        min-width: 0;
-    }
-
-    .obt p {
-        margin: 0 0 16px;
-        padding: 0px;
-        text-align: justify;
-        line-height: 2rem;
-        min-width: 0;
-    }
-
-/* slider */
-    .obt-image-slider {
-        grid-area: slider;
-        grid-column: 2;
-        grid-row: 1;
-        position: relative ;
-        display: flex;
-        align-self: center;
-        width: 100%;
-        max-width: 500px;
-        min-width: 0;
-        margin: 0;
-        overflow: hidden;
-        border-radius: 12px;
-        /* fitur swipe untuk touchscreen */
-        touch-action: pan-y;
-        user-select: none;
-        -webkit-user-select: none;
-    }
-
-    .obt-image-slider .slide {
-        display: flex;
-        width: 100%;
-        transition: transform 0.5s ease;
-    }
-
-    .obt-image-slider .slide img {
-        flex: 0 0 100%;
-        width: 100%;
-        max-width: 1200px;
-        min-width: 0;
-        height: 100%;
-        max-height: 500px;
-        object-fit: cover;
-        display: block;
-    }
-
-    .obt-image-slider .prev-button,
-    .obt-image-slider .next-button {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        background-color: rgba(0, 0, 0, 0.5);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        font-size: 28px;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;;
-    }
-
-    .obt-image-slider:hover .prev-button,
-    .obt-image-slider:hover .next-button {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    .scripture {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 20px;
-    grid-template-areas: "text slider";
-    width: 100%;
-    max-width: 1200px;
-    padding: 8px 25px;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-.scripture p {
-    grid-area: text;
-    margin: 0;
-    padding: 0px;
-    text-align: justify;
-    line-height: 2rem;
-    min-width: 0;
-}
-
-/* slider */
-    .scripture-image-slider {
-        grid-area: slider;
-        position: relative ;
-        display: flex;
-        align-self: center;
-        width: 100%;
-        max-width: 500px;
-        min-width: 0;
-        margin: 0;
-        overflow: hidden;
-        border-radius: 12px;
-        /* fitur swipe untuk touchscreen */
-        touch-action: pan-y;
-        user-select: none;
-        -webkit-user-select: none;
-    }
-
-    .scripture-image-slider .slide {
-        display: flex;
-        width: 100%;
-        transition: transform 0.5s ease;
-    }
-
-    .scripture-image-slider .slide img {
-        flex: 0 0 100%;
-        width: 100%;
-        max-width: 1200px;
-        min-width: 0;
-        height: 100%;
-        max-height: 200px;
-        object-fit: cover;
-        display: block;
-    }
-
-    .scripture-image-slider .prev-button,
-    .scripture-image-slider .next-button {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 40px;
-        height: 40px;
-        background-color: rgba(0, 0, 0, 0.5);
-        color: white;
-        border: none;
-        border-radius: 50%;
-        font-size: 28px;
-        cursor: pointer;
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.3s ease, visibility 0.3s ease;;
-    }
-
-    .scripture-image-slider:hover .prev-button,
-    .scripture-image-slider:hover .next-button {
-        opacity: 1;
-        visibility: visible;
-    }
-
-
-.our-services > .studies {
-    display: block;
-    width: 100%;
-    overflow: hidden;
-    border-radius: 10px;
-    padding-left: 30px;
-    box-sizing: border-box;
-}
-
-.studies-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 20px;
-    width: 100%;
-    max-width: 1200px;
-    padding: 0px 30px;
-    margin: 0;
-    box-sizing: border-box;
-}
-
-.studies-text {
-    grid-column: 1;
-    text-align: justify;
-    line-height: 2rem;
-    margin: 0;
-    padding: 0px;
-    min-width: 0;
-}
-
-.studies-image-slider {
-    grid-column: 2;
-    grid-row: 1;
-    position: relative;
-    align-self: center;
-    width: 100%;
-    max-width: 500px;
-    min-width: 0;
-    margin: 0;
-    overflow: hidden;
-    border-radius: 12px;
-}
-
-.studies-image-slider .slide {
-        display: flex;
-        width: 100%;
-        transition: transform 0.5s ease;
-    }
-
-.studies-image-slider .slide img {
-    flex: 0 0 100%;
-    width: 100%;
-    max-width: 1200px;
-    min-width: 0;
-    height: 100%;
-    max-height: 400px;
-    object-fit: cover;
-    display: block;
-}
-
-.studies-image-slider .prev-button,
-.studies-image-slider .next-button {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 40px;
-    height: 40px;
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    font-size: 28px;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;;
-}
-
-.studies-image-slider:hover .prev-button,
-.studies-image-slider:hover .next-button {
     opacity: 1;
-    visibility: visible;
 }
 
-#pendidikan {
-    scroll-margin-top: 300px;
+/* ==================================================
+   PRAYER TOPICS
+================================================== */
+.prayer-topics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 30px;
 }
 
-.studies summary {
-    font-size: 1.5rem;
-    font-weight:bolder;
-    padding-top: 20px;
-    padding-bottom: 10px;
-    letter-spacing: 5px;
+.prayer-topic {
+    text-align: center;
+}
+
+.topic-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 25px;
+    transition: 0.3s ease;
+}
+
+.prayer-topic:hover .topic-icon {
+    transform: translateY(-5px);
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.prayer-topic h4 {
+    font-family: var(--font-title);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--navy);
+}
+
+/* ==================================================
+   NEWSLETTER SECTION
+================================================== */
+.prayer-newsletters {
+    display: grid;
+    grid-template-columns: 600px minmax(0, 2fr);
+    align-items: center;
+    gap: 100px;
+
+    padding: 70px 4.5%;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(7, 26, 51, 0.05) 0%,
+            rgba(7, 26, 51, 0.35) 40%,
+            rgba(7, 26, 51, 0.95) 100%
+        );
+}
+
+/* HEADING */
+.newsletter-heading {
+    width: 100%;
+    margin: 0;
+    text-align: left;
+}
+
+.newsletter-heading h2 {
+    font-size: 51px;
+    font-weight: normal;
+    line-height: 1.15;
+    color: var(--navy);
+    margin-bottom: 18px;
+}
+
+.newsletter-heading p {
+    font-size: 26px;
+    line-height: 1.7;
+    font-size: 26px;
+    color: var(--cream);
+}
+
+/* ==================================================
+   PRAYER SUBSCRIPTION
+================================================== */
+
+.prayer-subscription {
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.92);
+
+    border: 1px solid rgba(201, 162, 77, 0.35);
+    border-radius: 15px;
+
+    box-shadow:
+        0 10px 35px rgba(7, 26, 51, 0.12);
+}
+
+/* HEADING */
+
+.subscription-heading {
+    margin-bottom: 25px;
+}
+
+.subscription-heading h3 {
+    font-size: 27px;
+    font-weight: normal;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.subscription-heading p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #64748B;
+}
+
+/* ==================================================
+   FORM GROUP
+================================================== */
+
+.prayer-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group label {
+    font-family: var(--font-link);
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 14px 16px;
+
+    font-family: inherit;
+    font-size: 15px;
+
+    color: var(--navy);
+    background: #F8F9FB;
+
+    border: 1px solid #D8DEE7;
+    border-radius: 8px;
+
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.form-group input::placeholder {
+    color: #9CA3AF;
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+
+    box-shadow:
+        0 0 0 3px rgba(201, 162, 77, 0.12);
+}
+
+/* ==================================================
+   FORM CONSENT
+================================================== */
+
+.form-consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.form-consent input {
+    width: 17px;
+    height: 17px;
+    margin-top: 3px;
+
+    accent-color: var(--gold);
     cursor: pointer;
-    list-style: none;
-    user-select: none;
+    flex-shrink: 0;
 }
 
-.studies summary::webkit-details-marker {
-    display: none;
+.form-consent label {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #64748B;
+    cursor: pointer;
 }
 
-.studies summary::after{
-    content: "▶";
-    float: left;
+/* ==================================================
+   PRAYER SUBMIT BUTTON
+================================================== */
+
+.prayer-submit {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 15px 22px;
+
+    background: var(--navy);
+    color: var(--white);
+
+    border: none;
+    border-radius: 50px;
+
+    font-family: var(--font-link);
+    font-size: 15px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.35s ease;
+}
+
+.prayer-submit:hover {
+    background: var(--gold);
+    color: var(--navy);
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 7px 18px rgba(201, 162, 77, 0.25);
+}
+
+.prayer-submit i {
     transition: transform 0.3s ease;
 }
 
-.studies[open] summary::after {
-    transform: rotate(90deg);
+.prayer-submit:hover i {
+    transform: translateX(5px);
 }
 
-.missionary-content {
-    display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+/* ==================================================
+   FORM NOTE
+================================================== */
+
+.form-note {
+    text-align: center;
+    font-size: 12px;
+    color: #94A3B8;
+    margin-top: -8px;
+}
+
+/* ==================================================
+   CLOSING BANNER
+================================================== */
+.prayer-closing {
+    display: flex;
     align-items: center;
-    gap: 20px;
-    width: 100%;
-    max-width: 1200px;
-    padding: 0px 30px;
-    margin: 0;
-    box-sizing: border-box;
+    justify-content: center;
+    gap: 30px;
+    margin: 20px 5% 60px;
+    padding: 35px 45px;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(7, 26, 51, 0.97),
+            rgba(13, 42, 74, 0.50)
+        ),
+        url("../../asset/img/background homepage/Joyful\ Schoolchildren\ Over\ Mountain\ Village.png")
+        center / cover;
+    color: var(--white);
 }
 
-.missionary-text {
-    grid-column: 1;
-    text-align: justify;
-    line-height: 2rem;
-    margin: 0;
-    padding: 0px;
-    min-width: 0;
+/* ICON */
+.closing-icon {
+    font-size: 45px;
+    color: var(--gold);
 }
 
-.missionary-image-slider {
-    grid-column: 2;
-    grid-row: 1;
-    position: relative;
-    align-self: center;
-
-    width: 100%;
-    max-width: 500px;
-    min-width: 0;
-
-    margin: 0;
-    overflow: hidden;
-    border-radius: 12px;
+/* DIVIDER */
+.closing-divider {
+    width: 1px;
+    height: 75px;
+    background: var(--gold);
 }
 
-.missionary-image-slider .slide {
-        display: flex;
-        width: 100%;
-        transition: transform 0.5s ease;
+/* CONTENT */
+.closing-content {
+    flex: 1;
+}
+
+.closing-content h3 {
+    font-family: var(--font-heading);
+    font-size: var(--text-lg);
+    font-weight: normal;
+    line-height: 1.3;
+    color: var(--white);
+    margin-bottom: 10px;
+}
+
+.closing-content p {
+    font-family: var(--font-paragraph);
+    font-size: 16px;
+    color: #E5EAF0;
+}
+
+/* BUTTON */
+.prayer-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px 25px;
+    border-radius: 50px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: var(--font-link);
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.3s ease;
+}
+
+.prayer-button:hover {
+
+    background: var(--gold-light);
+
+    transform: translateY(-3px);
+
+}
+
+.prayer-button i {
+
+    transition: transform 0.3s ease;
+
+}
+
+.prayer-button:hover i {
+
+    transform: translateX(5px);
+
+}
+
+
+/* ==================================================
+   RESPONSIVE 1080px
+================================================== */
+
+@media screen and (max-width: 1080px) {
+
+    .prayer-introduction {
+
+        padding: 55px 5%;
+
+        gap: 25px;
+
     }
 
-.missionary-image-slider .slide img {
-    flex: 0 0 100%;
-    width: 100%;
-    max-width: 1200px;
-    min-width: 0;
-    height: 350px;
-    object-fit: cover;
-    display: block;
+    .prayer-topics {
+
+        grid-template-columns: repeat(2, 1fr);
+
+        row-gap: 25px;
+
+    }
+
+    .prayer-newsletters {
+        grid-template-columns: 1fr;
+        gap: 40px;
+
+        padding: 65px 6%;
+    }
+
+    .newsletter-heading {
+        max-width: 700px;
+    }
+
+    .newsletter-heading h2 {
+        font-size: 42px;
+    }
+
+    .prayer-subscription {
+        width: 100%;
+        max-width: 700px;
+    }
+
+    .prayer-closing {
+
+        padding: 30px;
+
+    }
+
 }
 
-.missionary-image-slider .prev-button,
-.missionary-image-slider .next-button {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    width: 40px;
-    height: 40px;
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    border-radius: 50%;
-    font-size: 28px;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;;
+
+/* ==================================================
+   RESPONSIVE 768px
+================================================== */
+
+@media screen and (max-width: 768px) {
+
+    .prayer-hero .hero-content h1 {
+
+        width: 85%;
+
+    }
+
+    .prayer-introduction {
+
+        grid-template-columns: 1fr;
+
+        gap: 30px;
+
+    }
+
+    .prayer-intro-divider {
+
+        width: 100%;
+
+        height: 1px;
+
+    }
+
+    .prayer-topics {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .prayer-newsletters {
+        padding: 55px 5%;
+        gap: 30px;
+    }
+
+    .newsletter-heading h2 {
+        font-size: 36px;
+    }
+
+    .newsletter-heading p {
+        font-size: 16px;
+    }
+
+    .prayer-subscription {
+        padding: 25px;
+    }
+
+    .subscription-heading h3 {
+        font-size: 23px;
+    }
+
+    .prayer-closing {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        text-align: center;
+
+    }
+
+    .closing-divider {
+
+        display: none;
+
+    }
+
+    .closing-content {
+
+        flex-basis: 100%;
+
+    }
+
 }
 
-.missionary-image-slider:hover .prev-button,
-.missionary-image-slider:hover .next-button {
-    opacity: 1;
-    visibility: visible;
+
+/* ==================================================
+   RESPONSIVE 480px
+================================================== */
+
+@media screen and (max-width: 480px) {
+
+    .prayer-hero .hero-content h1 {
+
+        width: 100%;
+
+        font-size: 35px;
+
+    }
+
+    .prayer-hero .hero-content p {
+
+        font-size: 17px;
+
+    }
+
+    .prayer-introduction {
+
+        padding: 45px 6%;
+
+    }
+
+    .prayer-intro-left h2,
+    .newsletter-heading h2 {
+
+        font-size: 32px;
+
+    }
+
+    .prayer-intro-left p,
+    .prayer-intro-right p {
+
+        font-size: 17px;
+
+    }
+
+    .prayer-newsletters {
+        padding: 45px 5%;
+    }
+
+    .newsletter-heading h2 {
+        font-size: 32px;
+    }
+
+    .prayer-subscription {
+        padding: 20px;
+    }
+
+    .subscription-heading h3 {
+        font-size: 21px;
+    }
+
+    .form-group input {
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .prayer-submit {
+        font-size: 14px;
+    }
+
+    .prayer-closing {
+
+        margin: 15px 5% 40px;
+
+        padding: 30px 20px;
+
+    }
+
+    .closing-content h3 {
+
+        font-size: 27px;
+
+    }
+
+    .prayer-button {
+
+        width: 100%;
+
+    }
+
 }
 
-#misionaris {
-    scroll-margin-top: 400px;
-}
 
-.missionary summary {
-    font-size: 1.5rem;
-    font-weight:bolder;
-    padding-bottom: 10px;
-    letter-spacing: 5px;
-    cursor: pointer;
-    list-style: none;
-    user-select: none;
-}
+/* ==================================================
+   RESPONSIVE 360px
+================================================== */
 
-.missionary summary::webkit-details-marker {
-    display: none;
-}
+@media screen and (max-width: 360px) {
 
-.missionary summary::after{
-    content: "▶";
-    float: left;
-    transition: transform 0.3s ease;
-}
+    .prayer-hero .hero-content h1 {
 
-.missionary[open] summary::after {
-    transform: rotate(90deg);
+        font-size: 31px;
+
+    }
+
+    .prayer-intro-left h2,
+    .newsletter-heading h2 {
+
+        font-size: 28px;
+
+    }
+
+    .newsletter-card-content h3 {
+
+        font-size: 22px;
+
+    }
+
+    .prayer-topic h4 {
+
+        font-size: 15px;
+
+    }
+
 }

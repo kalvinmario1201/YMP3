@@ -1277,7 +1277,7 @@ if (flyerSlider) {
         if (currentIndex < maxIndex) {
             currentIndex++;
 
-            updateFlyerSlider
+            updateFlyerSlider();
         }
     });
 
