@@ -88,27 +88,49 @@
     <br>
     <br>
 
-
     <main>
         <!-- HERO -->
-        <section class="donation-hero" aria-labelledby="hero-title">
-            <div class="hero-photo" role="img" aria-label="Anak-anak Papua tersenyum di lingkungan sekolah"></div>
-            <div class="hero-shade"></div>
-            <div class="hero-inner">
-                <div class="hero-copy">
-                    <span class="section-label"><h5>DONASI</h5></span>
-                    <h1 id="hero-title">Mari Berbagi<br><em>untuk Papua</em></h1>
-                    <blockquote>
-                        “Karena itu, apabila ada kesempatan bagi kita,<br class="desktop-break">
-                        marilah kita berbuat baik kepada semua orang...”
-                    </blockquote>
-                    <p class="verse">— Galatia 6:10</p>
-                    <a class="hero-cta" href="#donation-account">
-                        Dukung Pelayanan YMP3 <i class="fa-solid fa-arrow-right"></i>
-                    </a>
+        <section class="donation-hero">
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <div class="section-label">
+                    <h5>DONASI</h5>
                 </div>
+
+                <h1 id="hero-title">Mari Berbagi<br><em>untuk Papua</em></h1>
+
+                <p>
+                    “Karena itu, apabila ada kesempatan bagi kita, marilah kita berbuat baik kepada semua orang...”
+                </p>
+
+                <a class="more" href="#donation-account">
+                    Dukung Pelayanan YMP3 <i class="fa-solid fa-arrow-right"></i>
+                </a>            
             </div>
-            <div class="hero-wave" aria-hidden="true"></div>
+
+                    <!-- SVG WAVE -->
+            <svg class="wave-divider"
+                    viewBox="0 0 1440 120"
+                    preserveAspectRatio="none">
+                <path
+                    d="M0,35
+                        C250,100 480,100 720,65
+                        C980,25 1200,15 1440,0
+                        L1440,120 L0,120 Z"
+                    fill="var(--cream)"
+                />
+
+                <path
+                    d="M0,35
+                        C250,100 480,100 720,65
+                        C980,25 1200,15 1440,0"
+                    fill="none"
+                    stroke="#C9A24D"
+                    stroke-width="5"
+                />
+
+            </svg>
         </section>
 
         <!-- INFORMASI REKENING -->
@@ -122,12 +144,12 @@
                 <div class="account-row">
                     <i class="fa-regular fa-credit-card"></i>
                     <span>Nama Bank</span>
-                    <strong>[Nama Bank]</strong>
+                    <strong>: Bank Mandiri</strong>
                 </div>
                 <div class="account-row">
                     <i class="fa-solid fa-hashtag"></i>
                     <span>Nomor Rekening</span>
-                    <strong>[Nomor Rekening]</strong>
+                    <strong>: 160 00 0243537 4</strong>
                     <button class="copy-account" type="button" aria-label="Salin nomor rekening" title="Salin nomor rekening" disabled>
                         <i class="fa-regular fa-copy"></i>
                     </button>
@@ -135,7 +157,7 @@
                 <div class="account-row">
                     <i class="fa-solid fa-user"></i>
                     <span>a.n. Yayasan</span>
-                    <strong>[Nama Yayasan]</strong>
+                    <strong>: Yayasan Misi Penginjilan Pemuridan Papua</strong>
                 </div>
             </div>
         </section>
@@ -159,19 +181,19 @@
         <section class="donation-form-section page-shell" id="donation-form">
             <div class="form-card">
                 <div class="form-heading">
-                    <span class="section-label"><h5>DETAIL DONASI</h5></span>
+                    <div class="section-label"><h5>DETAIL DONASI</h5></div>
                     <h2>Isi Form Donasi di Bawah Ini</h2>
                     <p>Dukungan Anda akan sangat berarti bagi pelayanan YMP3 di Tanah Papua.</p>
                 </div>
 
                 <form id="donationForm" class="donation-form" action="#" method="post" enctype="multipart/form-data">
                     <div class="form-grid">
-                        <div class="form-field">
+                        <div class="form-field name-field">
                             <label for="firstName">Nama Depan <b>*</b></label>
                             <input type="text" id="firstName" name="firstName" placeholder="Masukkan nama depan" autocomplete="given-name" required>
                         </div>
 
-                        <div class="form-field">
+                        <div class="form-field name-field">
                             <label for="lastName">Nama Belakang <b>*</b></label>
                             <input type="text" id="lastName" name="lastName" placeholder="Masukkan nama belakang" autocomplete="family-name" required>
                         </div>
@@ -192,7 +214,7 @@
                             </div>
                         </div>
 
-                        <div class="form-field full-width">
+                        <div class="form-field full-width form-phone">
                             <label for="phone">Phone <b>*</b></label>
                             <div class="input-with-icon">
                                 <i class="fa-solid fa-phone" aria-hidden="true"></i>
