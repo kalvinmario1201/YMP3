@@ -122,6 +122,11 @@ const flyerSlider = document.querySelector(".flyer-slider");
 // form pendaftaran
 const applicationForm = document.getElementById("serviceApplicationForm");
 const applicationStatus = document.getElementById("applicationStatus");
+const proofOfTransfer = document.getElementById("proofOfTransfer");
+
+// form donasi
+const donationForm = document.getElementById("donationForm");
+const formStatus = document.getElementById("formStatus");
 
 // form komentar
 const commentForm = document.getElementById("serviceCommentForm");
@@ -1326,4 +1331,97 @@ if (commentForm) {
         commentStatus.textContent =
             "Komentar berhasil divalidasi. Formulir belum terhubung dengan sistem pengiriman YMP3";
     });
+}
+
+// fungsi form donasi
+if (donationForm) {
+    donationForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        if (!donationForm.reportValidity()) return;
+
+        // ==========================================
+        // VALIDASI BUKTI TRANSFER
+        // ==========================================
+
+        const allowedTypes = [
+            "image/jpeg",
+            "image/png",
+            "application/pdf"
+        ];
+
+        const maxFileSize = 5 * 1024 * 1024; // 5 MB
+
+        const file = proofOfTransfer.files[0];
+
+        if (!file) {
+            formStatus.textContent =
+                "Silakan unggah bukti transfer terlebih dahulu.";
+            return;
+        }
+
+        if (!allowedTypes.includes(file.type)) {
+            formStatus.textContent =
+                "Format file tidak didukung. Gunakan JPG, PNG, atau PDF.";
+            proofOfTransfer.value = "";
+            return;
+        }
+
+        if (file.size > maxFileSize) {
+            formStatus.textContent =
+                "Ukuran file terlalu besar. Maksimal 5 MB.";
+            proofOfTransfer.value = "";
+            return;
+        }
+
+        const phoneNumber = window.YMP3Phone?.getFullPhoneNumber();
+
+        if (!phoneNumber) {
+            formStatus.textContent =
+                "Nomor telepon tidak valid. Periksa kembali nomor dan negara yang dipilih.";
+            return;
+        }
+
+        formStatus.textContent =
+            "Nomor telepon valid: " + phoneNumber;
+    });
+
+        // ==========================================
+    // VALIDASI FILE SAAT DIPILIH
+    // ==========================================
+
+    if (proofOfTransfer) {
+        proofOfTransfer.addEventListener("change", () => {
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "application/pdf"
+            ];
+
+            const maxFileSize = 5 * 1024 * 1024;
+            const file = proofOfTransfer.files[0];
+
+            if (!file) return;
+
+            if (!allowedTypes.includes(file.type)) {
+                formStatus.textContent =
+                    "Format file tidak didukung. Gunakan JPG, PNG, atau PDF.";
+
+                proofOfTransfer.value = "";
+                return;
+            }
+
+            if (file.size > maxFileSize) {
+                formStatus.textContent =
+                    "Ukuran file terlalu besar. Maksimal 5 MB.";
+
+                proofOfTransfer.value = "";
+                return;
+            }
+
+            formStatus.textContent =
+                "File berhasil dipilih dan memenuhi ketentuan.";
+        });
+    }
 }

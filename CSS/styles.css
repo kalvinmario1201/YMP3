@@ -21,6 +21,12 @@
     --text-paragraph: 21px;
     --text-lg: 32px;
     --text-xl: 40px;
+
+    /* Kenapa tambah variable baru? Supaya kalau kamu mau ganti warna dropdown,
+     kamu ganti di 1 tempat ini saja, tidak perlu ubah 10 tempat di CSS */
+    --dropdown-text: #071A33;      /* Warna teks negara */
+    --dropdown-code: #888;      /* Warna kode +62 */
+    --dropdown-hover-bg: #FFF8E1; /* Warna background pas hover */
 }
 
 html {
@@ -66,6 +72,47 @@ summary {
     font-family: var(--font-title);
     font-size: var(--text-sub-head);
     font-weight: bolder;
+}
+
+/* Kenapa taruh di sini? Karena ini fondasi. Semua elemen harus ikut ini dulu,
+   baru elemen lain boleh beda. */
+
+
+body {
+  font-family: var(--font-paragraph);
+  color: var(--navy);
+  background: var(--cream);
+}
+
+/* Ini yang selama ini hilang: aturan khusus buat dropdown negara */
+.country-option {
+  color: var(--dropdown-text); /* Ini #071A33, sama kayak navy kamu */
+  font-family: var(--font-title); /* Kenapa font-title? Karena pilihan negara itu judul kecil, bukan paragraf. Paragraf Cambria terlalu serif buat list */
+  font-size: 16px;
+}
+
+.country-option span:nth-child(2) { /* Nama negara */
+  color: var(--dropdown-text);
+  font-family: var(--font-title);
+}
+
+.country-option span:nth-child(3) { /* Kode +62 */
+  color: var(--dropdown-code);
+  font-family: var(--font-link); /* Kenapa font-link? Karena kode itu kayak angka link, enaknya sans-serif Arial, bukan serif */
+  margin-left: auto;
+}
+
+.country-option:hover {
+  background: var(--dropdown-hover-bg);
+  color: var(--gold);
+}
+
+/* Ini juga wajib, kalau tidak, tombol +62 dan input telepon tidak ikut font kamu */
+.country-button,
+#countrySearch,
+#phone {
+  font-family: var(--font-title);
+  color: var(--navy);
 }
 
 #backToTop{

@@ -239,6 +239,86 @@
     grid-column: 1;
     grid-row: 3;
 }
+
+.phone-group {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.country-code-wrap {
+  position: relative;
+  flex: 0 0 150px;
+}
+
+.country-button {
+  width: 100%;
+  font-family: var(--font-paragraph);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.country-button span {
+    color: var(--navy);
+}
+
+.country-dropdown {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 300px;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 99;
+}
+
+.country-dropdown.hidden { 
+    display: none;
+}
+
+#countrySearch {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-bottom: 1px solid #eee;
+  outline: none;
+  border-radius: 8px 8px 0 0;
+  font-size: 14px;
+}
+
+.country-list { 
+    max-height: 220px; 
+    overflow-y: auto;
+}
+
+.country-option {
+  padding: 10px;
+  cursor: pointer;
+  display: flex;
+  gap: 8px;
+  font-size: 18px;
+  align-items: center;
+  color: var(--dropdown-text);
+}
+
+.country-option:hover { 
+    background: #f0f0f0; 
+}
+
+.phone-input-wrap { 
+    flex: 1; 
+}
+
 .donation-purpose {
     grid-column: 1;
     grid-row: 4;
@@ -648,3 +728,9 @@
 
 }
 
+@media (max-width: 360px) {
+  
+    .country-code-wrap {
+    flex: 0 0 95px;
+  }
+}

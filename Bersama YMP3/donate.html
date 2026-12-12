@@ -216,10 +216,31 @@
 
                         <div class="form-field full-width form-phone">
                             <label for="phone">Phone <b>*</b></label>
-                            <div class="input-with-icon">
-                                <i class="fa-solid fa-phone" aria-hidden="true"></i>
-                                <input type="tel" id="phone" name="phone" placeholder="Masukkan nomor telepon" autocomplete="tel" required>
-                            </div>
+                            <div class="phone-group">
+                                
+                                <!-- KOLOM 1: KODE NEGARA CUSTOM -->
+                                <div class="country-code-wrap">
+                                    <button type="button" id="countryButton" class="country-button">
+                                        <span id="selectedFlag">🇮🇩</span>
+                                        <span id="selectedCode">+62</span>
+                                        <span class="arrow">▼</span>
+                                </button>
+
+                                <div id="countryDropdown" class="country-dropdown hidden">
+                                    <input type="text" id="countrySearch" placeholder="Ketik nama negara..." autocomplete="off">
+                                    <div id="countryList" class="country-list"></div>
+                                </div>
+
+                                <input type="hidden" id="countryCode" name="country_code" value="+62">
+                                <input type="hidden" id="countryIso2" name="country_iso2" value="ID">
+                                </div>
+
+                                <!-- KOLOM 2: NOMOR TELEPON -->
+                                <div class="input-with-icon phone-input-wrap">
+                                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                    <input type="tel" id="phone" name="phone" placeholder="812-3456-7890" autocomplete="tel" required>
+                                </div>
+                            </div>                
                         </div>
 
                         <div class="form-field full-width donation-purpose">
@@ -349,7 +370,9 @@
     </div>
 
     <button id="backToTop">↑</button>
-
-    <script src="js/script.js"></script>
+    
+    <script src="https://unpkg.com/libphonenumber-js@1.13.18/bundle/libphonenumber-max.js"></script>
+    <script src="../js/script.js"></script>
+    <script src="../js/country-phone.js"></script>
 </body>
 </html>
