@@ -52,9 +52,7 @@ if (
     );
 
     function createFlag(iso2) {
-        return String.fromCodePoint(
-            ...[...iso2].map(char => 127397 + char.charCodeAt(0))
-        );
+        return `https://flagcdn.com/${iso2.toLocaleLowerCase()}.svg`;
     }
 
     const countries = libphonenumber.getCountries().map(iso2 => {
@@ -76,12 +74,14 @@ if (
         countries.find(country => country.iso2 === 'ID');
 
     function selectCountry(country) {
-        selectedCountry = country;
+        selectCountry = country;
 
-        selectedFlag.textContent = country.flag;
+        selectedFlag.src = country.flag;
+        selectedFlag.alt = `Bendera $ {country.name}`;
+
         selectedCode.textContent = country.code;
 
-        hiddenInput.value = country.code;
+        hiddenInput.valie = country.code;
         countryIso2Input.value = country.iso2;
 
         dropdown.classList.add('hidden');
@@ -136,7 +136,12 @@ if (
             option.dataset.iso2 = country.iso2;
 
             option.innerHTML = `
-                <span>${country.flag}</span>
+                <img
+                    src="${country.flag}"
+                    alt="Bendera ${country.name}"
+                    class="country-flag"
+                    loading="lazy"
+                >
                 <span>${country.name}</span>
                 <span>${country.code}</span>
             `;

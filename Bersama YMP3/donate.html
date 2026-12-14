@@ -216,18 +216,24 @@
 
                         <div class="form-field full-width form-phone">
                             <label for="phone">Phone <b>*</b></label>
+
                             <div class="phone-group">
                                 
                                 <!-- KOLOM 1: KODE NEGARA CUSTOM -->
                                 <div class="country-code-wrap">
-                                    <button type="button" id="countryButton" class="country-button">
-                                        <span id="selectedFlag">🇮🇩</span>
+                                    <button type="button" id="countryButton" class="country-button" data-no-lightbox>
+                                        <img
+                                            id="selectedFlag"
+                                            src="https://flagcdn.com/id.svg"
+                                            alt="Bendera Indonesia"
+                                        >
                                         <span id="selectedCode">+62</span>
                                         <span class="arrow">▼</span>
-                                </button>
+                                    </button>             
+                                
 
-                                <div id="countryDropdown" class="country-dropdown hidden">
-                                    <input type="text" id="countrySearch" placeholder="Ketik nama negara..." autocomplete="off">
+                                    <div id="countryDropdown" class="country-dropdown hidden" data-no-lightbox>
+                                        <input type="text" id="countrySearch" placeholder="Ketik nama negara..." autocomplete="off">
                                     <div id="countryList" class="country-list"></div>
                                 </div>
 

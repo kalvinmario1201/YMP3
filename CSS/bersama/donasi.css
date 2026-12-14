@@ -270,6 +270,13 @@
     color: var(--navy);
 }
 
+.country-button img {
+    width: 24px;
+    height: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
 .country-dropdown {
   position: absolute;
   top: 110%;
@@ -309,6 +316,13 @@
   font-size: 18px;
   align-items: center;
   color: var(--dropdown-text);
+}
+
+.country-option img.country-flag {
+    width: 24px;
+    height: 16px;
+    object-fit: cover;
+    flex-shrink: 0;
 }
 
 .country-option:hover { 
