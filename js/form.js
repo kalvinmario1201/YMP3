@@ -218,3 +218,65 @@ if (donationForm) {
     // Kalau user tekan tombol Reset di form, reset juga key-nya
     donationForm.addEventListener("reset", () => { currentIdempotencyKey = null; });
 }
+
+// ==========================================
+// FORM BERLANGGANAN SURAT DOA
+// ==========================================
+const prayerForm = document.getElementById("prayerForm");
+const prayerStatus = document.getElementById("prayerStatus");
+
+if (prayerForm) {
+    prayerForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!prayerForm.reportValidity()) return;
+
+        const submitBtn = prayerForm.querySelector(".prayer-submit");
+        const rawWhatsapp = document.getElementById("prayerPhone").value.trim();
+
+        // WhatsApp opsional: kosong boleh, diisi harus valid
+        let whatsapp = null;
+        if (rawWhatsapp) {
+            whatsapp = window.YMP3PrayerPhone?.getFullPhoneNumber();
+            if (!whatsapp) {
+                prayerStatus.textContent = "Nomor WhatsApp tidak valid. Periksa kembali nomor dan negara yang dipilih.";
+                return;
+            }
+        }
+
+        const payload = {
+            name: document.getElementById("prayerName").value.trim(),
+            email: document.getElementById("prayerEmail").value.trim(),
+            whatsapp,
+            consent: document.getElementById("prayerConsent").checked,
+        };
+
+        submitBtn.disabled = true;
+        prayerStatus.textContent = "Mengirim...";
+
+        try {
+            const res = await fetch(`${SUPABASE_URL}/functions/v1/submit-prayer-subscription`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_PUBLISHABLE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+                },
+                body: JSON.stringify(payload),
+            });
+
+            const result = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(result.error || "Gagal mengirim formulir.");
+
+            prayerStatus.textContent = result.alreadySubscribed
+                ? "Email ini sudah terdaftar sebagai Mitra Doa YMP3. Terima kasih!"
+                : "Terima kasih! Anda berhasil berlangganan surat doa YMP3.";
+
+            prayerForm.reset();
+            if (window.YMP3PrayerPhone?.reset) window.YMP3PrayerPhone.reset();
+        } catch (err) {
+            prayerStatus.textContent = err.message;
+        } finally {
+            submitBtn.disabled = false;
+        }
+    });
+}
