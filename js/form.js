@@ -10,20 +10,50 @@ const applicationForm = document.getElementById("serviceApplicationForm");
 const applicationStatus = document.getElementById("applicationStatus");
 
 if (applicationForm) {
-    applicationForm.addEventListener("submit", (event) => {
+    applicationForm.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (!applicationForm.reportValidity()) return;
-        applicationStatus.textContent =
-            "Formulir berhasil divalidasi. Silahkan hubungkan formulir dengan layanan pengiriman data YMP3";
-    });
-}
 
-if (typeof commentForm !== "undefined" && commentForm) {
-    commentForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        if (!commentForm.reportValidity()) return;
-        commentStatus.textContent =
-            "Komentar berhasil divalidasi. Formulir belum terhubung dengan sistem pengiriman YMP3";
+        const submitBtn = applicationForm.querySelector(".application-submit");
+
+        const payload = {
+            name: document.getElementById("applicantName").value.trim(),
+            email: document.getElementById("applicantEmail").value.trim(),
+            phone: document.getElementById("applicantPhone").value.trim(),
+            interest: document.getElementById("serviceInterest").value,
+            message: document.getElementById("applicantMessage").value.trim(),
+            consent: document.getElementById("applicationConsent").checked,
+        };
+
+        if (!payload.message) {
+            applicationStatus.textContent = "Ceritakan minat Anda wajib diisi.";
+            return;
+        }
+
+        submitBtn.disabled = true;
+        applicationStatus.textContent = "Mengirim...";
+
+        try {
+            const res = await fetch(`${SUPABASE_URL}/functions/v1/submit-service-application`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "apikey": SUPABASE_PUBLISHABLE_KEY,
+                    "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+                },
+                body: JSON.stringify(payload),
+            });
+
+            const result = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(result.error || "Gagal mengirim formulir.");
+
+            applicationStatus.textContent = "Formulir Berhasil Dikirim";
+            applicationForm.reset();
+        } catch (err) {
+            applicationStatus.textContent = err.message;
+        } finally {
+            submitBtn.disabled = false;
+        }
     });
 }
 
