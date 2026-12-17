@@ -1,7 +1,7 @@
 // ==========================================
 // KONFIGURASI - GANTI DENGAN MILIK KAMU
 // ==========================================
-const SUPABASE_URL = "https://dihaotqebwcsatxenzfr.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://dihaotqebwcsatxenzfr.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jjvNSp8t0RdnWvw6JHkC6A_z4vhUsEM";
 const SUBMIT_URL = `${SUPABASE_URL}/functions/v1/submit-donation`;
 
