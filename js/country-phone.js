@@ -1,164 +1,89 @@
-
 // ==========================================
-// COUNTRY PHONE SELECTOR
+// COUNTRY PHONE SELECTOR - BISA DIPAKAI ULANG
 // Menggunakan libphonenumber-js
 // ==========================================
 
-// Elemen HTML
-const button = document.getElementById('countryButton');
-const dropdown = document.getElementById('countryDropdown');
-const searchInput = document.getElementById('countrySearch');
-const list = document.getElementById('countryList');
+function createCountryPhone(ids) {
+    const button = document.getElementById(ids.button);
+    const dropdown = document.getElementById(ids.dropdown);
+    const searchInput = document.getElementById(ids.search);
+    const list = document.getElementById(ids.list);
+    const hiddenInput = document.getElementById(ids.code);
+    const countryIso2Input = document.getElementById(ids.iso2);
+    const selectedFlag = document.getElementById(ids.flag);
+    const selectedCode = document.getElementById(ids.selectedCode);
+    const phoneInput = document.getElementById(ids.phone);
 
-const hiddenInput = document.getElementById('countryCode');
-const countryIso2Input = document.getElementById('countryIso2');
-
-const selectedFlag = document.getElementById('selectedFlag');
-const selectedCode = document.getElementById('selectedCode');
-const phoneInput = document.getElementById('phone');
-
-// Pastikan seluruh elemen tersedia
-if (
-    !button ||
-    !dropdown ||
-    !searchInput ||
-    !list ||
-    !hiddenInput ||
-    !countryIso2Input ||
-    !selectedFlag ||
-    !selectedCode ||
-    !phoneInput
-) {
-    console.error('Country Phone: Ada elemen HTML yang tidak ditemukan.');
-} else if (
-    typeof libphonenumber === 'undefined' ||
-    typeof libphonenumber.getCountries !== 'function'
-) {
-    console.error('Country Phone: Library libphonenumber-js belum dimuat.');
-} else {
-
-    // ==========================================
-    // 1. MEMBANGUN DATA NEGARA OTOMATIS
-    // ==========================================
-
-    const countryNamesID = new Intl.DisplayNames(
-        ['id'],
-        { type: 'region' }
-    );
-
-    const countryNamesEN = new Intl.DisplayNames(
-        ['en'],
-        { type: 'region' }
-    );
-
-    function createFlag(iso2) {
-        return `https://flagcdn.com/${iso2.toLocaleLowerCase()}.svg`;
+    // Halaman ini tidak punya form telepon ini, lewati saja tanpa error
+    if (!button || !dropdown || !searchInput || !list || !hiddenInput ||
+        !countryIso2Input || !selectedFlag || !selectedCode || !phoneInput) {
+        return null;
     }
 
-    const countries = libphonenumber.getCountries().map(iso2 => {
-        return {
-            iso2: iso2,
-            code: '+' + libphonenumber.getCountryCallingCode(iso2),
-            name: countryNamesID.of(iso2),
-            englishName: countryNamesEN.of(iso2),
-            flag: createFlag(iso2)
-        };
-    }).sort((a, b) => a.name.localeCompare(b.name, 'id'));
+    if (typeof libphonenumber === 'undefined' ||
+        typeof libphonenumber.getCountries !== 'function') {
+        console.error('Country Phone: Library libphonenumber-js belum dimuat.');
+        return null;
+    }
 
-    // ==========================================
-    // 2. NEGARA YANG DIPILIH
-    // ==========================================
+    const countryNamesID = new Intl.DisplayNames(['id'], { type: 'region' });
+    const countryNamesEN = new Intl.DisplayNames(['en'], { type: 'region' });
+
+    const countries = libphonenumber.getCountries().map(iso2 => ({
+        iso2,
+        code: '+' + libphonenumber.getCountryCallingCode(iso2),
+        name: countryNamesID.of(iso2),
+        englishName: countryNamesEN.of(iso2),
+        flag: `https://flagcdn.com/${iso2.toLowerCase()}.svg`
+    })).sort((a, b) => a.name.localeCompare(b.name, 'id'));
 
     let selectedCountry =
-        countries.find(country => country.iso2 === countryIso2Input.value) ||
-        countries.find(country => country.iso2 === 'ID');
+        countries.find(c => c.iso2 === countryIso2Input.value) ||
+        countries.find(c => c.iso2 === 'ID');
 
     function selectCountry(country) {
         selectedCountry = country;
-
         selectedFlag.src = country.flag;
         selectedFlag.alt = `Bendera ${country.name}`;
-
         selectedCode.textContent = country.code;
-
         hiddenInput.value = country.code;
         countryIso2Input.value = country.iso2;
-
         dropdown.classList.add('hidden');
     }
 
-    // Pilihan awal
     selectCountry(selectedCountry);
 
-    // ==========================================
-    // 3. PENCARIAN NEGARA
-    // ==========================================
-
     function normalizeText(text) {
-        return text
-            .toLocaleLowerCase()
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '')
-            .trim();
+        return text.toLowerCase().normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '').trim();
     }
 
     function renderList(filter = '') {
         const query = normalizeText(filter);
+        const filtered = countries.filter(country =>
+            [country.name, country.englishName, country.iso2, country.code]
+                .some(v => normalizeText(v).includes(query))
+        );
 
-        const filtered = countries.filter(country => {
-            const searchable = [
-                country.name,
-                country.englishName,
-                country.iso2,
-                country.code
-            ];
-
-            return searchable.some(value =>
-                normalizeText(value).includes(query)
-            );
-        });
-
-        list.innerHTML = '';
-
-        if (filtered.length === 0) {
-            list.innerHTML = `
-                <div class="country-option">
-                    Negara tidak ditemukan
-                </div>
-            `;
-            return;
-        }
+        list.innerHTML = filtered.length === 0
+            ? '<div class="country-option">Negara tidak ditemukan</div>'
+            : '';
 
         filtered.forEach(country => {
             const option = document.createElement('div');
-
             option.className = 'country-option';
             option.dataset.iso2 = country.iso2;
-
             option.innerHTML = `
-                <img
-                    src="${country.flag}"
-                    alt="Bendera ${country.name}"
-                    class="country-flag"
-                    loading="lazy"
-                >
+                <img src="${country.flag}" alt="Bendera ${country.name}" class="country-flag" loading="lazy">
                 <span>${country.name}</span>
-                <span>${country.code}</span>
-            `;
-
+                <span>${country.code}</span>`;
             list.appendChild(option);
         });
     }
 
-    // ==========================================
-    // 4. MEMBUKA DAN MENUTUP DROPDOWN
-    // ==========================================
-
     button.addEventListener('click', event => {
         event.stopPropagation();
-
         dropdown.classList.toggle('hidden');
-
         if (!dropdown.classList.contains('hidden')) {
             searchInput.value = '';
             renderList();
@@ -166,9 +91,7 @@ if (
         }
     });
 
-    searchInput.addEventListener('input', () => {
-        renderList(searchInput.value);
-    });
+    searchInput.addEventListener('input', () => renderList(searchInput.value));
 
     document.addEventListener('click', event => {
         if (!event.target.closest('.country-code-wrap')) {
@@ -176,56 +99,56 @@ if (
         }
     });
 
-    // ==========================================
-    // 5. MEMILIH NEGARA
-    // ==========================================
-
     list.addEventListener('click', event => {
         const option = event.target.closest('.country-option');
-
         if (!option || !option.dataset.iso2) return;
-
-        const country = countries.find(
-            item => item.iso2 === option.dataset.iso2
-        );
-
-        if (!country) return;
-
-        selectCountry(country);
+        const country = countries.find(c => c.iso2 === option.dataset.iso2);
+        if (country) selectCountry(country);
     });
-
-    // ==========================================
-    // 6. VALIDASI DAN FORMAT NOMOR TELEPON
-    // ==========================================
 
     function getFullPhoneNumber() {
         const rawPhone = phoneInput.value.trim();
-
-        if (!rawPhone || !selectedCountry) {
-            return null;
-        }
-
+        if (!rawPhone || !selectedCountry) return null;
         try {
-            const parsedNumber =
-                libphonenumber.parsePhoneNumberFromString(
-                    rawPhone,
-                    selectedCountry.iso2
-                );
-
-            if (!parsedNumber || !parsedNumber.isValid()) {
-                return null;
-            }
-
-            return parsedNumber.number;
-        } catch (error) {
+            const parsed = libphonenumber.parsePhoneNumberFromString(rawPhone, selectedCountry.iso2);
+            return parsed && parsed.isValid() ? parsed.number : null;
+        } catch {
             return null;
         }
     }
 
-    window.YMP3Phone = {
-        getFullPhoneNumber
-    };
+    function reset() {
+        phoneInput.value = '';
+        const indonesia = countries.find(c => c.iso2 === 'ID');
+        if (indonesia) selectCountry(indonesia);
+    }
 
-    // Tampilkan daftar negara awal
     renderList();
+    return { getFullPhoneNumber, reset };
 }
+
+// Form donasi - id lama, tidak berubah
+window.YMP3Phone = createCountryPhone({
+    button: 'countryButton',
+    dropdown: 'countryDropdown',
+    search: 'countrySearch',
+    list: 'countryList',
+    code: 'countryCode',
+    iso2: 'countryIso2',
+    flag: 'selectedFlag',
+    selectedCode: 'selectedCode',
+    phone: 'phone'
+});
+
+// Form surat doa - id baru
+window.YMP3PrayerPhone = createCountryPhone({
+    button: 'prayerCountryButton',
+    dropdown: 'prayerCountryDropdown',
+    search: 'prayerCountrySearch',
+    list: 'prayerCountryList',
+    code: 'prayerCountryCode',
+    iso2: 'prayerCountryIso2',
+    flag: 'prayerSelectedFlag',
+    selectedCode: 'prayerSelectedCode',
+    phone: 'prayerPhone'
+});

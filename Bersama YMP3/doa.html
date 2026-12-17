@@ -281,6 +281,33 @@
                     >
                 </div>
 
+                <div class="form-group form-phone">
+                    <label for="prayerPhone">Nomor WhatsApp (Opsional)</label>
+
+                    <div class="phone-group">
+                        <div class="country-code-wrap">
+                            <button type="button" id="prayerCountryButton" class="country-button" data-no-lightbox>
+                                <img id="prayerSelectedFlag" src="https://flagcdn.com/id.svg" alt="Bendera Indonesia">
+                                <span id="prayerSelectedCode">+62</span>
+                                <span class="arrow">▼</span>
+                            </button>
+
+                            <div id="prayerCountryDropdown" class="country-dropdown hidden" data-no-lightbox>
+                                <input type="text" id="prayerCountrySearch" placeholder="Ketik nama negara..." autocomplete="off">
+                                <div id="prayerCountryList" class="country-list"></div>
+                            </div>
+
+                            <input type="hidden" id="prayerCountryCode" value="+62">
+                            <input type="hidden" id="prayerCountryIso2" value="ID">
+                        </div>
+
+                        <div class="input-with-icon phone-input-wrap">
+                            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                            <input type="tel" id="prayerPhone" name="whatsapp" placeholder="812-3456-7890" autocomplete="tel">
+                        </div>
+                    </div>
+                </div>
+
                 <div class="form-consent">
                     <input
                         type="checkbox"
@@ -300,6 +327,8 @@
 
                     <i class="fa-solid fa-arrow-right"></i>
                 </button>
+
+                <p id="prayerStatus" class="form-status" role="status" aria-live="polite"></p>
 
                 <p class="form-note">
                     Anda dapat berhenti berlangganan kapan saja.
@@ -411,7 +440,9 @@
 
     <button id="backToTop">↑</button>
 
+    <script src="https://unpkg.com/libphonenumber-js@1.13.18/bundle/libphonenumber-max.js"></script>
     <script src="../js/script.js"></script>
+    <script src="../js/country-phone.js"></script>
     <script src="../js/form.js"></script>
 </body>
 </html>
