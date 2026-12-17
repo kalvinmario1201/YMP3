@@ -74,14 +74,14 @@ if (
         countries.find(country => country.iso2 === 'ID');
 
     function selectCountry(country) {
-        selectCountry = country;
+        selectedCountry = country;
 
         selectedFlag.src = country.flag;
-        selectedFlag.alt = `Bendera $ {country.name}`;
+        selectedFlag.alt = `Bendera ${country.name}`;
 
         selectedCode.textContent = country.code;
 
-        hiddenInput.valie = country.code;
+        hiddenInput.value = country.code;
         countryIso2Input.value = country.iso2;
 
         dropdown.classList.add('hidden');
