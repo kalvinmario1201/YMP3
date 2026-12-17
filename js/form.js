@@ -80,7 +80,7 @@ if (donationForm && proofOfTransfer) {
             proofOfTransfer.value = "";
             return;
         }
-        formStatus.textContent = "File berhasil dipilih dan memenuhi ketentuan.";
+        formStatus.textContent = "File berhasil dimuat.";
     });
 }
 
@@ -170,7 +170,7 @@ if (donationForm) {
 
             formStatus.textContent = result.alreadyProcessed
                 ? "Donasi ini sudah pernah dikirim sebelumnya. Terima kasih!"
-                : "Terima kasih! Donasi berhasil dikirim dan sedang kami verifikasi.";
+                : "Formulir Donasi Berhasil Dikirim. Terima Kasih Atas Dukungan Anda. Tuhan Yesus Memberkati.";
             // Sukses -> reset key, biar donasi berikutnya dianggap donasi baru
             currentIdempotencyKey = null;
             donationForm.reset();
