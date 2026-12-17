@@ -280,3 +280,69 @@ if (prayerForm) {
         }
     });
 }
+
+const serviceCommentForm = document.getElementById("serviceCommentForm");
+
+if (serviceCommentForm) {
+  serviceCommentForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const statusEl = document.getElementById("commentStatus");
+    const submitButton = serviceCommentForm.querySelector(".comment-submit");
+    const originalButtonHTML = submitButton ? submitButton.innerHTML : "";
+
+    const name = document.getElementById("commentName").value.trim();
+    const email = document.getElementById("commentEmail").value.trim();
+    const message = document.getElementById("commentMessage").value.trim();
+
+    if (statusEl) {
+      statusEl.textContent = "Mengirim komentar...";
+      statusEl.className = "form-status";
+    }
+
+    if (submitButton) {
+      submitButton.disabled = true;
+      submitButton.textContent = "Mengirim...";
+    }
+
+    try {
+      const response = await fetch(
+        `${SUPABASE_URL}/functions/v1/submit-service-comment`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
+          },
+          body: JSON.stringify({ name, email, message }),
+        }
+      );
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(result.error || "Gagal mengirim komentar.");
+      }
+
+      if (statusEl) {
+        statusEl.textContent = "Terima kasih, pertanyaan atau komentar Anda sudah kami terima.";
+        statusEl.className = "form-status success";
+      }
+
+      serviceCommentForm.reset();
+    } catch (error) {
+      console.error(error);
+
+      if (statusEl) {
+        statusEl.textContent = error.message || "Gagal mengirim komentar. Silakan coba lagi.";
+        statusEl.className = "form-status error";
+      }
+    } finally {
+      if (submitButton) {
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonHTML;
+      }
+    }
+  });
+}
