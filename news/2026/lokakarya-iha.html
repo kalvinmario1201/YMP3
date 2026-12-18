@@ -292,9 +292,10 @@
                         </span>
 
                         <span class="article-comments">
-                            <a href="#comment"></a>
-                            <i class="fa-regular fa-comment"></i>
-                            0 comments
+                            <a href="#comment">
+                                <i class="fa-regular fa-comment"></i>
+                                <span id="articleCommentCount">0 comments</span>
+                            </a>
                         </span>
                     </div>
 
@@ -304,32 +305,51 @@
                     </button>
                 </div>
 
+                <p class="article-comment-count" id="articleCommentCount"></p>
+
+                <div class="article-comment-list" id="articleCommentList"></div>
+
                 <!-- COMMENT SECTION -->
                 <div class="article-comment-section" id="comment">
                     <h3>Tinggalkan Komentar</h3>
 
-                    <form class="comment-form">
+                    <form class="comment-form" id="articleCommentForm">
                         <input
                             type="text"
-                            placeholder="Nama kamu"
+                            id="articleCommentName"
+                            placeholder="Nama kamu (opsional)"
                             aria-label="Nama"
+                            maxlength="100"
                         >
 
-                        <input 
-                            type="text"
-                            placeholder="E-mail Kamu"
+                        <input
+                            type="email"
+                            id="articleCommentEmail"
+                            placeholder="E-mail kamu (opsional)"
                             aria-label="E-mail"
                         >
 
                         <textarea
+                            id="articleCommentMessage"
                             placeholder="Tuliskan komentarmu..."
                             aria-label="Komentar"
+                            maxlength="3000"
+                            required
                         ></textarea>
 
                         <button type="submit" class="comment-submit">
                             Kirim Komentar
                         </button>
+
+                        <p
+                            class="form-status"
+                            id="articleCommentStatus"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
                     </form>
+
+                    <div class="article-comment-list" id="articleCommentList"></div>
                 </div>
             </div>
     </main>
