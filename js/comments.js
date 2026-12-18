@@ -1,3 +1,7 @@
+(function () {
+  const SUPABASE_URL = "https://dihaotqebwcsatxenzfr.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_jjvNSp8t0RdnWvw6JHkC6A_z4vhUsEM";
+
 const articleCommentForm = document.getElementById("articleCommentForm");
 
 function getArticleSlug() {
@@ -142,3 +146,4 @@ if (articleCommentForm) {
     }
   });
 }
+})();

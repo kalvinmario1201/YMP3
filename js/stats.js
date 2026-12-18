@@ -8,10 +8,9 @@
   const likeIcon = document.getElementById("likeIcon");
   if (!viewEl || !likeEl || !likeBtn) return;
 
-  const slugEl = document.querySelector("[data-article-slug]");
-  const slug = slugEl
-    ? slugEl.dataset.articleSlug
-    : location.pathname.split("/").pop().replace(".html", "");
+  const slug = window.location.pathname
+    .replace(/^\/YMP3\//, "")
+    .replace(/\.html$/, "");
 
   let visitorId = localStorage.getItem("visitor_id");
   if (!visitorId) {
