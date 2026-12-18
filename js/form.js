@@ -16,10 +16,16 @@ if (applicationForm) {
 
         const submitBtn = applicationForm.querySelector(".application-submit");
 
+        const phoneNumber = window.YMP3Phone?.getFullPhoneNumber();
+        if (!phoneNumber) {
+            applicationStatus.textContent = "Nomor WhatsApp tidak valid. Periksa kembali nomor dan negara yang dipilih.";
+            return;
+        }
+
         const payload = {
             name: document.getElementById("applicantName").value.trim(),
             email: document.getElementById("applicantEmail").value.trim(),
-            phone: document.getElementById("applicantPhone").value.trim(),
+            phone: phoneNumber,
             interest: document.getElementById("serviceInterest").value,
             message: document.getElementById("applicantMessage").value.trim(),
             consent: document.getElementById("applicationConsent").checked,
