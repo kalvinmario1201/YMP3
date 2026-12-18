@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <link rel="stylesheet" href="../CSS/styles.css">
+    <link rel="stylesheet" href="../CSS/bersama/donasi.css">
     <link rel="stylesheet" href="../CSS/bersama/pelayanan.css">
 </head>
 
@@ -444,61 +445,39 @@
                             </div>
                         </div>
 
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="applicantPhone">
-                                    Nomor WhatsApp <b>*</b>
-                                </label>
+                        <div class="form-field full-width form-phone">
+                            <label for="phone">Nomor Whatsapp <b>*</b></label>
 
-                                <input
-                                    type="tel"
-                                    id="applicantPhone"
-                                    name="phone"
-                                    placeholder="Contoh: 08xxxxxxxxxx"
-                                    autocomplete="tel"
-                                    required
-                                >
-                            </div>
+                            <div class="phone-group">
+                                
+                                <!-- KOLOM 1: KODE NEGARA CUSTOM -->
+                                <div class="country-code-wrap">
+                                    <button type="button" id="countryButton" class="country-button" data-no-lightbox>
+                                        <img
+                                            id="selectedFlag"
+                                            src="https://flagcdn.com/id.svg"
+                                            alt="Bendera Indonesia"
+                                        >
+                                        <span id="selectedCode">+62</span>
+                                        <span class="arrow">▼</span>
+                                    </button>             
+                                
 
-                            <div class="form-group">
-                                <label for="serviceInterest">
-                                    Bidang Pelayanan <b>*</b>
-                                </label>
+                                    <div id="countryDropdown" class="country-dropdown hidden" data-no-lightbox>
+                                        <input type="text" id="countrySearch" placeholder="Ketik nama negara..." autocomplete="off">
+                                    <div id="countryList" class="country-list"></div>
+                                </div>
 
-                                <select
-                                    id="serviceInterest"
-                                    name="interest"
-                                    required
-                                >
-                                    <option value="" disabled selected>
-                                        Pilih bidang pelayanan
-                                    </option>
+                                <input type="hidden" id="countryCode" name="country_code" value="+62">
+                                <input type="hidden" id="countryIso2" name="country_iso2" value="ID">
+                                </div>
 
-                                    <option value="Pelayanan Rohani">
-                                        Pelayanan Rohani
-                                    </option>
-
-                                    <option value="Pendidikan">
-                                        Pendidikan
-                                    </option>
-
-                                    <option value="Penerjemahan Alkitab">
-                                        Penerjemahan Alkitab
-                                    </option>
-
-                                    <option value="Pelayanan Komunitas">
-                                        Pelayanan Komunitas
-                                    </option>
-
-                                    <option value="Administrasi">
-                                        Administrasi
-                                    </option>
-
-                                    <option value="Lainnya">
-                                        Lainnya
-                                    </option>
-                                </select>
-                            </div>
+                                <!-- KOLOM 2: NOMOR TELEPON -->
+                                <div class="input-with-icon phone-input-wrap">
+                                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                    <input type="tel" id="phone" name="phone" placeholder="0812-3456-7890" autocomplete="tel" required>
+                                </div>
+                            </div>                
                         </div>
 
                         <div class="form-group">                
@@ -713,8 +692,10 @@
 
     <button id="backToTop">↑</button>
 
+    <script src="https://unpkg.com/libphonenumber-js@1.13.18/bundle/libphonenumber-max.js"></script>
     <script src="../js/main.js"></script>
     <script src="../js/flyer.js"></script>
+    <script src="../js/country-phone.js"></script>
     <script src="../js/form.js"></script>
 </body>
 </html>
