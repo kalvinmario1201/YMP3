@@ -15,8 +15,8 @@ async function loadArticleComments() {
       `${SUPABASE_URL}/functions/v1/get-article-comments?slug=${encodeURIComponent(getArticleSlug())}`,
       {
         headers: {
-          "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
-          "apikey": SUPABASE_ANON_KEY,
+          "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+          "apikey": SUPABASE_PUBLISHABLE_KEY,
         },
       }
     );
@@ -25,6 +25,13 @@ async function loadArticleComments() {
     if (!response.ok) throw new Error(result.error || "Gagal memuat komentar.");
 
     listEl.innerHTML = "";
+
+    const countEl = document.getElementById("articleCommentCount");
+    if (countEl) {
+      countEl.textContent = result.count === 1
+        ? "1 comment"
+        : `${result.count} comments`;
+    }
 
     if (!result.comments || result.comments.length === 0) {
       const empty = document.createElement("p");
@@ -96,8 +103,8 @@ if (articleCommentForm) {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
-            "apikey": SUPABASE_ANON_KEY,
+            "Authorization": `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            "apikey": SUPABASE_PUBLISHABLE_KEY,
           },
           body: JSON.stringify({
             articleSlug: getArticleSlug(),
