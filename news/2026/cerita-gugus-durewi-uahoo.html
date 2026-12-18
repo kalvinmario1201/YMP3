@@ -462,10 +462,11 @@
                 </div>
 
                 <!-- ARTICLE STATISTICS -->
+                                <!-- ARTICLE STATISTICS -->
                 <div class="article-statistics">
                     <div class="statistics-left">
-                        <span class="article-views">
-                            2 views
+                        <span class="article-views" id="viewCount">
+                            0 views
                         </span>
 
                         <span class="article-comments">
@@ -478,9 +479,11 @@
 
                     <button class="like-button" id="likeButton" aria-label="Sukai cerita">
                         <span id="likeCount">0</span>
-                        <i class="fa-regular fa-heart"></i>
+                        <i class="fa-regular fa-heart" id="likeIcon"></i>
                     </button>
                 </div>
+
+                <div class="article-comment-list" id="articleCommentList"></div>
 
                 <p class="article-comment-count" id="articleCommentCount"></p>
 
@@ -607,8 +610,10 @@
 
     <button id="backToTop">↑</button>
 
-    <script src="../../js/script.js"></script>
+    <script src="../../js/main.js"></script>
     <script src="../../js/form.js"></script>
     <script src="../../js/comments.js"></script>
+    <script src="../../js/news.js"></script>
+    <script src="../../js/lightbox.js"></script>
 </body>
 </html>
